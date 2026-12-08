@@ -8,10 +8,18 @@
     <a href="./README.ja.md">日本語</a>
   </p>
   <p>
-    <img src="https://img.shields.io/badge/version-0.1.1-3574f0?style=flat-square" alt="Version 0.1.1" />
+    <a href="https://github.com/wahllllll/AIGitMuse/releases"><img src="https://img.shields.io/badge/release-v0.1.1-3574f0?style=flat-square" alt="Release v0.1.1" /></a>
     <img src="https://img.shields.io/badge/IDEA-2024.1%20--%202026.2%2B-orange?style=flat-square" alt="IntelliJ IDEA" />
     <img src="https://img.shields.io/badge/VS%20Code-1.85%2B-007acc?style=flat-square" alt="VS Code" />
     <img src="https://img.shields.io/badge/license-MIT-57965c?style=flat-square" alt="MIT License" />
+  </p>
+  <p>
+    📖 <strong>Step-by-Step User Guide:</strong>
+    <a href="./docs/USER_GUIDE.md">English</a> ·
+    <a href="./docs/USER_GUIDE.zh-CN.md">简体中文</a> ·
+    <a href="./docs/USER_GUIDE.ja.md">日本語</a>
+    &nbsp;|&nbsp;
+    📦 <a href="https://github.com/wahllllll/AIGitMuse/releases"><strong>Download Offline Packages (v0.1.1)</strong></a>
   </p>
 </div>
 
@@ -23,18 +31,21 @@
   <img src="./docs/assets/demo-commit-flow.gif" alt="AIGitMuse Commit Flow Demo" width="840" />
 </div>
 
-## 🌟 Key Features
+## 🏆 Why AIGitMuse? (Key Advantages)
 
-| Feature | Highlights |
+Most AI Commit plugins either bundle heavy background runtimes, lock you into a single OpenAI endpoint, leak full lockfiles into tokens, or freeze your IDE when saving settings. **AIGitMuse** is engineered from the ground up for speed, control, and privacy:
+
+| Advantage | What Makes AIGitMuse Different |
 | :--- | :--- |
-| **Dual-IDE Native & Ultra-Light** | Pure Kotlin for IntelliJ IDEA (`< 1.5 MB`), pure TypeScript for VS Code (`< 300 KB`). Zero background daemon processes. |
-| **3 Major LLM Protocols** | Native support for `OpenAI Chat Completions`, `OpenAI Responses`, and `Anthropic Messages` with dynamic placeholders and live endpoint preview. |
-| **Model Discovery & Live Test** | One-click model catalog discovery with search filter, per-model thinking/reasoning effort (`off / low / medium / high / xhigh / max`), and real chat latency test. |
-| **Smart Diff Classification** | Accurately classifies `ADDED / MODIFIED / DELETED / RENAMED` changes, runs `git diff --cached HEAD` for new files, skips lockfiles/binaries, and protects token budgets. |
-| **Global + Project Dual Prompts** | Built-in Conventional Commits template combined automatically with per-project prompt rules (`.idea/aigitmuse-project.xml` / VS Code workspace). |
-| **Named Proxy Routing** | Built-in HTTP / HTTPS / SOCKS5 / SOCKS5h proxy manager (default template `127.0.0.1:7890`), strict routing with zero silent direct fallback. |
-| **Selective JSON Export / Import** | Export or import any combination of Models, Global Prompt, Proxies, and Project Prompt (with optional secrets) in a **cross-IDE JSON format** shared by IDEA and VS Code. |
-| **Bilingual UI & Offline Ready** | Instant `EN / 中文` switch in Settings; API keys stored securely in `PasswordSafe` / `SecretStorage`; self-contained `.zip` / `.vsix` works completely offline. |
+| **⚡ Ultra-Light & 100% Native** | Pure **Kotlin** for IntelliJ IDEA (`< 1.5 MB`) and pure **TypeScript** for VS Code (`< 300 KB`). Zero Node/Rust/Go sidecar processes, zero idle RAM overhead, instant IDE startup. |
+| **🎯 Analyzes Only Checked Changes** | Deeply integrated with official `Git4Idea` & `vscode.git`. Reads only the files you checked, accurately classifies `ADDED / MODIFIED / DELETED / RENAMED`, runs `git diff --cached HEAD` for new files, skips lockfiles & binaries, and protects token budgets. |
+| **🔌 3 Major LLM Protocols Out of the Box** | Native support for **OpenAI Chat Completions**, **OpenAI Responses**, and **Anthropic Messages** — with dynamic URL placeholders, live final-endpoint preview (never guess `/v1`), one-click searchable **Model Discovery**, per-model **Thinking Effort** (`off / low / medium / high / xhigh / max`), and real chat latency testing. |
+| **🧩 Global + Project Dual-Layer Prompts** | Keep your personal/team Conventional Commits standard globally while layering per-project rules (`.idea/aigitmuse-project.xml` / VS Code workspace) for scopes, ticket IDs, or language overrides. |
+| **🛡️ Strict Named Proxy Routing** | Manage multiple HTTP / HTTPS / SOCKS5 / SOCKS5h proxies (preset `127.0.0.1:7890`) and bind per provider. If a bound proxy is down, AIGitMuse alerts you immediately instead of silently falling back to direct traffic. |
+| **🔄 Selective JSON Config Sync (IDEA ↔ VS Code)** | Export or import any combination of **Models / Global Prompt / Proxies / Project Prompt** (plus optional secrets toggle) in one portable JSON format — migrate across PCs or between IDEA and VS Code in seconds. |
+| **🚀 Zero-Lag Async Secret Storage** | API keys and proxy passwords are stored in JetBrains `PasswordSafe` / VS Code `SecretStorage` asynchronously off the UI thread — clicking **Apply** is instantaneous. |
+| **🔒 Privacy-First & Offline Ready** | 100% BYOK with zero telemetry or relay servers. Self-contained `.zip` and `.vsix` work completely offline with local/intranet LLMs (Ollama, vLLM, OneAPI, corporate gateways). |
+| **🌐 Bilingual UI & Smart Picker** | Built-in instant `EN / 中文` switch in Settings; if no default model is set, clicking the Commit icon pops up a sleek quick-picker right next to the toolbar. |
 
 <div align="center">
   <img src="./docs/assets/promo-02-multi-protocol.png" alt="Multi-Protocol Engine" width="420" />
@@ -45,29 +56,20 @@
 
 ---
 
-## 📦 Installation (Online & Offline)
+## 📦 Quick Installation
 
-### IntelliJ IDEA (2024.1 – 2026.2+ & JetBrains IDEs)
-* **Offline Install**: Download `dist/AIGitMuse-0.1.1-intellij.zip` (or from [Releases](https://github.com/wahllllll/AIGitMuse/releases)) → `Settings → Plugins → ⚙ → Install Plugin from Disk...`
-* **Online Install**: Search `AIGitMuse` in JetBrains Marketplace.
+> Need detailed screenshots & step-by-step configuration walkthrough? Read the **[Full User Guide](./docs/USER_GUIDE.md)**.
+
+### IntelliJ IDEA (2024.1 – 2026.2+ & All JetBrains IDEs)
+1. **Offline Install**: Download `AIGitMuse-0.1.1-intellij.zip` from **[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** → `Settings → Plugins → ⚙ → Install Plugin from Disk...`
+2. **Online Install**: Search `AIGitMuse` in JetBrains Marketplace (coming soon).
 
 ### VS Code / Cursor / Trae / Windsurf
-* **Offline Install**: Download `dist/aigitmuse-0.1.1-vscode.vsix` → Extensions `⋯ → Install from VSIX...`, or run:
-  ```bash
-  code --install-extension aigitmuse-0.1.1-vscode.vsix
-  ```
-* **Online Install**: Search `AIGitMuse` in VS Code Marketplace or Open VSX.
-
----
-
-## 🔄 Selective JSON Config Sync (Cross-Machine & Cross-IDE)
-
-Click **Export JSON** / **Import JSON** in the Settings header bar to selectively migrate:
-- **Models** (providers, protocols, base URLs, models, thinking levels)
-- **Global Prompt**
-- **Proxy Settings**
-- **Current Project Prompt**
-- **Include API Keys & Proxy Passwords** (optional checkbox for personal machine migration)
+1. **Offline Install**: Download `aigitmuse-0.1.1-vscode.vsix` from **[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** → Extensions `⋯ → Install from VSIX...`, or run:
+   ```bash
+   code --install-extension aigitmuse-0.1.1-vscode.vsix
+   ```
+2. **Online Install**: Search `AIGitMuse` in VS Code Marketplace or Open VSX.
 
 ---
 
@@ -75,12 +77,12 @@ Click **Export JSON** / **Import JSON** in the Settings header bar to selectivel
 
 ```text
 AIGitMuse/
-├── docs/                  # Feasibility doc, interactive prototype, brand icons, banners & demo GIF
+├── docs/                  # User Guides (EN/中文/日本語), feasibility doc, prototype, icons & banners
 ├── shared/                # Shared default prompt, JSON export schema & diff fixtures
 ├── packages/
 │   ├── intellij/          # IntelliJ IDEA plugin (Kotlin + Gradle)
 │   └── vscode/            # VS Code extension (TypeScript + esbuild)
-└── dist/                  # Ready-to-install offline packages (.zip / .vsix + SHA256SUMS.txt)
+└── dist/                  # Offline packages (.zip / .vsix + SHA256SUMS.txt)
 ```
 
 ```bash

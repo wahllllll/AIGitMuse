@@ -4,36 +4,35 @@
     <vendor url="https://github.com/wahllllll/AIGitMuse">AIGitMuse</vendor>
 
     <description><![CDATA[
-    <h2>AIGitMuse — Lightweight, Native AI Git Commit Assistant</h2>
-    <p>Ultra-lightweight, native Kotlin AI Git Commit generator for IntelliJ IDEA &amp; JetBrains IDEs. Integrated directly with official <b>Git4Idea</b> with zero background daemons and full offline installation support.</p>
-    <p><img src="https://raw.githubusercontent.com/wahllllll/AIGitMuse/main/docs/assets/promo-01-hero-dragon.png" alt="AIGitMuse Hero Banner" width="680"/></p>
-    <h3>Live Commit Flow Demo</h3>
-    <p><img src="https://raw.githubusercontent.com/wahllllll/AIGitMuse/main/docs/assets/demo-commit-flow.gif" alt="AIGitMuse Commit Demo" width="680"/></p>
-    <h3>Key Features</h3>
+    <h3>AIGitMuse — Lightweight AI Git Commit Assistant</h3>
+    <p>Ultra-lightweight, native Kotlin AI Git Commit generator for IntelliJ IDEA &amp; JetBrains IDEs. Integrated directly with official <b>Git4Idea</b> — zero background daemons, zero telemetry, and full offline support.</p>
+    <p><img src="https://raw.githubusercontent.com/wahllllll/AIGitMuse/main/docs/assets/promo-01-hero-dragon.png" alt="AIGitMuse Banner" width="360"/></p>
+    <h4>Live Commit Flow Demo</h4>
+    <p><img src="https://raw.githubusercontent.com/wahllllll/AIGitMuse/main/docs/assets/demo-commit-flow.gif" alt="AIGitMuse Demo" width="360"/></p>
+    <h4>Why AIGitMuse?</h4>
     <ul>
-      <li><b>One-Click Streaming Commit</b>: Click the AIGitMuse icon in the Commit toolbar to analyze only your checked files and stream Conventional Commits directly into the message box (click again to cancel).</li>
-      <li><b>Multi-Protocol Engine</b>: Supports <code>OpenAI Chat Completions</code>, <code>OpenAI Responses</code>, and <code>Anthropic Messages</code> with live endpoint preview, one-click model discovery, thinking/reasoning effort control, and real chat test.</li>
-      <li><b>Smart Diff &amp; Dual Prompts</b>: Classifies <code>ADDED / MODIFIED / DELETED / RENAMED</code> files; combines Global Prompt with per-project Prompt rules.</li>
-      <li><b>Named Proxy Routing</b>: Built-in HTTP / HTTPS / SOCKS5 / SOCKS5h proxy manager (strict routing, never silently falls back to direct).</li>
-      <li><b>Selective JSON Export / Import</b>: Export or import Models, Global Prompt, Proxies, and Project Prompt in a cross-IDE JSON format (interoperable with AIGitMuse for VS Code).</li>
-      <li><b>Bilingual UI (EN / 中文) &amp; Offline Ready</b>: Switch English/Chinese anytime in Settings; API keys are stored safely in JetBrains <code>PasswordSafe</code>.</li>
+      <li><b>Ultra-Light &amp; Native</b>: Pure Kotlin (&lt; 1.5 MB), zero Node/Rust/Go sidecar processes, instant startup, non-blocking async <code>PasswordSafe</code> storage.</li>
+      <li><b>One-Click Streaming Commit</b>: Analyzes only your checked Git files (<code>ADDED / MODIFIED / DELETED / RENAMED</code>) and streams Conventional Commits right into the Commit box.</li>
+      <li><b>3 Major LLM Protocols</b>: Native <code>OpenAI Chat Completions</code>, <code>OpenAI Responses</code>, and <code>Anthropic Messages</code> with live endpoint preview, model discovery, thinking levels, and real chat testing.</li>
+      <li><b>Dual-Layer Prompts</b>: Global Prompt template + per-project Prompt rules composed automatically.</li>
+      <li><b>Strict Named Proxies</b>: HTTP / HTTPS / SOCKS5 / SOCKS5h per provider, never silently falls back to direct.</li>
+      <li><b>Selective JSON Config Sync</b>: Export/import Models, Prompts, and Proxies across machines &amp; between IDEA and VS Code.</li>
+      <li><b>Bilingual UI (EN / 中文) &amp; Offline Ready</b>: Switch language anytime in Settings; works completely offline with local/intranet LLMs.</li>
     </ul>
+    <p><b>Docs &amp; User Guide:</b> <a href="https://github.com/wahllllll/AIGitMuse/blob/main/docs/USER_GUIDE.md">English</a> | <a href="https://github.com/wahllllll/AIGitMuse/blob/main/docs/USER_GUIDE.zh-CN.md">简体中文</a> | <a href="https://github.com/wahllllll/AIGitMuse/blob/main/docs/USER_GUIDE.ja.md">日本語</a></p>
     ]]></description>
 
     <change-notes><![CDATA[
     <h3>0.1.1</h3>
     <ul>
-      <li>Enforced required provider fields (Display Name, Base URL, API Key) with clear prompts before fetching models, adding models, or running model tests.</li>
-      <li>Upgraded Overview with hero banner &amp; live commit demo GIF, added EN / 中文 UI language switch (English default).</li>
-      <li>Added Show/Hide API Key button, adaptive Settings layout with 1px themed splitter, native loading spinner, popup result dialogs, live provider name sync, and smart popup model picker when no default is set.</li>
-      <li>Eliminated Apply lag via non-blocking async PasswordSafe storage with in-memory cache.</li>
+      <li>Fixed Overview banner/GIF sizing to fit IDEA Plugins detail pane cleanly without horizontal overflow.</li>
+      <li>Enforced required provider fields (Display Name, Base URL, API Key) before fetching, adding, or testing models.</li>
+      <li>Added EN / 中文 UI language switch (English default), Show/Hide API Key, adaptive 1px themed splitter, native loading spinner, smart popup model picker, and zero-lag async PasswordSafe storage.</li>
+      <li>Added trilingual README &amp; step-by-step User Guides (EN / 简体中文 / 日本語).</li>
     </ul>
     <h3>0.1.0</h3>
     <ul>
       <li>Initial open-source release for IntelliJ Platform (2024.1 – 2026.2+).</li>
-      <li>Commit toolbar action with hover tooltip, smart popup model picker when no default is set, streaming backfill, and click-to-cancel.</li>
-      <li>5-Tab native Settings UI with English/Chinese switch (default English), Show/Hide API key, adaptive layout with 1px themed splitter, loading animations, and zero-lag async PasswordSafe storage.</li>
-      <li>Selective JSON configuration export and import across machines and IDEs.</li>
     </ul>
     ]]></change-notes>
 

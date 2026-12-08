@@ -8,10 +8,18 @@
     <a href="./README.ja.md">日本語</a>
   </p>
   <p>
-    <img src="https://img.shields.io/badge/version-0.1.1-3574f0?style=flat-square" alt="版本 0.1.1" />
+    <a href="https://github.com/wahllllll/AIGitMuse/releases"><img src="https://img.shields.io/badge/release-v0.1.1-3574f0?style=flat-square" alt="版本 v0.1.1" /></a>
     <img src="https://img.shields.io/badge/IDEA-2024.1%20--%202026.2%2B-orange?style=flat-square" alt="IntelliJ IDEA" />
     <img src="https://img.shields.io/badge/VS%20Code-1.85%2B-007acc?style=flat-square" alt="VS Code" />
     <img src="https://img.shields.io/badge/license-MIT-57965c?style=flat-square" alt="MIT License" />
+  </p>
+  <p>
+    📖 <strong>分步使用手册：</strong>
+    <a href="./docs/USER_GUIDE.zh-CN.md">简体中文</a> ·
+    <a href="./docs/USER_GUIDE.md">English</a> ·
+    <a href="./docs/USER_GUIDE.ja.md">日本語</a>
+    &nbsp;|&nbsp;
+    📦 <a href="https://github.com/wahllllll/AIGitMuse/releases"><strong>前往 Releases 下载离线安装包 (v0.1.1)</strong></a>
   </p>
 </div>
 
@@ -23,18 +31,21 @@
   <img src="./docs/assets/demo-commit-flow.gif" alt="AIGitMuse 操作演示动图" width="840" />
 </div>
 
-## 🌟 核心特性
+## 🏆 为什么选择 AIGitMuse？（核心优势）
 
-| 特性 | 说明 |
+市面上不少 AI Commit 插件体积臃肿、强绑单一接口、把大段 lock 文件直接塞给模型浪费 Token，或在保存密钥时卡死 IDE。**AIGitMuse** 专为轻量、高效、安全与多环境开发打造：
+
+| 核心优势 | 解决的痛点与设计亮点 |
 | :--- | :--- |
-| **双端原生 · 极低内存** | IDEA 端纯 Kotlin（`< 1.5 MB`），VS Code 端纯 TypeScript（`< 300 KB`），无常驻后台子进程，启动零感知。 |
-| **三大主流 AI 协议** | 原生支持 `OpenAI Chat Completions`、`OpenAI Responses`、`Anthropic Messages`，切换协议自动更新占位示例与最终请求地址预览。 |
-| **一键拉取模型 & 实测** | 根据站点配置拉取可用模型目录（支持搜索过滤与多选导入）；支持思考等级（`off / low / medium / high / xhigh / max`）与真实对话测速。 |
-| **智能 Diff 分类** | 精准识别 `ADDED / MODIFIED / DELETED / RENAMED` 变更，新增文件走 `git diff --cached HEAD`，自动跳过锁文件与二进制并保护 Token 预算。 |
-| **全局 + 项目双层提示词** | 预设 Conventional Commits 中文规范（标题 + 要点列表），当前项目提示词自动组合生效。 |
-| **命名代理路由** | 支持 HTTP / HTTPS / SOCKS5 / SOCKS5h 命名代理（默认模板 `127.0.0.1:7890`），代理不可达直接提示，绝不静默降级直连。 |
-| **JSON 配置选择性导入导出** | 自由勾选导出/导入「模型配置 / 全局提示词 / 代理 / 当前项目提示词 / 是否包含密钥」，**IDEA 与 VS Code 100% 互通**，换电脑一键恢复。 |
-| **中英切换 & 离线就绪** | 设置页支持 `EN / 中文` 实时切换（默认英文）；API Key 存入系统钥匙串（`PasswordSafe` / `SecretStorage`）；支持完全离线导入与内网私有大模型。 |
+| **⚡ 极轻双端原生 · 零后台进程** | IDEA 端纯 **Kotlin**（`< 1.5 MB`），VS Code 端纯 **TypeScript**（`< 300 KB`）；不塞任何 Node/Rust/Go 子进程，不拖慢启动，不触发企业安全软件拦截。 |
+| **🎯 只分析你勾选的文件 · 智能 Diff 分类** | 深度集成官方 `Git4Idea` 与 `vscode.git`；精准识别 `ADDED / MODIFIED / DELETED / RENAMED`，新增文件走 `git diff --cached HEAD`，自动跳过锁文件与二进制并按字符预算裁剪。 |
+| **🔌 原生支持三大主流 AI 协议** | 同时支持 **OpenAI Chat Completions**、**OpenAI Responses** 与 **Anthropic Messages**；切换协议自动更新占位示例与最终请求 URL 预览（告别 `/v1` 踩坑）；支持一键拉取模型目录（带搜索过滤）、思考等级（`off ~ max`）与真实对话测速。 |
+| **🧩 全局 + 项目双层提示词** | 全局沉淀团队 Conventional Commits 规范（标题 + 要点列表），当前项目提示词（`.idea/aigitmuse-project.xml`）按项目独立配置并自动组合生效，互不污染。 |
+| **🛡️ 严格命名代理路由** | 内置多代理管理（HTTP / HTTPS / SOCKS5 / SOCKS5h，默认模板 `127.0.0.1:7890`），按站点自由绑定；代理不可达时明确报错，绝不静默降级直连。 |
+| **🔄 JSON 配置选择性导入导出（跨机 & 跨 IDE 互通）** | 支持全选或按模块勾选导出/导入 **模型配置 / 全局提示词 / 代理 / 当前项目提示词**（可选是否包含密钥），**IDEA 与 VS Code 100% 互通**，换电脑几秒恢复全部环境。 |
+| **🚀 异步密钥缓存 · Apply 零卡顿** | API Key 与代理密码存入系统钥匙串（`PasswordSafe` / `SecretStorage`），后台线程异步落盘 + 内存缓存，保存配置毫秒响应、绝不卡死 UI。 |
+| **🔒 纯 BYOK · 零遥测 · 完全支持离线安装** | 代码 Diff 仅直连你配置的模型地址，无任何第三方统计或中转；自包含 `.zip` / `.vsix` 支持纯内网离线导入并直连 Ollama / vLLM / 公司私有网关。 |
+| **🌐 中英一键切换 & 智能快捷选模型** | 设置页右上角一键切换 `EN / 中文`；未设默认模型时点击 Commit 图标直接就近弹出站点/模型选择菜单，随选随用。 |
 
 <div align="center">
   <img src="./docs/assets/promo-02-multi-protocol.png" alt="多协议引擎" width="420" />
@@ -45,29 +56,20 @@
 
 ---
 
-## 📦 安装方式（支持在线市场 & 离线导入）
+## 📦 快速安装
+
+> 想要从下载、导入、配置站点到一键生成的完整分步说明？请查看 **[完整中文使用手册](./docs/USER_GUIDE.zh-CN.md)**。
 
 ### IntelliJ IDEA（2024.1 – 2026.2+ 及全系 JetBrains IDE）
-* **离线导入**：下载 `dist/AIGitMuse-0.1.1-intellij.zip`（或前往 [Releases](https://github.com/wahllllll/AIGitMuse/releases)）→ `Settings → Plugins → ⚙ → Install Plugin from Disk...` 选择压缩包即可。
-* **在线安装**：在 JetBrains Marketplace 搜索 `AIGitMuse` 安装。
+1. **离线安装（推荐）**：前往 **[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** 下载 `AIGitMuse-0.1.1-intellij.zip` → `Settings → Plugins → ⚙ → Install Plugin from Disk...` 选择导入。
+2. **在线安装**：上架 JetBrains Marketplace 后可直接搜索 `AIGitMuse` 安装。
 
 ### VS Code / Cursor / Trae / Windsurf
-* **离线导入**：下载 `dist/aigitmuse-0.1.1-vscode.vsix` → Extensions 面板 `⋯ → Install from VSIX...`，或执行：
-  ```bash
-  code --install-extension aigitmuse-0.1.1-vscode.vsix
-  ```
-* **在线安装**：在 VS Code Marketplace 或 Open VSX 搜索 `AIGitMuse`。
-
----
-
-## 🔄 跨电脑 / 跨 IDE 配置导入导出
-
-在设置页顶部点击 **导出配置 / 导入配置 (JSON)**，可按需全选或勾选任意组合：
-- **模型配置**（服务商站点、协议、API 地址、模型列表、思考等级）
-- **全局提示词**
-- **代理配置**
-- **当前项目提示词**
-- **包含 API Key 与代理密码**（换机迁移勾选一步带走，分享团队模板取消勾选自动脱敏）
+1. **离线安装**：前往 **[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** 下载 `aigitmuse-0.1.1-vscode.vsix` → Extensions `⋯ → Install from VSIX...`，或执行：
+   ```bash
+   code --install-extension aigitmuse-0.1.1-vscode.vsix
+   ```
+2. **在线安装**：在 VS Code Marketplace 或 Open VSX 搜索 `AIGitMuse`。
 
 ---
 

@@ -1,2 +1,2 @@
-5e4787bb61675dbfd7bb9d2f9deaa789f04db241a964c7ed3367392e8257d78c  AIGitMuse-0.1.1-intellij.zip
+6a765d05ad1655834e812cc3dc64774e4e4e21b60be3d31497c96708c2b25380  AIGitMuse-0.1.1-intellij.zip
 46017291a0e0b7f596eff141be6223cc9bc1b8efc78bb0c6d0cf785aa4fb093e  aigitmuse-0.1.1-vscode.vsix

@@ -8,10 +8,18 @@
     <strong>日本語</strong>
   </p>
   <p>
-    <img src="https://img.shields.io/badge/version-0.1.1-3574f0?style=flat-square" alt="Version 0.1.1" />
+    <a href="https://github.com/wahllllll/AIGitMuse/releases"><img src="https://img.shields.io/badge/release-v0.1.1-3574f0?style=flat-square" alt="Release v0.1.1" /></a>
     <img src="https://img.shields.io/badge/IDEA-2024.1%20--%202026.2%2B-orange?style=flat-square" alt="IntelliJ IDEA" />
     <img src="https://img.shields.io/badge/VS%20Code-1.85%2B-007acc?style=flat-square" alt="VS Code" />
     <img src="https://img.shields.io/badge/license-MIT-57965c?style=flat-square" alt="MIT License" />
+  </p>
+  <p>
+    📖 <strong>ステップ別ユーザーガイド：</strong>
+    <a href="./docs/USER_GUIDE.ja.md">日本語</a> ·
+    <a href="./docs/USER_GUIDE.md">English</a> ·
+    <a href="./docs/USER_GUIDE.zh-CN.md">简体中文</a>
+    &nbsp;|&nbsp;
+    📦 <a href="https://github.com/wahllllll/AIGitMuse/releases"><strong>オフライン版をダウンロード (v0.1.1)</strong></a>
   </p>
 </div>
 
@@ -23,18 +31,18 @@
   <img src="./docs/assets/demo-commit-flow.gif" alt="AIGitMuse コミット生成デモ" width="840" />
 </div>
 
-## 🌟 主な機能
+## 🏆 AIGitMuse が選ばれる理由（主な強み）
 
-| 機能 | 概要 |
+| 強み | 特徴とメリット |
 | :--- | :--- |
-| **両 IDE ネイティブ・超軽量** | IntelliJ IDEA 版は純粋な Kotlin（`< 1.5 MB`）、VS Code 版は純粋な TypeScript（`< 300 KB`）。常駐バックグラウンドプロセス不要で高速起動。 |
-| **3 大 LLM プロトコル対応** | `OpenAI Chat Completions`、`OpenAI Responses`、`Anthropic Messages` をネイティブサポート。エンドポイント URL をリアルタイムにプレビュー。 |
-| **モデル一覧取得・実通信テスト** | ワンクリックでモデル一覧を取得し検索・複数選択インポートが可能。モデル別の思考レベル（`off / low / medium / high / xhigh / max`）や疎通テストにも対応。 |
-| **スマート Diff 分類** | `ADDED / MODIFIED / DELETED / RENAMED` を正確に識別し、ロックファイルやバイナリを除外しながらトークン上限内で最適化。 |
-| **グローバル＋プロジェクト二重プロンプト** | Conventional Commits 標準テンプレートを内蔵し、プロジェクト固有ルールと自動合成して生成。 |
-| **名前付きプロキシ管理** | HTTP / HTTPS / SOCKS5 / SOCKS5h（初期テンプレート `127.0.0.1:7890`）に対応。プロキシ到達不可時は明示的に通知し、無断で直結フォールバックしません。 |
-| **JSON 設定の選択的エクスポート／インポート** | モデル・グローバルプロンプト・プロキシ・プロジェクトプロンプトを自由に選択して JSON 保存／復元可能。**IDEA と VS Code 間で完全互換**。 |
-| **日英中対応・オフライン導入** | API キーは `PasswordSafe` / `SecretStorage` に安全保管。完全自己完結の `.zip` / `.vsix` で閉域網・ローカル LLM 環境にも導入可能。 |
+| **⚡ 超軽量・完全ネイティブ** | IntelliJ IDEA 版は純粋な **Kotlin**（`< 1.5 MB`）、VS Code 版は純粋な **TypeScript**（`< 300 KB`）。常駐バックグラウンドプロセス不要で起動も軽快。 |
+| **🎯 選択ファイルのみ解析・スマート Diff 分類** | 公式 `Git4Idea` / `vscode.git` と密結合。`ADDED / MODIFIED / DELETED / RENAMED` を正確に識別し、ロックファイルやバイナリを除外してトークン消費を最適化。 |
+| **🔌 3 大 LLM プロトコル標準対応** | **OpenAI Chat Completions**・**OpenAI Responses**・**Anthropic Messages** をネイティブ対応。最終 URL プレビュー、モデル一覧取得（検索付き）、思考レベル（`off ~ max`）、実通信テストを搭載。 |
+| **🧩 グローバル＋プロジェクト二重プロンプト** | 共通の Conventional Commits ルールを保ちつつ、プロジェクトごとの独自ルール（`.idea/aigitmuse-project.xml`）を自動合成。 |
+| **🛡️ 厳格な名前付きプロキシ管理** | HTTP / HTTPS / SOCKS5 / SOCKS5h（初期テンプレート `127.0.0.1:7890`）をプロバイダー別に指定可能。到達不可時は明示的に通知し、無断で直結しません。 |
+| **🔄 JSON 設定の選択的同期（IDEA ↔ VS Code 互換）** | モデル・グローバルプロンプト・プロキシ・プロジェクトプロンプトを自由に選んで JSON 保存／復元可能。別 PC や別 IDE へ瞬時に移行できます。 |
+| **🚀 非同期シークレット保存・フリーズゼロ** | API キーは `PasswordSafe` / `SecretStorage` に非同期保存されるため、設定の Apply 時も一切引っかかりません。 |
+| **🔒 BYOK・テレメトリゼロ・完全オフライン対応** | 外部サーバーへの送信は一切なし。自己完結の `.zip` / `.vsix` で閉域網やローカル LLM（Ollama / vLLM）でもそのまま動作します。 |
 
 <div align="center">
   <img src="./docs/assets/promo-02-multi-protocol.png" alt="マルチプロトコルエンジン" width="420" />
@@ -45,41 +53,15 @@
 
 ---
 
-## 📦 インストール方法（オンライン／オフライン両対応）
+## 📦 クイックインストール
 
-### IntelliJ IDEA（2024.1 – 2026.2+ および JetBrains IDE 全般）
-* **オフライン導入**：`dist/AIGitMuse-0.1.1-intellij.zip`（または [Releases](https://github.com/wahllllll/AIGitMuse/releases)）をダウンロード → `Settings → Plugins → ⚙ → Install Plugin from Disk...`
-* **オンライン導入**：JetBrains Marketplace で `AIGitMuse` を検索してインストール。
+> 詳しい導入・設定手順は **[ステップ別ユーザーガイド](./docs/USER_GUIDE.ja.md)** をご覧ください。
+
+### IntelliJ IDEA（2024.1 – 2026.2+）
+* **オフライン導入**：**[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** から `AIGitMuse-0.1.1-intellij.zip` をダウンロード → `Settings → Plugins → ⚙ → Install Plugin from Disk...`
 
 ### VS Code / Cursor / Trae / Windsurf
-* **オフライン導入**：`dist/aigitmuse-0.1.1-vscode.vsix` をダウンロード → Extensions `⋯ → Install from VSIX...`、または以下を実行：
-  ```bash
-  code --install-extension aigitmuse-0.1.1-vscode.vsix
-  ```
-* **オンライン導入**：VS Code Marketplace または Open VSX で `AIGitMuse` を検索。
-
----
-
-## 🔄 設定の選択的エクスポート／インポート（JSON）
-
-設定画面上部の **Export JSON / Import JSON** から、移行したい項目を個別に選択できます：
-- **モデル設定**（プロバイダー・プロトコル・エンドポイント・モデル一覧・思考レベル）
-- **グローバルプロンプト**
-- **プロキシ設定**
-- **プロジェクトプロンプト**
-- **API キー・プロキシパスワードを含める**（別 PC への移行時にオン／チーム共有時はオフ）
-
----
-
-## 🛠 ローカルビルド
-
-```bash
-# VS Code 拡張機能
-cd packages/vscode && npm install && npm run typecheck && npm test && npm run build && npm run package
-
-# IntelliJ IDEA プラグイン
-cd packages/intellij && ./gradlew test buildPlugin
-```
+* **オフライン導入**：**[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** から `aigitmuse-0.1.1-vscode.vsix` をダウンロード → Extensions `⋯ → Install from VSIX...` または `code --install-extension aigitmuse-0.1.1-vscode.vsix`
 
 ## 📄 ライセンス
 
