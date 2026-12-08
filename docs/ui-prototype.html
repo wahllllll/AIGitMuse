@@ -1,0 +1,2412 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AIGitMuse · UI 原型、Icon 选型与插件市场效果预览</title>
+  <style>
+    :root {
+      --font-ui: "Segoe UI", "PingFang SC", "Microsoft YaHei UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, "Courier New", monospace;
+      --radius-island: 10px;
+      --radius-md: 6px;
+      --radius-sm: 4px;
+      --transition: 140ms ease;
+    }
+
+    :root[data-theme="dark"] {
+      --canvas: #141518;
+      --island: #1e1f22;
+      --surface: #25272b;
+      --surface-elev: #2b2d30;
+      --surface-hover: #31343a;
+      --input-bg: #1b1c1f;
+      --border: #35373c;
+      --border-strong: #464950;
+      --text: #dfe1e5;
+      --text-secondary: #9da0a8;
+      --text-muted: #72767f;
+      --accent: #3574f0;
+      --accent-hover: #4682f5;
+      --accent-soft: rgba(53, 116, 240, 0.16);
+      --accent-border: rgba(84, 138, 247, 0.55);
+      --green: #57965c;
+      --green-soft: rgba(87, 150, 92, 0.18);
+      --green-text: #7ec884;
+      --amber: #d9a043;
+      --amber-soft: rgba(217, 160, 67, 0.16);
+      --red: #db5860;
+      --red-soft: rgba(219, 88, 96, 0.16);
+      --purple: #a77ef5;
+      --purple-soft: rgba(167, 126, 245, 0.16);
+      --git-mod: #548af7;
+      --git-add: #6aab73;
+      --git-del: #9da0a8;
+      --diff-add-bg: rgba(73, 156, 84, 0.16);
+      --diff-del-bg: rgba(219, 88, 96, 0.14);
+      --shadow-dialog: 0 22px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px #393b40;
+      --shadow-toast: 0 10px 30px rgba(0, 0, 0, 0.5);
+      --tooltip-bg: #2b2d30;
+    }
+
+    :root[data-theme="light"] {
+      --canvas: #eaecf0;
+      --island: #ffffff;
+      --surface: #f7f8fa;
+      --surface-elev: #eef0f4;
+      --surface-hover: #e5e8ef;
+      --input-bg: #ffffff;
+      --border: #d8dce3;
+      --border-strong: #bfc5d0;
+      --text: #1c1e22;
+      --text-secondary: #5a606c;
+      --text-muted: #848b98;
+      --accent: #3574f0;
+      --accent-hover: #2964da;
+      --accent-soft: rgba(53, 116, 240, 0.11);
+      --accent-border: rgba(53, 116, 240, 0.48);
+      --green: #2b8a3e;
+      --green-soft: rgba(43, 138, 62, 0.12);
+      --green-text: #227232;
+      --amber: #b7791f;
+      --amber-soft: rgba(183, 121, 31, 0.12);
+      --red: #d13b44;
+      --red-soft: rgba(209, 59, 68, 0.12);
+      --purple: #7849d6;
+      --purple-soft: rgba(120, 73, 214, 0.12);
+      --git-mod: #2964da;
+      --git-add: #2b8a3e;
+      --git-del: #7b8290;
+      --diff-add-bg: rgba(43, 138, 62, 0.11);
+      --diff-del-bg: rgba(209, 59, 68, 0.10);
+      --shadow-dialog: 0 18px 50px rgba(24, 30, 42, 0.18), 0 0 0 1px #cfd5df;
+      --shadow-toast: 0 10px 28px rgba(24, 30, 42, 0.16);
+      --tooltip-bg: #1e1f22;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--canvas);
+      color: var(--text);
+      font-family: var(--font-ui);
+      font-size: 13px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select, textarea { font-family: inherit; font-size: 13px; color: inherit; }
+
+    /* Brand Icon Image Helper (live-synced across all 5 views) */
+    .muse-img {
+      display: inline-block;
+      object-fit: cover;
+      border-radius: 22%;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    /* Prototype Switcher Top Banner */
+    .proto-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 16px;
+      background: var(--island);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .proto-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+    .proto-badge {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      border: 1px solid var(--accent-border);
+    }
+    .proto-views {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      background: var(--surface);
+      padding: 3px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .proto-view-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: background var(--transition), color var(--transition);
+    }
+    .proto-view-btn:hover { color: var(--text); background: var(--surface-hover); }
+    .proto-view-btn.active { background: var(--accent); color: #fff; }
+    .proto-actions { display: flex; align-items: center; gap: 8px; }
+
+    /* Native Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 28px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-elev);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background var(--transition), border-color var(--transition), opacity var(--transition);
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-hover); border-color: var(--text-muted); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-green { background: var(--green); border-color: var(--green); color: #fff; }
+    .btn-green:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-ghost { background: transparent; border-color: transparent; color: var(--text-secondary); }
+    .btn-ghost:hover:not(:disabled) { background: var(--surface-hover); color: var(--text); border-color: transparent; }
+    .btn-danger { color: var(--red); }
+    .btn-danger:hover:not(:disabled) { background: var(--red-soft); border-color: rgba(219, 88, 96, 0.45); }
+    .btn-sm { height: 24px; padding: 0 9px; font-size: 12px; }
+    .btn-icon {
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .btn-icon:hover { background: var(--surface-hover); color: var(--text); }
+
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 5px 9px;
+      color: var(--text);
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .field-input, .field-select { height: 28px; }
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+    .field-input::placeholder, .field-textarea::placeholder { color: var(--text-muted); }
+    .field-textarea {
+      resize: vertical;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      padding: 8px 10px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 500;
+      background: var(--surface-elev);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+    .tag-blue { background: var(--accent-soft); color: var(--accent-hover); border-color: var(--accent-border); }
+    .tag-green { background: var(--green-soft); color: var(--green-text); border-color: rgba(87, 150, 92, 0.35); }
+    .tag-amber { background: var(--amber-soft); color: var(--amber); border-color: rgba(217, 160, 67, 0.35); }
+    .tag-purple { background: var(--purple-soft); color: var(--purple); border-color: rgba(167, 126, 245, 0.35); }
+
+    .stage { padding: 16px; max-width: 1360px; margin: 0 auto; }
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+
+    /* =========================================================================
+       VIEW 1: IDEA 2026 Commit Workbench
+       ========================================================================= */
+    .ide-frame {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-dialog);
+      min-height: 670px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .ide-header {
+      height: 38px;
+      background: var(--island);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      gap: 12px;
+      user-select: none;
+    }
+    .ide-header-left, .ide-header-right { display: flex; align-items: center; gap: 10px; }
+    .ide-proj-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: var(--surface);
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+    .ide-proj-badge {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #3574f0, #6f42c1);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+    .ide-branch-pill { display: inline-flex; align-items: center; gap: 5px; color: var(--text-secondary); font-size: 12.5px; }
+    .win-dots { display: flex; align-items: center; gap: 12px; color: var(--text-muted); font-size: 13px; margin-left: 8px; }
+    .ide-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 38px 340px 1fr;
+      gap: 6px;
+      padding: 6px;
+      background: var(--canvas);
+    }
+    .ide-stripe { display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 6px; }
+    .stripe-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .stripe-btn.active { background: var(--accent-soft); color: var(--accent-hover); }
+
+    .island {
+      background: var(--island);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-island);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .island-titlebar {
+      height: 34px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+    .changes-list { flex: 1; padding: 8px; overflow-y: auto; }
+    .changes-group-header { display: flex; align-items: center; gap: 6px; padding: 4px 6px; font-size: 12.5px; font-weight: 500; }
+    .change-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 8px 5px 22px;
+      border-radius: 5px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .change-item:hover { background: var(--surface-hover); }
+    .change-item.selected-diff { background: var(--accent-soft); }
+    .change-item input[type="checkbox"] { accent-color: var(--accent); cursor: pointer; }
+    .file-name { font-size: 12.5px; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .file-path { font-size: 11px; color: var(--text-muted); }
+    .file-status { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; width: 16px; text-align: center; }
+    .st-M { color: var(--git-mod); }
+    .st-A { color: var(--git-add); }
+    .st-D { color: var(--git-del); text-decoration: line-through; }
+
+    .commit-box-wrap { border-top: 1px solid var(--border); display: flex; flex-direction: column; background: var(--island); }
+    .commit-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 8px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .commit-toolbar-group { display: flex; align-items: center; gap: 4px; }
+    .muse-trigger {
+      width: 28px;
+      height: 26px;
+      border-radius: 5px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: background var(--transition), box-shadow var(--transition);
+    }
+    .muse-trigger:hover { background: rgba(53, 116, 240, 0.28); box-shadow: 0 0 0 2px var(--accent-soft); }
+    .muse-trigger.is-loading { border-color: var(--red); background: var(--red-soft); }
+    .muse-trigger .tooltip {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) translateY(2px);
+      background: var(--tooltip-bg);
+      color: #f2f4f8;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 11.5px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      box-shadow: var(--shadow-toast);
+      transition: opacity 120ms ease, transform 120ms ease;
+      z-index: 30;
+    }
+    .muse-trigger:hover .tooltip { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .commit-textarea {
+      width: 100%;
+      height: 158px;
+      border: 0;
+      outline: none;
+      resize: none;
+      padding: 10px 12px;
+      background: var(--input-bg);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .commit-status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 10px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-secondary);
+      min-height: 24px;
+    }
+    .commit-footer { padding: 8px 10px; display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--border); }
+
+    .diff-viewer { flex: 1; display: flex; flex-direction: column; font-family: var(--font-mono); font-size: 12px; }
+    .diff-tabs { display: flex; align-items: center; gap: 4px; padding: 6px 10px 0; border-bottom: 1px solid var(--border); background: var(--island); }
+    .diff-tab {
+      padding: 5px 12px 7px;
+      border-radius: 6px 6px 0 0;
+      border: 1px solid var(--accent-border);
+      border-bottom: 2px solid var(--accent);
+      background: var(--accent-soft);
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .diff-code { flex: 1; padding: 10px 0; overflow: auto; line-height: 1.6; }
+    .diff-line { display: grid; grid-template-columns: 44px 18px 1fr; padding: 0 12px; white-space: pre; }
+    .diff-ln { color: var(--text-muted); text-align: right; padding-right: 10px; user-select: none; }
+    .diff-add { background: var(--diff-add-bg); }
+    .diff-del { background: var(--diff-del-bg); }
+    .diff-hunk { color: var(--accent-hover); background: var(--accent-soft); padding-top: 2px; padding-bottom: 2px; margin: 4px 0; }
+
+    .ide-balloon {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      width: 340px;
+      background: var(--surface-elev);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--amber);
+      border-radius: 8px;
+      padding: 11px 13px;
+      box-shadow: var(--shadow-toast);
+      display: none;
+      z-index: 40;
+    }
+    .ide-balloon.show { display: block; }
+    .ide-balloon.success { border-left-color: var(--green); }
+    .ide-balloon-title { font-weight: 600; font-size: 12.5px; margin-bottom: 3px; display: flex; justify-content: space-between; align-items: center; }
+    .ide-balloon-body { font-size: 12px; color: var(--text-secondary); }
+
+    /* =========================================================================
+       VIEW 2 & VIEW 5 Shared Settings Window Frame
+       ========================================================================= */
+    .settings-window {
+      background: var(--island);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow-dialog);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 690px;
+    }
+    .settings-titlebar {
+      height: 36px;
+      padding: 0 14px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+    .settings-shell { flex: 1; display: grid; grid-template-columns: 215px 1fr; min-height: 0; }
+    .settings-tree { background: var(--surface); border-right: 1px solid var(--border); padding: 10px 8px; font-size: 12.5px; }
+    .tree-search {
+      width: 100%;
+      height: 26px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0 8px;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+    .tree-node { padding: 5px 8px; border-radius: 5px; color: var(--text-secondary); display: flex; align-items: center; gap: 6px; }
+    .tree-node.indent { padding-left: 22px; }
+    .tree-node.active { background: var(--accent); color: #fff; font-weight: 500; }
+
+    .settings-content { display: flex; flex-direction: column; min-width: 0; }
+    .settings-breadcrumb { padding: 10px 18px 0; display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--text-secondary); }
+    .settings-breadcrumb strong { color: var(--text); font-size: 14px; }
+
+    .jb-tabs { display: flex; align-items: center; gap: 2px; padding: 10px 18px 0; border-bottom: 1px solid var(--border); }
+    .jb-tab {
+      position: relative;
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 7px 14px 9px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      border-radius: 5px 5px 0 0;
+    }
+    .jb-tab:hover { color: var(--text); background: var(--surface-hover); }
+    .jb-tab.active { color: var(--text); font-weight: 600; }
+    .jb-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: -1px;
+      height: 2.5px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
+    .tab-pane { display: none; flex: 1; padding: 16px 18px; overflow-y: auto; }
+    .tab-pane.active { display: block; }
+
+    .active-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .active-summary-left { display: flex; align-items: center; gap: 8px; font-size: 12.5px; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); display: inline-block; }
+
+    .provider-split { display: grid; grid-template-columns: 220px 1fr; gap: 14px; align-items: start; }
+    .jb-list-box { border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); overflow: hidden; }
+    .jb-list-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 8px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .provider-item { padding: 8px 10px; border-bottom: 1px solid var(--border); cursor: pointer; display: flex; flex-direction: column; gap: 3px; }
+    .provider-item:last-child { border-bottom: 0; }
+    .provider-item:hover { background: var(--surface-hover); }
+    .provider-item.active { background: var(--accent-soft); box-shadow: inset 2.5px 0 0 var(--accent); }
+    .provider-item-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-weight: 600; font-size: 12.5px; }
+    .provider-item-sub { font-size: 11px; color: var(--text-muted); display: flex; align-items: center; justify-content: space-between; }
+
+    .dsl-card { border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); padding: 14px 16px; }
+    .dsl-section-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .dsl-grid { display: grid; grid-template-columns: 96px 1fr; gap: 10px 12px; align-items: center; }
+    .dsl-label { text-align: right; font-size: 12.5px; color: var(--text-secondary); }
+    .dsl-hint { grid-column: 2; font-size: 11.5px; color: var(--text-muted); margin-top: -5px; font-family: var(--font-mono); word-break: break-all; }
+    .input-with-btn { display: flex; gap: 6px; align-items: center; }
+    .divider { height: 1px; background: var(--border); margin: 14px 0; }
+
+    .jb-table-wrap { border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; background: var(--input-bg); }
+    .jb-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .jb-table th { text-align: left; padding: 6px 8px; background: var(--surface-elev); border-bottom: 1px solid var(--border); color: var(--text-secondary); font-weight: 600; }
+    .jb-table td { padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    .jb-table tr:last-child td { border-bottom: 0; }
+    .jb-table tr:hover td { background: var(--surface-hover); }
+    .jb-table input.cell-input, .jb-table select.cell-select {
+      height: 24px; padding: 2px 6px; font-size: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; width: 100%;
+    }
+    .test-result-bar { margin-top: 10px; padding: 8px 10px; border-radius: var(--radius-sm); font-size: 12px; font-family: var(--font-mono); display: none; }
+    .test-result-bar.show { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .test-result-bar.ok { background: var(--green-soft); color: var(--green-text); border: 1px solid rgba(87, 150, 92, 0.35); }
+    .test-result-bar.err { background: var(--red-soft); color: var(--red); border: 1px solid rgba(219, 88, 96, 0.35); }
+
+    .info-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      margin-bottom: 12px;
+      font-size: 12.5px;
+    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; align-items: center; }
+    .chip-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-elev);
+      color: var(--text-secondary);
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-family: var(--font-mono);
+      cursor: pointer;
+    }
+    .chip-btn:hover { color: var(--text); border-color: var(--accent); background: var(--accent-soft); }
+    .preview-box {
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--input-bg);
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      white-space: pre-wrap;
+      color: var(--text-secondary);
+    }
+
+    .about-hero {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px;
+      border-radius: var(--radius-island);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .about-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    .about-card { padding: 12px 14px; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border); }
+    .about-card h4 { margin: 0 0 4px; font-size: 13px; }
+    .about-card p { margin: 0; font-size: 12px; color: var(--text-secondary); }
+    .settings-footer { padding: 10px 16px; border-top: 1px solid var(--border); background: var(--surface); display: flex; align-items: center; justify-content: space-between; }
+
+    /* =========================================================================
+       VIEW 3: VS Code SCM Companion
+       ========================================================================= */
+    .vsc-frame {
+      background: var(--island);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow-dialog);
+      display: grid;
+      grid-template-columns: 48px 320px 1fr;
+      min-height: 540px;
+    }
+    .vsc-activity {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 0;
+      gap: 14px;
+      color: var(--text-muted);
+    }
+    .vsc-activity .act-on { color: var(--text); position: relative; }
+    .vsc-activity .act-on::before { content: ""; position: absolute; left: -13px; top: -4px; bottom: -4px; width: 2px; background: var(--accent); }
+    .vsc-scm { background: var(--island); border-right: 1px solid var(--border); display: flex; flex-direction: column; }
+    .vsc-scm-header {
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border);
+    }
+    .vsc-input-area { padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    .vsc-input-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; font-size: 11.5px; color: var(--text-secondary); }
+
+    /* =========================================================================
+       VIEW 4: 6 Icon Candidates Gallery
+       ========================================================================= */
+    .icon-gallery-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      background: var(--island);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-island);
+      padding: 14px 18px;
+    }
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .icon-card {
+      background: var(--island);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-island);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .icon-card.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+    .icon-stage {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 12px;
+      padding: 16px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .icon-sizes {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .size-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .size-pill.dark-bg { background: #1e1f22; color: #b5b8c0; }
+    .size-pill.light-bg { background: #f3f5f8; color: #4c525e; }
+    .icon-card-title { display: flex; align-items: center; justify-content: space-between; font-weight: 600; font-size: 13.5px; }
+    .icon-card-desc { font-size: 12px; color: var(--text-secondary); margin: 0; flex: 1; }
+
+    /* =========================================================================
+       VIEW 5: IDEA Marketplace Plugin Detail Page (GrepConsole Style)
+       ========================================================================= */
+    .mp-split {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 0;
+    }
+    .mp-list-pane {
+      border-right: 1px solid var(--border);
+      background: var(--island);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mp-top-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .mp-seg { display: flex; align-items: center; gap: 6px; }
+    .mp-seg-btn {
+      padding: 4px 12px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 500;
+      cursor: default;
+    }
+    .mp-seg-btn.active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--text); }
+    .mp-plugin-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+    }
+    .mp-plugin-row-muted {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 7px;
+      opacity: 0.65;
+    }
+    .mp-detail-pane {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background: var(--island);
+    }
+    .mp-detail-header {
+      padding: 18px 22px 10px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .mp-detail-meta { display: flex; align-items: flex-start; gap: 14px; }
+    .mp-detail-title { font-size: 20px; font-weight: 700; line-height: 1.2; margin-bottom: 4px; }
+    .mp-detail-sub { font-size: 12px; color: var(--text-secondary); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .mp-banner-wrap {
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      margin-bottom: 14px;
+      background: #14161c;
+    }
+    .mp-banner-wrap img { display: block; width: 100%; height: auto; }
+    .mp-tab-body { display: none; padding: 16px 22px; overflow-y: auto; flex: 1; }
+    .mp-tab-body.active { display: block; }
+    .mp-kv-grid { display: grid; grid-template-columns: 140px 1fr; gap: 8px 14px; font-size: 12.5px; }
+    .mp-kv-k { color: var(--text-secondary); }
+    .offline-box {
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-top: 12px;
+    }
+    .offline-box code {
+      background: var(--input-bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+    }
+
+    /* Modal Dialog */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-box {
+      width: 520px;
+      max-width: 100%;
+      background: var(--island);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      box-shadow: var(--shadow-dialog);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-head { padding: 11px 14px; background: var(--surface); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-weight: 600; }
+    .modal-body { padding: 12px 14px; max-height: 380px; overflow-y: auto; }
+    .modal-foot { padding: 10px 14px; background: var(--surface); border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .catalog-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 8px; border-radius: 5px; cursor: pointer; }
+    .catalog-item:hover { background: var(--surface-hover); }
+    .catalog-item label { display: flex; align-items: center; gap: 8px; cursor: pointer; flex: 1; }
+    .catalog-id { font-family: var(--font-mono); font-size: 12px; font-weight: 600; }
+    .catalog-meta { font-size: 11px; color: var(--text-muted); }
+
+    @media (max-width: 1000px) {
+      .ide-body, .settings-shell, .provider-split, .vsc-frame, .mp-split, .icon-grid, .about-grid { grid-template-columns: 1fr; }
+      .ide-stripe, .settings-tree, .vsc-activity, .mp-list-pane { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Prototype Navigation Bar -->
+  <header class="proto-bar">
+    <div class="proto-brand">
+      <img class="muse-img js-brand-icon" src="./assets/icons/icon-18-dragon-crest-monogram.png" width="22" height="22" alt="AIGitMuse" />
+      <span>AIGitMuse</span>
+      <span class="proto-badge">设计原型 · v0.2</span>
+    </div>
+
+    <div class="proto-views" role="tablist" aria-label="原型视图切换">
+      <button class="proto-view-btn" data-view="icon-gallery" type="button">1. 龙元素 Icon (已定#18)</button>
+      <button class="proto-view-btn active" data-view="idea-marketplace" type="button">2. IDEA 插件市场页</button>
+      <button class="proto-view-btn" data-view="idea-commit" type="button">3. IDEA 提交流程</button>
+      <button class="proto-view-btn" data-view="idea-settings" type="button">4. 设置页（5大Tab）</button>
+      <button class="proto-view-btn" data-view="vscode-scm" type="button">5. VS Code 端对照</button>
+    </div>
+
+    <div class="proto-actions">
+      <button class="btn btn-sm" id="themeToggleBtn" type="button">切换亮色主题</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <!-- =======================================================================
+         VIEW 1: 6 Icon Candidates Showcase (Live Preview Across Whole Prototype)
+         ======================================================================= -->
+    <section class="view-panel" id="view-icon-gallery">
+      <div class="icon-gallery-head">
+        <div>
+          <strong style="font-size:15px">AIGitMuse 龙元素 Icon 画廊（已定版 #18 · 保留 #13–#18）</strong>
+          <div style="font-size:12px; color:var(--text-secondary); margin-top:2px">
+            点击任意方案的「应用到原型预览」，顶部栏、插件市场（40×40）和 IDEA / VS Code 工具栏（16×16）会实时替换成该图标。
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px">
+          <span class="tag tag-blue">当前预览：<strong id="currentIconLabel">#18 双龙护 M · 银蓝旗舰徽章（已定版）</strong></span>
+          <button class="btn btn-sm btn-primary" id="goMarketFromIconsBtn" type="button">看市场页效果 &rarr;</button>
+        </div>
+      </div>
+      <div class="icon-grid" id="iconGalleryGrid"></div>
+    </section>
+
+    <!-- =======================================================================
+         VIEW 2: IDEA Marketplace Plugin Detail Page (GrepConsole Style)
+         ======================================================================= -->
+    <section class="view-panel active" id="view-idea-marketplace">
+      <div class="settings-window">
+        <div class="settings-titlebar">
+          <span>Settings — Plugins (Marketplace &amp; 离线导入预览)</span>
+          <span style="color:var(--text-muted)">&#10005;</span>
+        </div>
+
+        <div class="settings-shell">
+          <aside class="settings-tree">
+            <input class="tree-search" type="text" value="Plugins" readonly aria-label="Settings Search" />
+            <div class="tree-node">&#9656; Appearance &amp; Behavior</div>
+            <div class="tree-node">Keymap</div>
+            <div class="tree-node">&#9656; Editor</div>
+            <div class="tree-node active">Plugins</div>
+            <div class="tree-node">&#9656; Version Control</div>
+            <div class="tree-node">&#9656; Build, Execution, Deployment</div>
+            <div class="tree-node">&#9656; Tools</div>
+          </aside>
+
+          <div class="settings-content">
+            <div class="mp-top-tabs">
+              <div class="mp-seg">
+                <button class="mp-seg-btn active" type="button">Marketplace</button>
+                <button class="mp-seg-btn" type="button">Installed</button>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px">
+                <button class="btn btn-sm" id="offlineModalBtn" type="button">&#9881; Install Plugin from Disk...（离线导入）</button>
+              </div>
+            </div>
+
+            <div class="mp-split">
+              <!-- Left Search Results -->
+              <div class="mp-list-pane">
+                <input class="field-input" type="text" value="AIGitMuse" readonly aria-label="Search plugins" />
+                <div class="mp-plugin-row">
+                  <img class="muse-img js-brand-icon" src="./assets/icons/icon-18-dragon-crest-monogram.png" width="38" height="38" alt="AIGitMuse" />
+                  <div style="min-width:0; flex:1">
+                    <div style="font-weight:600; font-size:13px">AIGitMuse</div>
+                    <div style="font-size:11px; color:var(--text-secondary)">AI Git Commit · Kotlin Native</div>
+                    <div style="font-size:11px; color:var(--text-muted)">v0.1.0 &middot; MIT &middot; Free</div>
+                  </div>
+                </div>
+                <div class="mp-plugin-row-muted">
+                  <div style="width:36px;height:36px;border-radius:8px;background:var(--surface-elev);display:grid;place-items:center;font-weight:700;color:var(--text-muted)">GC</div>
+                  <div>
+                    <div style="font-weight:500; font-size:12.5px">Grep Console（参考样例）</div>
+                    <div style="font-size:11px; color:var(--text-muted)">Overview / What's New / Reviews / Additional Info</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Plugin Detail (Overview / What's New / Reviews / Additional Info) -->
+              <div class="mp-detail-pane">
+                <div class="mp-detail-header">
+                  <div class="mp-detail-meta">
+                    <img class="muse-img js-brand-icon" src="./assets/icons/icon-18-dragon-crest-monogram.png" width="52" height="52" alt="AIGitMuse" />
+                    <div>
+                      <div class="mp-detail-title">AIGitMuse</div>
+                      <div class="mp-detail-sub">
+                        <span class="tag tag-green">Free &middot; Open Source</span>
+                        <span>v0.1.0</span>
+                        <span>&#9733; 5.0</span>
+                        <span>IDE 2024.1 – 2026.2+</span>
+                        <span style="color:var(--accent-hover)">Plugin Homepage &#8599;</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div style="display:flex; gap:8px">
+                    <button class="btn btn-green" id="mockInstallPluginBtn" type="button">Install</button>
+                  </div>
+                </div>
+
+                <nav class="jb-tabs" id="mpTabs" role="tablist">
+                  <button class="jb-tab active" data-mptab="overview" type="button">Overview</button>
+                  <button class="jb-tab" data-mptab="whatsnew" type="button">What's New</button>
+                  <button class="jb-tab" data-mptab="reviews" type="button">Reviews</button>
+                  <button class="jb-tab" data-mptab="additional" type="button">Additional Info</button>
+                </nav>
+
+                <!-- Overview Tab -->
+                <div class="mp-tab-body active" id="mptab-overview">
+                  <div class="mp-banner-wrap" style="position:relative">
+                    <img id="mpSlideImg" src="./assets/promo-01-hero-dragon.png" alt="AIGitMuse Overview 宣传图" />
+                    <div style="display:flex; align-items:center; justify-content:space-between; padding:7px 12px; background:var(--surface); border-top:1px solid var(--border); gap:10px">
+                      <span id="mpSlideCaption" style="font-size:12px; color:var(--text-secondary)">1/6 主视觉 · 双龙护 M 旗舰宣传图</span>
+                      <div style="display:flex; gap:6px">
+                        <button class="btn btn-sm" id="mpPrevSlideBtn" type="button">&larr; 上一张</button>
+                        <button class="btn btn-sm btn-primary" id="mpNextSlideBtn" type="button">下一张 &rarr;</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div id="mpThumbStrip" style="display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; margin-bottom:12px"></div>
+                  <p style="margin:0 0 10px; font-size:13px">
+                    <strong>AIGitMuse</strong> 是一款轻量、原生、零后台进程的 AI Git Commit 助手（双端支持 <strong>IntelliJ IDEA</strong> 与 <strong>VS Code</strong>）。一键读取当前勾选的 Git 变更，按 Conventional Commits 规范流式生成清晰准确的提交说明并直接回填输入框。
+                  </p>
+                  <ul style="margin:0 0 12px; padding-left:18px; color:var(--text-secondary); font-size:12.5px; line-height:1.75">
+                    <li><strong>极轻原生体验</strong>：IDEA 端纯 Kotlin 实现（安装包 &lt; 2 MB），深度集成官方 <code>Git4Idea</code>，仅分析用户勾选的文件与行块。</li>
+                    <li><strong>三大主流协议全支持</strong>：OpenAI Chat Completions、OpenAI Responses、Anthropic Messages，一键拉取模型目录、单模型实测与思考等级控制。</li>
+                    <li><strong>全局 + 项目双层提示词</strong>：默认产出规范标题 + 要点列表，项目级规则可随 <code>.idea/</code> 灵活定制。</li>
+                    <li><strong>自带代理与离线安装</strong>：支持 HTTP / SOCKS5h 命名代理；提供完整离线 <code>.zip</code> / <code>.vsix</code> 安装包，支持纯内网大模型零外网运行。</li>
+                  </ul>
+                  <div class="offline-box">
+                    <div style="font-weight:600; font-size:12.5px; margin-bottom:6px">&#128230; 支持离线导入（内网 / 无市场环境）</div>
+                    <div style="font-size:12px; color:var(--text-secondary); display:grid; gap:4px">
+                      <div>&bull; <strong>IntelliJ IDEA</strong>：下载 GitHub Release 中的 <code>AIGitMuse-0.1.0.zip</code> → <code>Settings &rarr; Plugins &rarr; ⚙ &rarr; Install Plugin from Disk...</code></div>
+                      <div>&bull; <strong>VS Code / Cursor / Trae</strong>：下载 <code>aigitmuse-0.1.0.vsix</code> → <code>Extensions &rarr; ⋯ &rarr; Install from VSIX...</code> 或 <code>code --install-extension aigitmuse-0.1.0.vsix</code></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- What's New Tab -->
+                <div class="mp-tab-body" id="mptab-whatsnew">
+                  <div class="dsl-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px">
+                      <strong>v0.1.0（首个开源版本）</strong>
+                      <span class="tag tag-blue">from plugin.xml &lt;change-notes&gt;</span>
+                    </div>
+                    <ul style="margin:0; padding-left:18px; color:var(--text-secondary); font-size:12.5px; line-height:1.8">
+                      <li>Commit 工具栏新增 AIGitMuse 图标，悬停显示插件名，空选择自动提示，勾选变更后流式回填提交信息。</li>
+                      <li>新增 5-Tab 原生设置页：模型配置、全局提示词、当前项目提示词、代理管理、开源介绍。</li>
+                      <li>支持 OpenAI Chat Completions / OpenAI Responses / Anthropic Messages 三协议与一键拉取模型列表。</li>
+                      <li>新增新增/删除/修改/重命名分类 Diff 提取策略与智能 Token 裁剪。</li>
+                      <li>API Key 接入系统安全凭据库（PasswordSafe / SecretStorage），并提供全自包含离线安装包。</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- Reviews Tab -->
+                <div class="mp-tab-body" id="mptab-reviews">
+                  <div class="info-banner">
+                    <span>&#9432;</span>
+                    <div>该标签页由 <strong>JetBrains Marketplace</strong> 平台自动托管，上架后用户可直接在 IDEA 内打分与评论，开发者可在后台回复。</div>
+                  </div>
+                  <div class="dsl-card">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:6px">
+                      <strong>示意评论 · Developer</strong>
+                      <span style="color:var(--amber)">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                    </div>
+                    <div style="font-size:12.5px; color:var(--text-secondary)">
+                      非常轻量，没有乱七八糟的侧边栏，支持直接拉模型和按站点配代理，公司内网也能离线安装接本地网关，点赞！
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Additional Info Tab -->
+                <div class="mp-tab-body" id="mptab-additional">
+                  <div class="dsl-card">
+                    <div class="dsl-section-title">Plugin Metadata（plugin.xml + Marketplace）</div>
+                    <div class="mp-kv-grid">
+                      <div class="mp-kv-k">Plugin ID</div><div><code>com.aigitmuse.intellij</code></div>
+                      <div class="mp-kv-k">Version</div><div>0.1.0</div>
+                      <div class="mp-kv-k">Compatibility</div><div>IntelliJ Platform 2024.1 – 2026.2+ (since-build="241")</div>
+                      <div class="mp-kv-k">License</div><div>MIT License</div>
+                      <div class="mp-kv-k">Source Code</div><div><code>https://github.com/&lt;your-org&gt;/AIGitMuse</code></div>
+                      <div class="mp-kv-k">Bug Tracker</div><div><code>https://github.com/&lt;your-org&gt;/AIGitMuse/issues</code></div>
+                      <div class="mp-kv-k">Offline Package</div><div><code>AIGitMuse-0.1.0.zip</code>（全依赖自包含，&lt; 2 MB，附 SHA256）</div>
+                      <div class="mp-kv-k">Privacy</div><div>Zero telemetry · BYOK · 仅向用户配置的模型端点发送所选 Diff</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         VIEW 3: IDEA 2026 Commit Panel & One-Click AI Generation
+         ======================================================================= -->
+    <section class="view-panel" id="view-idea-commit">
+      <div class="ide-frame">
+        <div class="ide-header">
+          <div class="ide-header-left">
+            <span style="font-size:15px; color:var(--text-secondary)">&#9776;</span>
+            <span class="ide-proj-pill"><span class="ide-proj-badge">MF</span>mega-framework</span>
+            <span class="ide-branch-pill">&#9095; master_w</span>
+          </div>
+          <div class="ide-header-right">
+            <span class="tag tag-blue">AIGitMuse &middot; <span id="ideHeaderModel">DeepSeek-V3.2</span></span>
+            <button class="btn btn-sm" id="jumpToSettingsBtn" type="button">打开插件设置</button>
+            <div class="win-dots"><span>&#8211;</span><span>&#9633;</span><span>&#10005;</span></div>
+          </div>
+        </div>
+
+        <div class="ide-body">
+          <div class="ide-stripe">
+            <button class="stripe-btn" title="Project">&#128193;</button>
+            <button class="stripe-btn active" title="Commit (Alt+0)">&#10003;</button>
+            <button class="stripe-btn" title="Git">&#9095;</button>
+            <button class="stripe-btn" title="Structure">&#8801;</button>
+          </div>
+
+          <aside class="island">
+            <div class="island-titlebar">
+              <span>Commit</span>
+              <button class="btn btn-sm btn-ghost" id="toggleAllFilesBtn" type="button">取消全选测试空提示</button>
+            </div>
+
+            <div class="changes-list">
+              <div class="changes-group-header">
+                <input type="checkbox" id="chkGroup" checked />
+                <span>Changes</span>
+                <span style="color:var(--text-muted); font-weight:400" id="checkedCountText">3 files</span>
+              </div>
+              <div class="change-item selected-diff" data-file="GitDiffService.kt">
+                <input type="checkbox" class="file-chk" checked data-type="M" data-name="GitDiffService.kt" />
+                <span class="file-status st-M">M</span>
+                <span class="file-name">GitDiffService.kt</span>
+                <span class="file-path">git/</span>
+              </div>
+              <div class="change-item" data-file="FileChangeClassifier.kt">
+                <input type="checkbox" class="file-chk" checked data-type="A" data-name="FileChangeClassifier.kt" />
+                <span class="file-status st-A">A</span>
+                <span class="file-name">FileChangeClassifier.kt</span>
+                <span class="file-path">git/</span>
+              </div>
+              <div class="change-item" data-file="LegacyDiffRunner.kt">
+                <input type="checkbox" class="file-chk" checked data-type="D" data-name="LegacyDiffRunner.kt" />
+                <span class="file-status st-D">D</span>
+                <span class="file-name">LegacyDiffRunner.kt</span>
+                <span class="file-path">git/</span>
+              </div>
+            </div>
+
+            <div class="commit-box-wrap">
+              <div class="commit-toolbar">
+                <div class="commit-toolbar-group">
+                  <button class="muse-trigger" id="ideaGenerateBtn" type="button" aria-label="AIGitMuse">
+                    <img class="muse-img js-brand-icon" src="./assets/icons/icon-18-dragon-crest-monogram.png" width="16" height="16" alt="AIGitMuse" />
+                    <span class="tooltip" id="ideaGenerateTooltip">AIGitMuse &middot; 点击生成 Commit 信息</span>
+                  </button>
+                  <button class="btn-icon" title="历史提交信息" type="button">&#8634;</button>
+                  <button class="btn-icon" id="clearCommitBtn" title="清空输入框" type="button">&#10005;</button>
+                </div>
+                <span style="font-size:11px; color:var(--text-muted)">悬停/点击左侧图标体验</span>
+              </div>
+
+              <textarea class="commit-textarea" id="ideaCommitInput" placeholder="Commit Message（点击上方 AIGitMuse 图标自动生成）"></textarea>
+
+              <div class="commit-status-strip">
+                <span id="ideaCommitStatus">就绪 &middot; 搭配官方 Git4Idea 插件读取勾选文件</span>
+                <span id="ideaCommitChars">0 chars</span>
+              </div>
+
+              <div class="commit-footer">
+                <button class="btn btn-primary" style="flex:1" id="mockCommitBtn" type="button">Commit</button>
+                <button class="btn" style="flex:1" id="mockCommitPushBtn" type="button">Commit and Push...</button>
+              </div>
+            </div>
+          </aside>
+
+          <section class="island diff-viewer">
+            <div class="diff-tabs">
+              <div class="diff-tab" id="diffTabTitle">GitDiffService.kt (Local Changes)</div>
+            </div>
+            <div class="diff-code" id="diffCodeArea"></div>
+          </section>
+        </div>
+
+        <div class="ide-balloon" id="ideBalloon">
+          <div class="ide-balloon-title">
+            <span id="balloonTitle">AIGitMuse</span>
+            <button class="btn-icon" id="balloonClose" type="button" style="width:20px;height:20px">&#10005;</button>
+          </div>
+          <div class="ide-balloon-body" id="balloonBody"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         VIEW 4: IDEA Settings Dialog (5 Native Tabs)
+         ======================================================================= -->
+    <section class="view-panel" id="view-idea-settings">
+      <div class="settings-window">
+        <div class="settings-titlebar">
+          <span>Settings — mega-framework</span>
+          <span style="color:var(--text-muted)">&#10005;</span>
+        </div>
+
+        <div class="settings-shell">
+          <aside class="settings-tree">
+            <input class="tree-search" type="text" value="AIGitMuse" readonly aria-label="Settings Search" />
+            <div class="tree-node">&#9656; Appearance &amp; Behavior</div>
+            <div class="tree-node">Keymap</div>
+            <div class="tree-node">&#9656; Editor</div>
+            <div class="tree-node">Plugins</div>
+            <div class="tree-node">&#9656; Version Control</div>
+            <div class="tree-node">&#9656; Build, Execution, Deployment</div>
+            <div class="tree-node">&#9662; Tools</div>
+            <div class="tree-node indent active">
+              <img class="muse-img js-brand-icon" src="./assets/icons/icon-18-dragon-crest-monogram.png" width="15" height="15" alt="AIGitMuse" />
+              <span>AIGitMuse</span>
+            </div>
+            <div class="tree-node indent">Terminal</div>
+          </aside>
+
+          <div class="settings-content">
+            <div class="settings-breadcrumb">
+              <div>Tools &rsaquo; <strong>AIGitMuse</strong></div>
+              <span class="tag">Kotlin UI DSL 原生布局预览</span>
+            </div>
+
+            <nav class="jb-tabs" id="settingsTabs" role="tablist">
+              <button class="jb-tab active" data-tab="models" type="button">模型配置</button>
+              <button class="jb-tab" data-tab="global-prompt" type="button">全局提示词</button>
+              <button class="jb-tab" data-tab="project-prompt" type="button">当前项目提示词</button>
+              <button class="jb-tab" data-tab="proxy" type="button">代理</button>
+              <button class="jb-tab" data-tab="about" type="button">开源介绍</button>
+            </nav>
+
+            <!-- TAB 1: 模型配置 -->
+            <div class="tab-pane active" id="tab-models">
+              <div class="active-summary">
+                <div class="active-summary-left">
+                  <span class="status-dot"></span>
+                  <span>当前激活模型：</span>
+                  <strong id="activeModelSummary">DeepSeek / 兼容中转 &middot; DeepSeek-V3.2</strong>
+                  <span class="tag tag-blue" id="activeProtoSummary">OpenAI Chat Completions</span>
+                  <span class="tag" id="activeEffortSummary">思考: 关闭</span>
+                  <span class="tag tag-amber" id="activeProxySummary">代理: 直连</span>
+                </div>
+                <span style="font-size:11.5px; color:var(--text-muted)">点击模型列表单选框即可切换默认模型</span>
+              </div>
+
+              <div class="provider-split">
+                <div class="jb-list-box">
+                  <div class="jb-list-toolbar">
+                    <span>服务商站点</span>
+                    <div style="display:flex; gap:2px">
+                      <button class="btn-icon" id="addProviderBtn" title="新增站点" type="button">+</button>
+                      <button class="btn-icon" id="delProviderBtn" title="删除当前站点" type="button">&minus;</button>
+                    </div>
+                  </div>
+                  <div id="providerList"></div>
+                </div>
+
+                <div class="dsl-card">
+                  <div class="dsl-section-title">
+                    <span>站点连接配置</span>
+                    <span class="tag tag-green">API Key 存入系统钥匙串</span>
+                  </div>
+
+                  <div class="dsl-grid">
+                    <label class="dsl-label" for="provName">显示名称：</label>
+                    <input class="field-input" id="provName" type="text" placeholder="例如：DeepSeek / OpenAI / 公司内网网关" />
+
+                    <label class="dsl-label" for="provProtocol">API 协议：</label>
+                    <select class="field-select" id="provProtocol">
+                      <option value="openai-completions">OpenAI Chat Completions</option>
+                      <option value="openai-responses">OpenAI Responses</option>
+                      <option value="anthropic-messages">Anthropic Messages</option>
+                    </select>
+
+                    <label class="dsl-label" for="provBaseUrl">API 地址：</label>
+                    <input class="field-input" id="provBaseUrl" type="text" />
+                    <div class="dsl-hint" id="endpointPreview">最终请求地址：POST https://api.openai.com/v1/chat/completions</div>
+
+                    <label class="dsl-label" for="provApiKey">API Key：</label>
+                    <div class="input-with-btn">
+                      <input class="field-input" id="provApiKey" type="password" placeholder="sk-..." />
+                      <button class="btn btn-sm" id="toggleKeyBtn" type="button">显示</button>
+                    </div>
+
+                    <label class="dsl-label" for="provProxy">网络代理：</label>
+                    <select class="field-select" id="provProxy"></select>
+                  </div>
+
+                  <div class="divider"></div>
+
+                  <div class="dsl-section-title">
+                    <span>模型目录（可拉取或手动维护）</span>
+                    <div style="display:flex; gap:6px">
+                      <button class="btn btn-sm btn-primary" id="fetchModelsBtn" type="button">获取可用模型</button>
+                      <button class="btn btn-sm" id="addManualModelBtn" type="button">+ 手动添加</button>
+                    </div>
+                  </div>
+
+                  <div class="jb-table-wrap">
+                    <table class="jb-table">
+                      <thead>
+                        <tr>
+                          <th style="width:44px; text-align:center">默认</th>
+                          <th>模型 ID</th>
+                          <th>显示名称</th>
+                          <th style="width:112px">思考等级</th>
+                          <th style="width:114px; text-align:right">操作</th>
+                        </tr>
+                      </thead>
+                      <tbody id="modelTableBody"></tbody>
+                    </table>
+                  </div>
+
+                  <div class="test-result-bar" id="modelTestBar">
+                    <span id="modelTestText"></span>
+                    <button class="btn-icon" id="closeTestBarBtn" type="button" style="width:20px;height:20px">&#10005;</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 2: 全局提示词 -->
+            <div class="tab-pane" id="tab-global-prompt">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; flex-wrap:wrap;">
+                <div style="font-size:12.5px; color:var(--text-secondary)">全局提示词对所有项目生效；系统已内置 Conventional Commits 格式约束（标题 + 要点列表）。</div>
+                <button class="btn btn-sm" id="resetGlobalPromptBtn" type="button">恢复默认提示词</button>
+              </div>
+              <div class="chip-row">
+                <span style="font-size:11.5px; color:var(--text-muted)">点击插入变量：</span>
+                <button class="chip-btn" data-insert="{{files}}" type="button">{{files}}</button>
+                <button class="chip-btn" data-insert="{{diff}}" type="button">{{diff}}</button>
+                <button class="chip-btn" data-insert="{{branch}}" type="button">{{branch}}</button>
+                <button class="chip-btn" data-insert="{{project_prompt}}" type="button">{{project_prompt}}</button>
+              </div>
+              <textarea class="field-textarea" id="globalPromptInput" rows="13"></textarea>
+              <div style="margin-top:12px;">
+                <div class="dsl-section-title" style="margin-bottom:6px">预期生成效果示例</div>
+                <div class="preview-box">feat(commit): 增强 git diff 获取逻辑以支持新文件和删除文件
+
+- 添加文件变更类型识别（新增/删除/修改）
+- 针对新文件使用 git diff --cached HEAD 命令
+- 针对删除文件使用专门的 diff 命令序列
+- 改进日志输出，显示文件类型和 diff 字符数</div>
+              </div>
+            </div>
+
+            <!-- TAB 3: 当前项目提示词 -->
+            <div class="tab-pane" id="tab-project-prompt">
+              <div class="info-banner">
+                <span style="font-size:15px; line-height:1">&#9432;</span>
+                <div>
+                  <strong>与全局提示词组合使用：</strong>此处配置仅对当前项目 <code>mega-framework</code> 生效（保存于 <code>.idea/aigitmuse-project.xml</code>）。生成 Commit 时自动追加至全局提示词的 <code>{{project_prompt}}</code> 位置。
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+                <label style="display:inline-flex; align-items:center; gap:7px; cursor:pointer; font-weight:500;">
+                  <input type="checkbox" id="projectPromptEnabled" checked style="accent-color:var(--accent)" />
+                  为当前项目启用项目级提示词
+                </label>
+                <div class="chip-row" style="margin-bottom:0">
+                  <span style="font-size:11.5px; color:var(--text-muted)">快捷规则：</span>
+                  <button class="chip-btn" data-proj-tpl="scope" type="button">+ 模块 Scope 约束</button>
+                  <button class="chip-btn" data-proj-tpl="ticket" type="button">+ 关联需求单号</button>
+                  <button class="chip-btn" data-proj-tpl="english" type="button">+ 纯英文输出</button>
+                </div>
+              </div>
+              <textarea class="field-textarea" id="projectPromptInput" rows="7" placeholder="输入当前项目的专属提交规范..."></textarea>
+              <div style="margin-top:12px;">
+                <div class="dsl-section-title" style="margin-bottom:6px">
+                  <span>最终发送给 AI 的合并预览（全局 + 项目）</span>
+                  <span class="tag tag-blue" id="mergeStatusTag">已合并生效</span>
+                </div>
+                <div class="preview-box" id="combinedPromptPreview" style="max-height:175px; overflow:auto"></div>
+              </div>
+            </div>
+
+            <!-- TAB 4: 代理 -->
+            <div class="tab-pane" id="tab-proxy">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px; flex-wrap:wrap;">
+                <div style="font-size:12.5px; color:var(--text-secondary)">在此维护代理节点后，回到「模型配置」Tab 即可按站点自由选用。</div>
+                <button class="btn btn-sm btn-primary" id="addProxyBtn" type="button">+ 新增代理</button>
+              </div>
+              <div class="jb-table-wrap" style="margin-bottom:14px">
+                <table class="jb-table">
+                  <thead>
+                    <tr>
+                      <th>代理名称</th>
+                      <th style="width:120px">协议</th>
+                      <th>主机地址</th>
+                      <th style="width:90px">端口</th>
+                      <th style="width:150px; text-align:right">操作</th>
+                    </tr>
+                  </thead>
+                  <tbody id="proxyTableBody"></tbody>
+                </table>
+              </div>
+              <div class="dsl-card">
+                <div class="dsl-section-title">
+                  <span id="proxyEditorTitle">编辑代理配置</span>
+                  <span class="tag">默认示例：127.0.0.1:7890</span>
+                </div>
+                <div class="dsl-grid">
+                  <label class="dsl-label" for="pxName">代理名称：</label>
+                  <input class="field-input" id="pxName" type="text" placeholder="例如：本地 Clash" />
+                  <label class="dsl-label" for="pxType">代理协议：</label>
+                  <select class="field-select" id="pxType">
+                    <option value="HTTP">HTTP</option>
+                    <option value="HTTPS">HTTPS</option>
+                    <option value="SOCKS5">SOCKS5</option>
+                    <option value="SOCKS5h">SOCKS5h（远程 DNS 解析，推荐）</option>
+                  </select>
+                  <label class="dsl-label" for="pxHost">主机地址：</label>
+                  <div class="input-with-btn">
+                    <input class="field-input" id="pxHost" type="text" placeholder="127.0.0.1" />
+                    <input class="field-input" id="pxPort" type="number" placeholder="7890" style="width:110px" />
+                  </div>
+                  <label class="dsl-label" for="pxUser">认证（可选）：</label>
+                  <div class="input-with-btn">
+                    <input class="field-input" id="pxUser" type="text" placeholder="用户名（留空则免密）" />
+                    <input class="field-input" id="pxPass" type="password" placeholder="密码" />
+                  </div>
+                </div>
+                <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+                  <button class="btn btn-sm" id="testProxyBtn" type="button">测试连通性</button>
+                  <button class="btn btn-sm btn-primary" id="saveProxyBtn" type="button">保存代理并同步到模型页</button>
+                </div>
+                <div class="test-result-bar" id="proxyTestBar">
+                  <span id="proxyTestText"></span>
+                  <button class="btn-icon" id="closeProxyTestBtn" type="button" style="width:20px;height:20px">&#10005;</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 5: 开源介绍 -->
+            <div class="tab-pane" id="tab-about">
+              <div class="about-hero">
+                <img class="muse-img js-brand-icon" src="./assets/icons/icon-18-dragon-crest-monogram.png" width="58" height="58" alt="AIGitMuse" />
+                <div>
+                  <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+                    <strong style="font-size:17px">AIGitMuse</strong>
+                    <span class="tag tag-blue">v0.1.0-design</span>
+                    <span class="tag tag-green">MIT Open Source</span>
+                    <span class="tag tag-purple">Offline Ready</span>
+                  </div>
+                  <div style="color:var(--text-secondary); font-size:12.5px">
+                    轻量、原生、零冗余的跨 IDE AI Git Commit 助手 —— 为 IntelliJ IDEA 与 VS Code 打造一致而克制的提交体验。
+                  </div>
+                </div>
+              </div>
+              <div class="about-grid">
+                <div class="about-card">
+                  <h4>双端原生 &middot; 极低内存</h4>
+                  <p>IDEA 端纯 Kotlin（包体 &lt; 2 MB），VS Code 端纯 TypeScript（包体 &lt; 500 KB），无常驻后台进程。</p>
+                </div>
+                <div class="about-card">
+                  <h4>三协议全支持 &middot; 思考可控</h4>
+                  <p>适配 OpenAI Chat Completions、OpenAI Responses 与 Anthropic Messages，支持一键拉取模型目录与思考等级调节。</p>
+                </div>
+                <div class="about-card">
+                  <h4>支持完全离线导入</h4>
+                  <p>GitHub Release 同步提供自包含 <code>.zip</code> 与 <code>.vsix</code> 离线包，企业内网环境零联网安装即可接内网模型使用。</p>
+                </div>
+                <div class="about-card">
+                  <h4>安全克制 &middot; 零遥测</h4>
+                  <p>BYOK 自带密钥，API Key 存入系统凭据库，代码 Diff 仅发往你配置的端点，绝无第三方追踪。</p>
+                </div>
+              </div>
+              <div class="dsl-card">
+                <div class="dsl-section-title">开源信息与快速指引</div>
+                <div style="font-size:12.5px; color:var(--text-secondary); display:grid; gap:6px;">
+                  <div><strong>开源仓库：</strong><code>https://github.com/&lt;your-org&gt;/AIGitMuse</code></div>
+                  <div><strong>在线与离线：</strong>JetBrains Marketplace / VS Code Marketplace / Open VSX 免费搜装，或从 Releases 下载离线包手动导入。</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-footer">
+              <span style="font-size:12px; color:var(--text-muted)" id="settingsDirtyHint">所有交互均实时联动（可切回「1. 龙元素 Icon」对比 #13–#18）</span>
+              <div style="display:flex; gap:8px">
+                <button class="btn btn-primary" id="settingsOkBtn" type="button">OK</button>
+                <button class="btn" id="settingsCancelBtn" type="button">Cancel</button>
+                <button class="btn" id="settingsApplyBtn" type="button">Apply</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         VIEW 5: VS Code Companion Preview
+         ======================================================================= -->
+    <section class="view-panel" id="view-vscode-scm">
+      <div class="vsc-frame">
+        <div class="vsc-activity">
+          <span title="Explorer">&#128196;</span>
+          <span title="Search">&#128269;</span>
+          <span class="act-on" title="Source Control">&#9095;</span>
+          <span title="Extensions">&#9707;</span>
+        </div>
+
+        <div class="vsc-scm">
+          <div class="vsc-scm-header"><span>SOURCE CONTROL</span><span>&#8943;</span></div>
+          <div class="vsc-input-area">
+            <div class="vsc-input-bar">
+              <span>Message (Ctrl+Enter to commit)</span>
+              <button class="muse-trigger" id="vscGenerateBtn" type="button" style="width:24px;height:24px" aria-label="AIGitMuse">
+                <img class="muse-img js-brand-icon" src="./assets/icons/icon-18-dragon-crest-monogram.png" width="15" height="15" alt="AIGitMuse" />
+                <span class="tooltip">AIGitMuse &middot; 生成 Commit 信息</span>
+              </button>
+            </div>
+            <textarea class="field-textarea" id="vscCommitInput" rows="7" placeholder="Message（点击右上角 AIGitMuse 图标生成）"></textarea>
+            <button class="btn btn-primary" style="width:100%; margin-top:8px" type="button" id="vscMockCommitBtn">&#10003; Commit</button>
+          </div>
+          <div class="changes-list">
+            <div class="changes-group-header" style="font-size:11.5px; text-transform:uppercase; color:var(--text-secondary)">Staged Changes (3)</div>
+            <div class="change-item"><span class="file-status st-M">M</span><span class="file-name">gitDiffService.ts</span></div>
+            <div class="change-item"><span class="file-status st-A">A</span><span class="file-name">fileClassifier.ts</span></div>
+            <div class="change-item"><span class="file-status st-D">D</span><span class="file-name">legacyRunner.ts</span></div>
+          </div>
+        </div>
+
+        <div style="padding:22px; display:flex; flex-direction:column; gap:14px; background:var(--surface)">
+          <div style="display:flex; align-items:center; gap:10px">
+            <img class="muse-img js-brand-icon" src="./assets/icons/icon-18-dragon-crest-monogram.png" width="28" height="28" alt="AIGitMuse" />
+            <strong style="font-size:15px">VS Code 端（兼容 Cursor / Trae / Windsurf）效果说明</strong>
+          </div>
+          <p style="margin:0; color:var(--text-secondary); font-size:13px">
+            与 IDEA 端同仓维护、同套交互语义：打包为极轻单文件 <code>.vsix</code>（TypeScript 原生），支持市场一键安装或离线 <code>Install from VSIX...</code>。
+          </p>
+          <div class="about-grid">
+            <div class="about-card">
+              <h4>统一 5-Tab 设置体验</h4>
+              <p>命令 <code>AIGitMuse: Open Settings</code> 打开与 IDEA 同结构 5-Tab 配置面板。</p>
+            </div>
+            <div class="about-card">
+              <h4>原生安全与离线就绪</h4>
+              <p>API Key 存入 <code>SecretStorage</code>，代理复用轻量 <code>undici</code>，零运行时联网依赖。</p>
+            </div>
+          </div>
+          <div class="preview-box" style="margin-top:0">当前激活模型同步自设置页：<span id="vscActiveModel">DeepSeek / 兼容中转 &middot; DeepSeek-V3.2</span>
+点击左侧 Source Control 的 AIGitMuse 图标即可测试流式回填。</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Model Catalog Picker -->
+  <div class="modal-backdrop" id="catalogModal" role="dialog" aria-modal="true" aria-labelledby="catalogTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span id="catalogTitle">获取可用模型</span>
+        <button class="btn-icon" id="catalogCloseBtn" type="button">&#10005;</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex; gap:8px; margin-bottom:10px">
+          <input class="field-input" id="catalogSearch" type="text" placeholder="按模型 ID 或名称过滤..." />
+          <button class="btn btn-sm" id="catalogSelectAllBtn" type="button">全选未添加</button>
+        </div>
+        <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:8px" id="catalogFetchMeta"></div>
+        <div id="catalogList"></div>
+      </div>
+      <div class="modal-foot">
+        <span style="font-size:12px; color:var(--text-secondary)" id="catalogSelectedCount">已选 0 个模型</span>
+        <div style="display:flex; gap:8px">
+          <button class="btn" id="catalogCancelBtn" type="button">取消</button>
+          <button class="btn btn-primary" id="catalogImportBtn" type="button">导入所选模型</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Offline Install Guide Preview -->
+  <div class="modal-backdrop" id="offlineModal" role="dialog" aria-modal="true" aria-labelledby="offlineTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span id="offlineTitle">Install Plugin from Disk...（离线安装说明）</span>
+        <button class="btn-icon" id="offlineCloseBtn" type="button">&#10005;</button>
+      </div>
+      <div class="modal-body" style="font-size:12.5px; color:var(--text-secondary); display:grid; gap:10px">
+        <div><strong>1. IntelliJ IDEA（离线 .zip）：</strong></div>
+        <div class="preview-box" style="margin:0">产物：AIGitMuse-0.1.0.zip（Gradle buildPlugin 全依赖打包，&lt; 2 MB）
+路径：Settings -> Plugins -> ⚙ -> Install Plugin from Disk...
+特点：无需访问 JetBrains Marketplace，无外网可直连内网 Ollama / vLLM / 网关</div>
+        <div><strong>2. VS Code / Cursor / Trae（离线 .vsix）：</strong></div>
+        <div class="preview-box" style="margin:0">产物：aigitmuse-0.1.0.vsix（esbuild 单文件打包，&lt; 500 KB）
+路径：Extensions -> ⋯ -> Install from VSIX...
+命令：code --install-extension aigitmuse-0.1.0.vsix</div>
+      </div>
+      <div class="modal-foot">
+        <span style="font-size:11.5px; color:var(--text-muted)">GitHub Releases 每次发版自动附带离线包 + SHA256</span>
+        <button class="btn btn-primary" id="offlineOkBtn" type="button">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const ICONS = [
+        {
+          id: "icon-18",
+          name: "#18 双龙护 M · 银蓝旗舰徽章（已定版）",
+          src: "./assets/icons/icon-18-dragon-crest-monogram.png",
+          tag: "官方定版",
+          desc: "皇室深蓝底 + 对称拉丝银蓝双龙护佑字母 M（Muse）与发光 Git 双节点，顶部点亮香槟金四芒星。"
+        },
+        {
+          id: "icon-13",
+          name: "#13 流光青龙 · Git 智珠分支",
+          src: "./assets/icons/icon-13-dragon-git-minimal.png",
+          tag: "备选 · 极简",
+          desc: "深黑圆角底 + 蓝紫流光极简龙首侧面，脖颈弧线内嵌发光 Git 分支双节点，凝视纯白四芒星。"
+        },
+        {
+          id: "icon-14",
+          name: "#14 赤金盘龙 · 暗黑奢华徽章",
+          src: "./assets/icons/icon-14-dragon-gold-crimson.png",
+          tag: "备选 · 霸气",
+          desc: "哑光碳黑配细金描边，赤红珊瑚渐变流金东方盘龙呈 S 曲线怀抱璀璨纯白四芒星。"
+        },
+        {
+          id: "icon-15",
+          name: "#15 赛博青玉龙 · 电路节点角",
+          src: "./assets/icons/icon-15-dragon-cyber-jade.png",
+          tag: "备选 · 赛博",
+          desc: "翡翠青玉渐变正面龙首，双龙角化作发光 Git 电路分支与节点，顶部悬浮青白四芒星。"
+        },
+        {
+          id: "icon-16",
+          name: "#16 陶瓷水墨龙 · 青珠朱砂星",
+          src: "./assets/icons/icon-16-dragon-porcelain-ink.png",
+          tag: "备选 · 浅底",
+          desc: "陶瓷浅灰白底 + 靛墨游龙剪影 + 钴蓝 Commit 珠 + 朱砂红四芒星印章，高雅新中式极简。"
+        },
+        {
+          id: "icon-17",
+          name: "#17 酷萌小神龙 · 社区吉祥物",
+          src: "./assets/icons/icon-17-dragon-cute-mascot.png",
+          tag: "备选 · 萌酷",
+          desc: "青紫霓虹极简鹿角小龙微笑 + 额头 AI 星标 + 下巴自然长出 Git 分支，开源社区亲和力强。"
+        }
+      ];
+
+      const OVERVIEW_SLIDES = [
+        { src: "./assets/promo-01-hero-dragon.png", title: "1/6 主视觉 · 双龙护 M 旗舰宣传图" },
+        { src: "./assets/demo-commit-flow.gif", title: "2/6 动态操作演示 · 鼠标悬停 → 点击 → 流式生成 Commit" },
+        { src: "./assets/promo-02-multi-protocol.png", title: "3/6 多协议引擎 · OpenAI / Responses / Anthropic + 代理" },
+        { src: "./assets/promo-03-dual-prompt.png", title: "4/6 智能 Diff 分类 · 全局 + 当前项目双层提示词" },
+        { src: "./assets/promo-04-offline-dual-ide.png", title: "5/6 双端原生轻量 · IDEA (.zip) & VS Code (.vsix) 离线就绪" },
+        { src: "./assets/promo-overview-banner.png", title: "6/6 极简几何风主视觉（初版保留）" }
+      ];
+
+      const PROTOCOLS = {
+        "openai-completions": {
+          label: "OpenAI Chat Completions",
+          placeholder: "https://api.openai.com/v1（或 https://api.deepseek.com/v1）",
+          defaultUrl: "https://api.openai.com/v1",
+          suffix: "/chat/completions",
+          modelsEndpoint: (base) => `${base}/models`,
+          sampleCatalog: [
+            { id: "deepseek-chat", name: "DeepSeek-V3.2", ctx: "128K" },
+            { id: "deepseek-reasoner", name: "DeepSeek-R1", ctx: "128K" },
+            { id: "gpt-4o-mini", name: "GPT-4o mini", ctx: "128K" },
+            { id: "gpt-4.1-mini", name: "GPT-4.1 mini", ctx: "1M" },
+            { id: "qwen3-coder-plus", name: "Qwen3 Coder Plus", ctx: "256K" }
+          ]
+        },
+        "openai-responses": {
+          label: "OpenAI Responses",
+          placeholder: "https://api.openai.com/v1（新版 Responses 需含 /v1）",
+          defaultUrl: "https://api.openai.com/v1",
+          suffix: "/responses",
+          modelsEndpoint: (base) => `${base}/models`,
+          sampleCatalog: [
+            { id: "gpt-5-mini", name: "GPT-5 mini", ctx: "400K" },
+            { id: "gpt-5", name: "GPT-5", ctx: "400K" },
+            { id: "o4-mini", name: "o4-mini", ctx: "200K" },
+            { id: "codex-mini-latest", name: "Codex Mini", ctx: "200K" }
+          ]
+        },
+        "anthropic-messages": {
+          label: "Anthropic Messages",
+          placeholder: "https://api.anthropic.com（或 https://api.anthropic.com/v1，自动规范 /v1）",
+          defaultUrl: "https://api.anthropic.com",
+          suffix: "/v1/messages",
+          modelsEndpoint: (base) => `${base.replace(/\/v1$/, "")}/v1/models?limit=1000`,
+          sampleCatalog: [
+            { id: "claude-sonnet-4-5", name: "Claude Sonnet 4.5", ctx: "200K" },
+            { id: "claude-haiku-4-5", name: "Claude Haiku 4.5", ctx: "200K" },
+            { id: "claude-opus-4-5", name: "Claude Opus 4.5", ctx: "200K" }
+          ]
+        }
+      };
+
+      const EFFORT_OPTIONS = [
+        { value: "off", label: "关闭 (off)" },
+        { value: "low", label: "低 (low)" },
+        { value: "medium", label: "中 (medium)" },
+        { value: "high", label: "高 (high)" },
+        { value: "xhigh", label: "超高 (xhigh)" },
+        { value: "max", label: "最大 (max)" }
+      ];
+
+      const DEFAULT_GLOBAL_PROMPT = `你是一位资深软件工程师，请根据提供的 Git 变更信息生成清晰、准确、符合 Conventional Commits 规范的中文提交信息。
+
+## 输出格式要求（严格遵守）
+1. 第一行标题格式：<type>(<scope>): <简明扼要的中文摘要>
+   - type 仅限：feat / fix / refactor / perf / docs / style / test / chore / build / ci
+   - scope 为受影响的模块或功能短名（英文小写，如 commit、auth、grid）
+   - 标题控制在 50 字以内，末尾不加句号
+2. 第二行保留空行。
+3. 第三行起使用 "- " 无序列表列出 2~5 条具体改动要点，直述改动事实与目的。
+4. 仅输出最终 Commit Message 纯文本，禁止包裹 Markdown 代码块，不要添加额外解释。
+
+## 输出示例
+feat(commit): 增强 git diff 获取逻辑以支持新文件和删除文件
+
+- 添加文件变更类型识别（新增/删除/修改）
+- 针对新文件使用 git diff --cached HEAD 命令
+- 针对删除文件使用专门的 diff 命令序列
+- 改进日志输出，显示文件类型和 diff 字符数
+
+## 当前分支
+{{branch}}
+
+## 变更文件清单
+{{files}}
+
+## 代码变更 Diff
+{{diff}}
+
+{{project_prompt}}`;
+
+      const SAMPLE_COMMIT_OUTPUT = `feat(commit): 增强 git diff 获取逻辑以支持新文件和删除文件
+
+- 添加文件变更类型识别（新增/删除/修改）
+- 针对新文件使用 git diff --cached HEAD 命令
+- 针对删除文件使用专门的 diff 命令序列
+- 改进日志输出，显示文件类型和 diff 字符数`;
+
+      const DIFF_SAMPLES = {
+        "GitDiffService.kt": [
+          { ln: "", type: "hunk", text: "@@ -18,12 +18,26 @@ class GitDiffService(private val project: Project) {" },
+          { ln: "18", type: "ctx", text: "    fun collectSelectedDiff(changes: List<Change>, unversioned: List<VirtualFile>): DiffBundle {" },
+          { ln: "19", type: "del", text: "-       return legacyRunner.runSimpleDiff(changes)" },
+          { ln: "19", type: "add", text: "+       val classified = FileChangeClassifier.classify(changes, unversioned)" },
+          { ln: "20", type: "add", text: "+       val sections = classified.map { item ->" },
+          { ln: "21", type: "add", text: "+           when (item.kind) {" },
+          { ln: "22", type: "add", text: "+               ChangeKind.ADDED -> runCachedHeadDiff(item.path)" },
+          { ln: "23", type: "add", text: "+               ChangeKind.DELETED -> runDeletedFileDiff(item.path)" },
+          { ln: "24", type: "add", text: "+               ChangeKind.MODIFIED -> runStandardDiff(item.change)" },
+          { ln: "25", type: "add", text: "+           }" },
+          { ln: "26", type: "add", text: "+       }" },
+          { ln: "27", type: "add", text: "+       LOG.info(\"Collected \${classified.size} files, diffChars=\${totalChars}\")" },
+          { ln: "28", type: "add", text: "+       return DiffBundle(classified, sections)" },
+          { ln: "29", type: "ctx", text: "    }" }
+        ],
+        "FileChangeClassifier.kt": [
+          { ln: "", type: "hunk", text: "new file mode 100644  (git diff --cached HEAD)" },
+          { ln: "1", type: "add", text: "+ enum class ChangeKind { ADDED, MODIFIED, DELETED, RENAMED }" },
+          { ln: "2", type: "add", text: "+ data class ClassifiedChange(val kind: ChangeKind, val path: String, val change: Change?)" },
+          { ln: "3", type: "add", text: "+ object FileChangeClassifier {" },
+          { ln: "4", type: "add", text: "+     fun classify(changes: List<Change>, unversioned: List<VirtualFile>): List<ClassifiedChange> {" },
+          { ln: "5", type: "add", text: "+         return changes.map(::fromChange) + unversioned.map(::fromUnversioned)" },
+          { ln: "6", type: "add", text: "+     }" },
+          { ln: "7", type: "add", text: "+ }" }
+        ],
+        "LegacyDiffRunner.kt": [
+          { ln: "", type: "hunk", text: "deleted file mode 100644  (removed 64 lines)" },
+          { ln: "1", type: "del", text: "- class LegacyDiffRunner {" },
+          { ln: "2", type: "del", text: "-     fun runSimpleDiff(changes: List<Change>): String {" },
+          { ln: "3", type: "del", text: "-         // 旧逻辑无法区分未暂存新文件与删除文件" },
+          { ln: "4", type: "del", text: "-     }" },
+          { ln: "5", type: "del", text: "- }" }
+        ]
+      };
+
+      const state = {
+        selectedIconId: "icon-18",
+        slideIndex: 0,
+        proxies: [
+          { id: "px-clash", name: "本地 Clash", type: "HTTP", host: "127.0.0.1", port: 7890, user: "", pass: "" },
+          { id: "px-socks", name: "SOCKS5 本地代理", type: "SOCKS5h", host: "127.0.0.1", port: 7891, user: "", pass: "" }
+        ],
+        editingProxyId: "px-clash",
+        providers: [
+          {
+            id: "prov-deepseek",
+            name: "DeepSeek / 兼容中转",
+            protocol: "openai-completions",
+            baseUrl: "https://api.deepseek.com/v1",
+            apiKey: "sk-demo-aigitmuse-88f2a1",
+            proxyId: "direct",
+            models: [
+              { id: "deepseek-chat", name: "DeepSeek-V3.2", effort: "off" },
+              { id: "deepseek-reasoner", name: "DeepSeek-R1", effort: "low" }
+            ]
+          },
+          {
+            id: "prov-openai",
+            name: "OpenAI Official",
+            protocol: "openai-responses",
+            baseUrl: "https://api.openai.com/v1",
+            apiKey: "sk-proj-demo-responses",
+            proxyId: "px-clash",
+            models: [{ id: "gpt-5-mini", name: "GPT-5 mini", effort: "low" }]
+          },
+          {
+            id: "prov-claude",
+            name: "Anthropic Direct",
+            protocol: "anthropic-messages",
+            baseUrl: "https://api.anthropic.com",
+            apiKey: "sk-ant-demo-messages",
+            proxyId: "px-socks",
+            models: [
+              { id: "claude-haiku-4-5", name: "Claude Haiku 4.5", effort: "off" },
+              { id: "claude-sonnet-4-5", name: "Claude Sonnet 4.5", effort: "medium" }
+            ]
+          }
+        ],
+        selectedProviderId: "prov-deepseek",
+        activeProviderId: "prov-deepseek",
+        activeModelId: "deepseek-chat",
+        globalPrompt: DEFAULT_GLOBAL_PROMPT,
+        projectPromptEnabled: true,
+        projectPrompt: "- scope 优先使用项目模块名（如 commit、grid、flow、boot）\n- 如涉及接口或配置变更，要点中注明受影响的模块或配置键名",
+        streamingTimer: null
+      };
+
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+      function applyBrandIcon(iconId) {
+        const found = ICONS.find((i) => i.id === iconId) || ICONS[0];
+        state.selectedIconId = found.id;
+        $$(".js-brand-icon").forEach((img) => { img.src = found.src; });
+        $("#currentIconLabel").textContent = found.name;
+        $("#mpPrevSlideBtn").addEventListener("click", () => {
+        state.slideIndex = (state.slideIndex - 1 + OVERVIEW_SLIDES.length) % OVERVIEW_SLIDES.length;
+        renderOverviewCarousel();
+      });
+      $("#mpNextSlideBtn").addEventListener("click", () => {
+        state.slideIndex = (state.slideIndex + 1) % OVERVIEW_SLIDES.length;
+        renderOverviewCarousel();
+      });
+      renderOverviewCarousel();
+      renderIconGallery();
+      }
+
+      function renderIconGallery() {
+        $("#iconGalleryGrid").innerHTML = ICONS.map((ic) => {
+          const active = ic.id === state.selectedIconId;
+          return `
+            <article class="icon-card ${active ? "selected" : ""}">
+              <div class="icon-card-title">
+                <span>${ic.name}</span>
+                <span class="tag ${active ? "tag-blue" : ""}">${active ? "预览中" : ic.tag}</span>
+              </div>
+              <div class="icon-stage">
+                <img class="muse-img" src="${ic.src}" width="112" height="112" alt="${ic.name}" style="box-shadow:0 8px 24px rgba(0,0,0,0.35)" />
+                <div class="icon-sizes">
+                  <div class="size-pill dark-bg">
+                    <img class="muse-img" src="${ic.src}" width="40" height="40" alt="" />
+                    <span>市场 40px</span>
+                  </div>
+                  <div class="size-pill dark-bg">
+                    <img class="muse-img" src="${ic.src}" width="16" height="16" alt="" />
+                    <span>深色工具栏 16px</span>
+                  </div>
+                  <div class="size-pill light-bg">
+                    <img class="muse-img" src="${ic.src}" width="16" height="16" alt="" />
+                    <span>亮色工具栏 16px</span>
+                  </div>
+                </div>
+              </div>
+              <p class="icon-card-desc">${ic.desc}</p>
+              <button class="btn ${active ? "btn-primary" : ""}" data-pick-icon="${ic.id}" type="button">
+                ${active ? "✓ 正在全局预览此图标" : "应用到全局原型预览"}
+              </button>
+            </article>
+          `;
+        }).join("");
+
+        $$("[data-pick-icon]").forEach((btn) => {
+          btn.addEventListener("click", () => applyBrandIcon(btn.dataset.pickIcon));
+        });
+      }
+
+      function renderOverviewCarousel() {
+        const s = OVERVIEW_SLIDES[state.slideIndex] || OVERVIEW_SLIDES[0];
+        $("#mpSlideImg").src = s.src;
+        $("#mpSlideImg").alt = s.title;
+        $("#mpSlideCaption").textContent = s.title;
+        $("#mpThumbStrip").innerHTML = OVERVIEW_SLIDES.map((item, idx) => `
+          <button type="button" data-slide-idx="${idx}" style="border:2px solid ${idx === state.slideIndex ? "var(--accent)" : "var(--border)"}; border-radius:6px; overflow:hidden; padding:0; cursor:pointer; background:#14161c; width:108px; height:62px; flex-shrink:0; opacity:${idx === state.slideIndex ? "1" : "0.72"}" title="${item.title}">
+            <img src="${item.src}" alt="" style="width:100%; height:100%; object-fit:cover; display:block" />
+          </button>
+        `).join("");
+        $$("[data-slide-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.slideIndex = Number(btn.dataset.slideIdx);
+            renderOverviewCarousel();
+          });
+        });
+      }
+
+      /* View Switcher & Theme */
+      function switchMainView(viewName) {
+        $$(".proto-view-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === viewName));
+        $$(".view-panel").forEach((p) => p.classList.toggle("active", p.id === `view-${viewName}`));
+      }
+      $$(".proto-view-btn").forEach((btn) => btn.addEventListener("click", () => switchMainView(btn.dataset.view)));
+      $("#jumpToSettingsBtn").addEventListener("click", () => switchMainView("idea-settings"));
+      $("#goMarketFromIconsBtn").addEventListener("click", () => switchMainView("idea-marketplace"));
+
+      $("#themeToggleBtn").addEventListener("click", () => {
+        const root = document.documentElement;
+        const next = root.dataset.theme === "dark" ? "light" : "dark";
+        root.dataset.theme = next;
+        $("#themeToggleBtn").textContent = next === "dark" ? "切换亮色主题" : "切换深色主题";
+      });
+
+      /* Marketplace Tabs & Offline Dialog */
+      $$("#mpTabs .jb-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          $$("#mpTabs .jb-tab").forEach((t) => t.classList.remove("active"));
+          $$(".mp-tab-body").forEach((b) => b.classList.remove("active"));
+          tab.classList.add("active");
+          $(`#mptab-${tab.dataset.mptab}`).classList.add("active");
+        });
+      });
+      $("#offlineModalBtn").addEventListener("click", () => $("#offlineModal").classList.add("show"));
+      $("#offlineCloseBtn").addEventListener("click", () => $("#offlineModal").classList.remove("show"));
+      $("#offlineOkBtn").addEventListener("click", () => $("#offlineModal").classList.remove("show"));
+      $("#mockInstallPluginBtn").addEventListener("click", (e) => {
+        const btn = e.currentTarget;
+        btn.textContent = "Installed ✓";
+        btn.classList.remove("btn-green");
+        btn.classList.add("btn-primary");
+      });
+
+      /* Helpers */
+      function computeEndpoint(protocol, rawBase) {
+        const meta = PROTOCOLS[protocol] || PROTOCOLS["openai-completions"];
+        const trimmed = (rawBase || meta.defaultUrl).trim().replace(/\/+$/, "");
+        if (protocol === "anthropic-messages") {
+          return trimmed.endsWith("/v1") ? `${trimmed}/messages` : `${trimmed}/v1/messages`;
+        }
+        return `${trimmed}${meta.suffix}`;
+      }
+      function getProxyLabel(proxyId) {
+        if (proxyId === "direct") return "直连 (Direct)";
+        if (proxyId === "system") return "跟随 IDE 系统代理";
+        const found = state.proxies.find((p) => p.id === proxyId);
+        return found ? `${found.name} (${found.type}://${found.host}:${found.port})` : "代理已删除";
+      }
+      function getSelectedProvider() { return state.providers.find((p) => p.id === state.selectedProviderId) || state.providers[0]; }
+      function getActiveSelection() {
+        const prov = state.providers.find((p) => p.id === state.activeProviderId) || state.providers[0];
+        const model = prov?.models.find((m) => m.id === state.activeModelId) || prov?.models[0];
+        return { prov, model };
+      }
+      function showBalloon(title, body, isSuccess = false) {
+        const el = $("#ideBalloon");
+        $("#balloonTitle").textContent = title;
+        $("#balloonBody").textContent = body;
+        el.classList.toggle("success", isSuccess);
+        el.classList.add("show");
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.remove("show"), 4200);
+      }
+
+      /* IDEA Commit Workbench */
+      function renderDiff(filename) {
+        $("#diffTabTitle").textContent = `${filename} (Local Changes)`;
+        const lines = DIFF_SAMPLES[filename] || [];
+        $("#diffCodeArea").innerHTML = lines.map((l) => {
+          const cls = l.type === "add" ? "diff-add" : l.type === "del" ? "diff-del" : l.type === "hunk" ? "diff-hunk" : "";
+          const escaped = l.text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+          return `<div class="diff-line ${cls}"><span class="diff-ln">${l.ln}</span><span></span><span>${escaped}</span></div>`;
+        }).join("");
+      }
+      $$(".change-item").forEach((row) => {
+        row.addEventListener("click", (e) => {
+          if (e.target.tagName === "INPUT" || !row.dataset.file) return;
+          $$(".change-item").forEach((r) => r.classList.remove("selected-diff"));
+          row.classList.add("selected-diff");
+          renderDiff(row.dataset.file);
+        });
+      });
+      function syncCheckedCount() {
+        const all = $$(".file-chk");
+        const checked = all.filter((c) => c.checked);
+        $("#checkedCountText").textContent = `${checked.length} file${checked.length === 1 ? "" : "s"}`;
+        $("#chkGroup").checked = checked.length === all.length;
+        $("#chkGroup").indeterminate = checked.length > 0 && checked.length < all.length;
+        $("#toggleAllFilesBtn").textContent = checked.length > 0 ? "取消全选测试空提示" : "重新全选文件";
+      }
+      $$(".file-chk").forEach((c) => c.addEventListener("change", syncCheckedCount));
+      $("#chkGroup").addEventListener("change", (e) => {
+        $$(".file-chk").forEach((c) => { c.checked = e.target.checked; });
+        syncCheckedCount();
+      });
+      $("#toggleAllFilesBtn").addEventListener("click", () => {
+        const anyChecked = $$(".file-chk").some((c) => c.checked);
+        $$(".file-chk").forEach((c) => { c.checked = !anyChecked; });
+        syncCheckedCount();
+      });
+      function stopStreaming() {
+        if (state.streamingTimer) { clearInterval(state.streamingTimer); state.streamingTimer = null; }
+        $("#ideaGenerateBtn").classList.remove("is-loading");
+        $("#ideaGenerateTooltip").textContent = "AIGitMuse · 点击生成 Commit 信息";
+      }
+      function streamCommitTo(textarea, onDone) {
+        stopStreaming();
+        textarea.value = "";
+        let idx = 0;
+        state.streamingTimer = setInterval(() => {
+          idx += 4;
+          textarea.value = SAMPLE_COMMIT_OUTPUT.slice(0, idx);
+          $("#ideaCommitChars").textContent = `${$("#ideaCommitInput").value.length} chars`;
+          if (idx >= SAMPLE_COMMIT_OUTPUT.length) { stopStreaming(); onDone?.(); }
+        }, 28);
+      }
+      $("#ideaGenerateBtn").addEventListener("click", () => {
+        if (state.streamingTimer) { stopStreaming(); $("#ideaCommitStatus").textContent = "已取消生成"; return; }
+        const checked = $$(".file-chk").filter((c) => c.checked);
+        if (checked.length === 0) {
+          showBalloon("AIGitMuse · 未选择变更文件", "请先在左侧 Git 变更列表中勾选至少一个文件，再点击 AIGitMuse 图标生成提交信息。");
+          $("#ideaCommitStatus").textContent = "提示：未检测到勾选的 Git 变更文件";
+          return;
+        }
+        const counts = { A: 0, M: 0, D: 0 };
+        checked.forEach((c) => { counts[c.dataset.type] = (counts[c.dataset.type] || 0) + 1; });
+        const { prov, model } = getActiveSelection();
+        $("#ideaGenerateBtn").classList.add("is-loading");
+        $("#ideaGenerateTooltip").textContent = "正在生成（再次点击取消）";
+        $("#ideaCommitStatus").textContent = `正在调用 ${model?.name || "模型"} · 识别 ${checked.length} 个文件（+${counts.A} ~${counts.M} -${counts.D}）...`;
+        streamCommitTo($("#ideaCommitInput"), () => {
+          $("#ideaCommitStatus").textContent = `生成完成 · ${prov?.name} / ${model?.name} · 耗时 1.18s · Diff 2,418 chars`;
+        });
+      });
+      $("#clearCommitBtn").addEventListener("click", () => {
+        stopStreaming();
+        $("#ideaCommitInput").value = "";
+        $("#ideaCommitChars").textContent = "0 chars";
+        $("#ideaCommitStatus").textContent = "已清空";
+      });
+      $("#ideaCommitInput").addEventListener("input", () => { $("#ideaCommitChars").textContent = `${$("#ideaCommitInput").value.length} chars`; });
+      $("#balloonClose").addEventListener("click", () => $("#ideBalloon").classList.remove("show"));
+      $("#mockCommitBtn").addEventListener("click", () => {
+        if (!$("#ideaCommitInput").value.trim()) showBalloon("Commit 提示", "请先输入提交信息或点击 AIGitMuse 图标自动生成。");
+        else showBalloon("模拟提交成功", "已演示将 AIGitMuse 生成的提交信息提交至本地 Git 分支。", true);
+      });
+      $("#mockCommitPushBtn").addEventListener("click", () => showBalloon("原型演示", "此处对应 IDEA 原生 Commit and Push 动作。", true));
+
+      /* Settings 5-Tab */
+      $$("#settingsTabs .jb-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          $$("#settingsTabs .jb-tab").forEach((t) => t.classList.remove("active"));
+          $$(".tab-pane").forEach((p) => p.classList.remove("active"));
+          tab.classList.add("active");
+          $(`#tab-${tab.dataset.tab}`).classList.add("active");
+          if (tab.dataset.tab === "project-prompt") renderCombinedPrompt();
+        });
+      });
+
+      function renderActiveSummary() {
+        const { prov, model } = getActiveSelection();
+        if (!prov || !model) return;
+        const pMeta = PROTOCOLS[prov.protocol];
+        const eff = EFFORT_OPTIONS.find((e) => e.value === model.effort)?.label || model.effort;
+        const pxShort = prov.proxyId === "direct" ? "直连" : prov.proxyId === "system" ? "系统代理" : (state.proxies.find((p) => p.id === prov.proxyId)?.name || "未找到");
+        $("#activeModelSummary").textContent = `${prov.name} · ${model.name}`;
+        $("#activeProtoSummary").textContent = pMeta.label;
+        $("#activeEffortSummary").textContent = `思考: ${eff.split(" ")[0]}`;
+        $("#activeProxySummary").textContent = `代理: ${pxShort}`;
+        $("#ideHeaderModel").textContent = model.name;
+        $("#vscActiveModel").textContent = `${prov.name} · ${model.name} (${pMeta.label})`;
+      }
+      function renderProxyDropdown() {
+        const prov = getSelectedProvider();
+        const select = $("#provProxy");
+        const opts = [
+          { value: "direct", text: "直连 (Direct)" },
+          { value: "system", text: "跟随 IDE 系统代理" },
+          ...state.proxies.map((px) => ({ value: px.id, text: `${px.name} — ${px.type}://${px.host}:${px.port}` }))
+        ];
+        select.innerHTML = opts.map((o) => `<option value="${o.value}">${o.text}</option>`).join("");
+        select.value = opts.some((o) => o.value === prov.proxyId) ? prov.proxyId : "direct";
+      }
+      function renderProviderList() {
+        $("#providerList").innerHTML = state.providers.map((p) => {
+          const isSel = p.id === state.selectedProviderId;
+          const isAct = p.id === state.activeProviderId;
+          const protoShort = p.protocol === "openai-completions" ? "Chat" : p.protocol === "openai-responses" ? "Responses" : "Anthropic";
+          return `
+            <div class="provider-item ${isSel ? "active" : ""}" data-id="${p.id}">
+              <div class="provider-item-top"><span>${p.name}</span>${isAct ? '<span class="tag tag-green">使用中</span>' : ""}</div>
+              <div class="provider-item-sub"><span>${protoShort} · ${p.models.length} 模型</span><span>${p.proxyId === "direct" ? "直连" : "代理"}</span></div>
+            </div>
+          `;
+        }).join("");
+        $$(".provider-item").forEach((el) => el.addEventListener("click", () => { state.selectedProviderId = el.dataset.id; renderProviderDetail(); }));
+      }
+      function updateEndpointPreview() {
+        const prov = getSelectedProvider();
+        const meta = PROTOCOLS[prov.protocol];
+        $("#provBaseUrl").placeholder = meta.placeholder;
+        $("#endpointPreview").textContent = `最终请求地址：POST ${computeEndpoint(prov.protocol, prov.baseUrl)}`;
+      }
+      function renderModelTable() {
+        const prov = getSelectedProvider();
+        const tbody = $("#modelTableBody");
+        if (!prov.models.length) {
+          tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted); padding:16px">暂无模型，点击上方「获取可用模型」或「+ 手动添加」</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = prov.models.map((m, idx) => {
+          const isAct = state.activeProviderId === prov.id && state.activeModelId === m.id;
+          const effortOpts = EFFORT_OPTIONS.map((e) => `<option value="${e.value}" ${m.effort === e.value ? "selected" : ""}>${e.label}</option>`).join("");
+          return `
+            <tr>
+              <td style="text-align:center"><input type="radio" name="defaultModel" ${isAct ? "checked" : ""} data-act-idx="${idx}" style="accent-color:var(--accent); cursor:pointer" /></td>
+              <td><input class="cell-input" data-field="id" data-idx="${idx}" value="${m.id}" /></td>
+              <td><input class="cell-input" data-field="name" data-idx="${idx}" value="${m.name}" /></td>
+              <td><select class="cell-select" data-field="effort" data-idx="${idx}">${effortOpts}</select></td>
+              <td style="text-align:right; white-space:nowrap">
+                <button class="btn btn-sm" data-test-idx="${idx}" type="button">测试</button>
+                <button class="btn btn-sm btn-danger" data-del-idx="${idx}" type="button">删</button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+        tbody.querySelectorAll("[data-act-idx]").forEach((radio) => radio.addEventListener("change", () => {
+          const m = prov.models[Number(radio.dataset.actIdx)];
+          state.activeProviderId = prov.id;
+          state.activeModelId = m.id;
+          renderProviderList();
+          renderActiveSummary();
+        }));
+        tbody.querySelectorAll("[data-field]").forEach((inp) => inp.addEventListener("change", () => {
+          const idx = Number(inp.dataset.idx);
+          const field = inp.dataset.field;
+          const prevId = prov.models[idx].id;
+          prov.models[idx][field] = inp.value;
+          if (field === "id" && state.activeProviderId === prov.id && state.activeModelId === prevId) state.activeModelId = inp.value;
+          renderActiveSummary();
+        }));
+        tbody.querySelectorAll("[data-test-idx]").forEach((btn) => btn.addEventListener("click", () => {
+          const m = prov.models[Number(btn.dataset.testIdx)];
+          const bar = $("#modelTestBar");
+          const txt = $("#modelTestText");
+          bar.className = "test-result-bar show";
+          if (!prov.apiKey.trim()) { bar.classList.add("err"); txt.textContent = `[401] 缺少 API Key`; return; }
+          const ms = 260 + Math.floor(Math.random() * 290);
+          bar.classList.add("ok");
+          txt.textContent = `[200 OK] ${m.id}（思考=${m.effort}）响应 "OK" · 耗时 ${ms}ms · 路由=${getProxyLabel(prov.proxyId)}`;
+        }));
+        tbody.querySelectorAll("[data-del-idx]").forEach((btn) => btn.addEventListener("click", () => {
+          prov.models.splice(Number(btn.dataset.delIdx), 1);
+          renderModelTable(); renderProviderList(); renderActiveSummary();
+        }));
+      }
+      function renderProviderDetail() {
+        const prov = getSelectedProvider();
+        $("#provName").value = prov.name;
+        $("#provProtocol").value = prov.protocol;
+        $("#provBaseUrl").value = prov.baseUrl;
+        $("#provApiKey").value = prov.apiKey;
+        $("#provApiKey").type = "password";
+        $("#toggleKeyBtn").textContent = "显示";
+        renderProxyDropdown(); updateEndpointPreview(); renderProviderList(); renderModelTable(); renderActiveSummary();
+      }
+      $("#provName").addEventListener("input", (e) => { getSelectedProvider().name = e.target.value; renderProviderList(); renderActiveSummary(); });
+      $("#provProtocol").addEventListener("change", (e) => { getSelectedProvider().protocol = e.target.value; updateEndpointPreview(); renderProviderList(); renderActiveSummary(); });
+      $("#provBaseUrl").addEventListener("input", (e) => { getSelectedProvider().baseUrl = e.target.value; updateEndpointPreview(); });
+      $("#provApiKey").addEventListener("input", (e) => { getSelectedProvider().apiKey = e.target.value; });
+      $("#provProxy").addEventListener("change", (e) => { getSelectedProvider().proxyId = e.target.value; renderProviderList(); renderActiveSummary(); });
+      $("#toggleKeyBtn").addEventListener("click", () => {
+        const inp = $("#provApiKey");
+        const isPwd = inp.type === "password";
+        inp.type = isPwd ? "text" : "password";
+        $("#toggleKeyBtn").textContent = isPwd ? "隐藏" : "显示";
+      });
+      $("#closeTestBarBtn").addEventListener("click", () => $("#modelTestBar").classList.remove("show"));
+      $("#addProviderBtn").addEventListener("click", () => {
+        const id = "prov-" + Date.now();
+        state.providers.push({ id, name: `自定义站点 ${state.providers.length + 1}`, protocol: "openai-completions", baseUrl: "", apiKey: "", proxyId: "direct", models: [] });
+        state.selectedProviderId = id;
+        renderProviderDetail();
+      });
+      $("#delProviderBtn").addEventListener("click", () => {
+        if (state.providers.length <= 1) return;
+        const idx = state.providers.findIndex((p) => p.id === state.selectedProviderId);
+        state.providers.splice(idx, 1);
+        state.selectedProviderId = state.providers[0].id;
+        if (!state.providers.some((p) => p.id === state.activeProviderId)) {
+          state.activeProviderId = state.providers[0].id;
+          state.activeModelId = state.providers[0].models[0]?.id || "";
+        }
+        renderProviderDetail();
+      });
+      $("#addManualModelBtn").addEventListener("click", () => {
+        getSelectedProvider().models.push({ id: "custom-model-id", name: "自定义模型", effort: "off" });
+        renderModelTable(); renderProviderList();
+      });
+
+      /* Model Catalog Modal */
+      let catalogCandidates = [];
+      let catalogChecked = new Set();
+      function renderCatalogList() {
+        const q = $("#catalogSearch").value.trim().toLowerCase();
+        const existing = new Set(getSelectedProvider().models.map((m) => m.id));
+        const filtered = catalogCandidates.filter((c) => c.id.toLowerCase().includes(q) || c.name.toLowerCase().includes(q));
+        $("#catalogList").innerHTML = filtered.map((c) => {
+          const added = existing.has(c.id);
+          const chk = catalogChecked.has(c.id);
+          return `
+            <div class="catalog-item">
+              <label>
+                <input type="checkbox" data-cid="${c.id}" ${added ? "checked disabled" : chk ? "checked" : ""} style="accent-color:var(--accent)" />
+                <div><div class="catalog-id">${c.id}</div><div class="catalog-meta">${c.name} · 上下文 ${c.ctx}</div></div>
+              </label>
+              ${added ? '<span class="tag tag-green">已添加</span>' : '<span class="tag">可导入</span>'}
+            </div>
+          `;
+        }).join("");
+        $("#catalogList").querySelectorAll("input[data-cid]:not(:disabled)").forEach((inp) => inp.addEventListener("change", () => {
+          if (inp.checked) catalogChecked.add(inp.dataset.cid); else catalogChecked.delete(inp.dataset.cid);
+          $("#catalogSelectedCount").textContent = `已选 ${catalogChecked.size} 个模型`;
+        }));
+        $("#catalogSelectedCount").textContent = `已选 ${catalogChecked.size} 个模型`;
+      }
+      $("#fetchModelsBtn").addEventListener("click", () => {
+        const prov = getSelectedProvider();
+        const meta = PROTOCOLS[prov.protocol];
+        const base = (prov.baseUrl || meta.defaultUrl).replace(/\/+$/, "");
+        catalogCandidates = meta.sampleCatalog;
+        catalogChecked = new Set();
+        $("#catalogSearch").value = "";
+        $("#catalogTitle").textContent = `获取可用模型 · ${prov.name}`;
+        $("#catalogFetchMeta").textContent = `已从 GET ${meta.modelsEndpoint(base)} 拉取 ${catalogCandidates.length} 个模型（路由：${getProxyLabel(prov.proxyId)}）`;
+        renderCatalogList();
+        $("#catalogModal").classList.add("show");
+      });
+      $("#catalogSearch").addEventListener("input", renderCatalogList);
+      $("#catalogSelectAllBtn").addEventListener("click", () => {
+        const existing = new Set(getSelectedProvider().models.map((m) => m.id));
+        catalogCandidates.forEach((c) => { if (!existing.has(c.id)) catalogChecked.add(c.id); });
+        renderCatalogList();
+      });
+      const closeCatalogModal = () => $("#catalogModal").classList.remove("show");
+      $("#catalogCloseBtn").addEventListener("click", closeCatalogModal);
+      $("#catalogCancelBtn").addEventListener("click", closeCatalogModal);
+      $("#catalogImportBtn").addEventListener("click", () => {
+        const prov = getSelectedProvider();
+        const existing = new Set(prov.models.map((m) => m.id));
+        for (const c of catalogCandidates) {
+          if (catalogChecked.has(c.id) && !existing.has(c.id)) prov.models.push({ id: c.id, name: c.name, effort: "off" });
+        }
+        closeCatalogModal(); renderModelTable(); renderProviderList();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          $("#catalogModal").classList.remove("show");
+          $("#offlineModal").classList.remove("show");
+        }
+      });
+
+      /* Prompts */
+      $("#globalPromptInput").value = state.globalPrompt;
+      $("#projectPromptInput").value = state.projectPrompt;
+      function renderCombinedPrompt() {
+        const enabled = $("#projectPromptEnabled").checked;
+        const proj = $("#projectPromptInput").value.trim();
+        const glob = $("#globalPromptInput").value;
+        const block = enabled && proj ? `## 当前项目附加约束（mega-framework）\n${proj}` : "（未启用或未填写项目提示词，此处自动省略）";
+        $("#combinedPromptPreview").textContent = glob.includes("{{project_prompt}}") ? glob.replace("{{project_prompt}}", block) : `${glob}\n\n${block}`;
+        $("#mergeStatusTag").textContent = enabled && proj ? "已合并生效" : "仅使用全局提示词";
+      }
+      $("#globalPromptInput").addEventListener("input", (e) => { state.globalPrompt = e.target.value; renderCombinedPrompt(); });
+      $("#resetGlobalPromptBtn").addEventListener("click", () => { state.globalPrompt = DEFAULT_GLOBAL_PROMPT; $("#globalPromptInput").value = DEFAULT_GLOBAL_PROMPT; renderCombinedPrompt(); });
+      $$("[data-insert]").forEach((btn) => btn.addEventListener("click", () => {
+        const ta = $("#globalPromptInput");
+        const s = ta.selectionStart ?? ta.value.length;
+        const e = ta.selectionEnd ?? ta.value.length;
+        ta.value = ta.value.slice(0, s) + btn.dataset.insert + ta.value.slice(e);
+        ta.focus();
+        renderCombinedPrompt();
+      }));
+      $("#projectPromptEnabled").addEventListener("change", renderCombinedPrompt);
+      $("#projectPromptInput").addEventListener("input", renderCombinedPrompt);
+      const PROJ_TEMPLATES = {
+        scope: "\n- scope 必须从以下模块中选择：commit / grid / flow / boot / common",
+        ticket: "\n- 若分支名包含需求编号（如 TASK-1234），在标题末尾追加 (#TASK-1234)",
+        english: "\n- 本项目要求使用简洁英文撰写标题与改动要点（覆盖全局中文要求）"
+      };
+      $$("[data-proj-tpl]").forEach((btn) => btn.addEventListener("click", () => {
+        $("#projectPromptInput").value = ($("#projectPromptInput").value.trim() + PROJ_TEMPLATES[btn.dataset.projTpl]).trim();
+        renderCombinedPrompt();
+      }));
+
+      /* Proxy Manager */
+      function renderProxyTable() {
+        const tbody = $("#proxyTableBody");
+        tbody.innerHTML = state.proxies.map((px) => `
+          <tr>
+            <td><strong>${px.name}</strong></td>
+            <td><span class="tag tag-purple">${px.type}</span></td>
+            <td style="font-family:var(--font-mono)">${px.host}</td>
+            <td style="font-family:var(--font-mono)">${px.port}</td>
+            <td style="text-align:right">
+              <button class="btn btn-sm" data-px-edit="${px.id}" type="button">编辑</button>
+              <button class="btn btn-sm btn-danger" data-px-del="${px.id}" type="button">删除</button>
+            </td>
+          </tr>
+        `).join("");
+        tbody.querySelectorAll("[data-px-edit]").forEach((b) => b.addEventListener("click", () => loadProxyEditor(b.dataset.pxEdit)));
+        tbody.querySelectorAll("[data-px-del]").forEach((b) => b.addEventListener("click", () => {
+          const id = b.dataset.pxDel;
+          state.proxies = state.proxies.filter((p) => p.id !== id);
+          state.providers.forEach((pr) => { if (pr.proxyId === id) pr.proxyId = "direct"; });
+          renderProxyTable(); renderProxyDropdown(); renderProviderList(); renderActiveSummary();
+        }));
+      }
+      function loadProxyEditor(id) {
+        state.editingProxyId = id;
+        const px = state.proxies.find((p) => p.id === id);
+        if (px) {
+          $("#proxyEditorTitle").textContent = `编辑代理：${px.name}`;
+          $("#pxName").value = px.name; $("#pxType").value = px.type; $("#pxHost").value = px.host;
+          $("#pxPort").value = px.port; $("#pxUser").value = px.user || ""; $("#pxPass").value = px.pass || "";
+        } else {
+          $("#proxyEditorTitle").textContent = "新增代理（默认 127.0.0.1:7890）";
+          $("#pxName").value = ""; $("#pxType").value = "HTTP"; $("#pxHost").value = "127.0.0.1";
+          $("#pxPort").value = "7890"; $("#pxUser").value = ""; $("#pxPass").value = "";
+        }
+      }
+      $("#addProxyBtn").addEventListener("click", () => loadProxyEditor(null));
+      $("#saveProxyBtn").addEventListener("click", () => {
+        const name = $("#pxName").value.trim() || "新建本地代理";
+        const type = $("#pxType").value;
+        const host = $("#pxHost").value.trim() || "127.0.0.1";
+        const port = Number($("#pxPort").value) || 7890;
+        const user = $("#pxUser").value.trim();
+        const pass = $("#pxPass").value;
+        if (state.editingProxyId) {
+          const px = state.proxies.find((p) => p.id === state.editingProxyId);
+          if (px) Object.assign(px, { name, type, host, port, user, pass });
+        } else {
+          const newId = "px-" + Date.now();
+          state.proxies.push({ id: newId, name, type, host, port, user, pass });
+          state.editingProxyId = newId;
+        }
+        renderProxyTable(); renderProxyDropdown(); renderActiveSummary();
+        const bar = $("#proxyTestBar");
+        bar.className = "test-result-bar show ok";
+        $("#proxyTestText").textContent = `已保存代理「${name}」(${type}://${host}:${port})，并已同步到 Tab 1 下拉列表。`;
+      });
+      $("#testProxyBtn").addEventListener("click", () => {
+        const bar = $("#proxyTestBar");
+        bar.className = "test-result-bar show ok";
+        $("#proxyTestText").textContent = `[连通] ${$("#pxType").value}://${$("#pxHost").value || "127.0.0.1"}:${$("#pxPort").value || "7890"} TCP 握手成功 · 延迟 14ms`;
+      });
+      $("#closeProxyTestBtn").addEventListener("click", () => $("#proxyTestBar").classList.remove("show"));
+
+      $("#settingsApplyBtn").addEventListener("click", () => { $("#settingsDirtyHint").textContent = "已应用当前原型配置"; });
+      $("#settingsOkBtn").addEventListener("click", () => switchMainView("idea-commit"));
+      $("#settingsCancelBtn").addEventListener("click", () => switchMainView("idea-commit"));
+
+      /* VS Code Demo */
+      $("#vscGenerateBtn").addEventListener("click", () => streamCommitTo($("#vscCommitInput")));
+      $("#vscMockCommitBtn").addEventListener("click", () => { switchMainView("idea-commit"); showBalloon("VS Code 端预览", "双端共享同一套 Prompt 与模型协议规范。", true); });
+
+      /* Initial Render */
+      renderIconGallery();
+      renderDiff("GitDiffService.kt");
+      syncCheckedCount();
+      renderProxyTable();
+      loadProxyEditor(state.editingProxyId);
+      renderProviderDetail();
+      renderCombinedPrompt();
+    })();
+  </script>
+</body>
+</html>

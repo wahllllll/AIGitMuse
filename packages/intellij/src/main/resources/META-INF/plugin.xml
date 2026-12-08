@@ -1,0 +1,61 @@
+<idea-plugin>
+    <id>com.aigitmuse.intellij</id>
+    <name>AIGitMuse</name>
+    <vendor url="https://github.com/wahllllll/AIGitMuse">AIGitMuse</vendor>
+
+    <description><![CDATA[
+    <h2>AIGitMuse — Lightweight, Native AI Git Commit Assistant</h2>
+    <p>Ultra-lightweight, native Kotlin AI Git Commit generator for IntelliJ IDEA &amp; JetBrains IDEs. Integrated directly with official <b>Git4Idea</b> with zero background daemons and full offline installation support.</p>
+    <p><img src="https://raw.githubusercontent.com/wahllllll/AIGitMuse/main/docs/assets/promo-01-hero-dragon.png" alt="AIGitMuse Hero Banner" width="680"/></p>
+    <h3>Live Commit Flow Demo</h3>
+    <p><img src="https://raw.githubusercontent.com/wahllllll/AIGitMuse/main/docs/assets/demo-commit-flow.gif" alt="AIGitMuse Commit Demo" width="680"/></p>
+    <h3>Key Features</h3>
+    <ul>
+      <li><b>One-Click Streaming Commit</b>: Click the AIGitMuse icon in the Commit toolbar to analyze only your checked files and stream Conventional Commits directly into the message box (click again to cancel).</li>
+      <li><b>Multi-Protocol Engine</b>: Supports <code>OpenAI Chat Completions</code>, <code>OpenAI Responses</code>, and <code>Anthropic Messages</code> with live endpoint preview, one-click model discovery, thinking/reasoning effort control, and real chat test.</li>
+      <li><b>Smart Diff &amp; Dual Prompts</b>: Classifies <code>ADDED / MODIFIED / DELETED / RENAMED</code> files; combines Global Prompt with per-project Prompt rules.</li>
+      <li><b>Named Proxy Routing</b>: Built-in HTTP / HTTPS / SOCKS5 / SOCKS5h proxy manager (strict routing, never silently falls back to direct).</li>
+      <li><b>Selective JSON Export / Import</b>: Export or import Models, Global Prompt, Proxies, and Project Prompt in a cross-IDE JSON format (interoperable with AIGitMuse for VS Code).</li>
+      <li><b>Bilingual UI (EN / 中文) &amp; Offline Ready</b>: Switch English/Chinese anytime in Settings; API keys are stored safely in JetBrains <code>PasswordSafe</code>.</li>
+    </ul>
+    ]]></description>
+
+    <change-notes><![CDATA[
+    <h3>0.1.1</h3>
+    <ul>
+      <li>Enforced required provider fields (Display Name, Base URL, API Key) with clear prompts before fetching models, adding models, or running model tests.</li>
+      <li>Upgraded Overview with hero banner &amp; live commit demo GIF, added EN / 中文 UI language switch (English default).</li>
+      <li>Added Show/Hide API Key button, adaptive Settings layout with 1px themed splitter, native loading spinner, popup result dialogs, live provider name sync, and smart popup model picker when no default is set.</li>
+      <li>Eliminated Apply lag via non-blocking async PasswordSafe storage with in-memory cache.</li>
+    </ul>
+    <h3>0.1.0</h3>
+    <ul>
+      <li>Initial open-source release for IntelliJ Platform (2024.1 – 2026.2+).</li>
+      <li>Commit toolbar action with hover tooltip, smart popup model picker when no default is set, streaming backfill, and click-to-cancel.</li>
+      <li>5-Tab native Settings UI with English/Chinese switch (default English), Show/Hide API key, adaptive layout with 1px themed splitter, loading animations, and zero-lag async PasswordSafe storage.</li>
+      <li>Selective JSON configuration export and import across machines and IDEs.</li>
+    </ul>
+    ]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>Git4Idea</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <projectConfigurable
+                parentId="tools"
+                instance="com.aigitmuse.settings.AIGitMuseConfigurable"
+                id="com.aigitmuse.settings.AIGitMuseConfigurable"
+                displayName="AIGitMuse"/>
+        <notificationGroup id="AIGitMuse" displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <action id="com.aigitmuse.action.GenerateCommitAction"
+                class="com.aigitmuse.action.GenerateCommitAction"
+                text="AIGitMuse"
+                description="Generate Git Commit message with AIGitMuse"
+                icon="/icons/aigitmuse.svg">
+            <add-to-group group-id="Vcs.MessageActionGroup" anchor="first"/>
+        </action>
+    </actions>
+</idea-plugin>

@@ -1,0 +1,18 @@
+{
+  "branch": "feat/smart-diff",
+  "files": [
+    {
+      "kind": "MODIFIED",
+      "path": "src/git/GitDiffService.kt"
+    },
+    {
+      "kind": "ADDED",
+      "path": "src/git/FileChangeClassifier.kt"
+    },
+    {
+      "kind": "DELETED",
+      "path": "src/git/LegacyDiffRunner.kt"
+    }
+  ],
+  "expectedFormat": "feat(commit): 增强 git diff 获取逻辑以支持新文件和删除文件\\n\\n- 添加文件变更类型识别（新增/删除/修改）\\n- 针对新文件使用 git diff --cached HEAD 命令\\n- 针对删除文件使用专门的 diff 命令序列\\n- 改进日志输出，显示文件类型和 diff 字符数"
+}

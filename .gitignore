@@ -1,0 +1,19 @@
+# Build outputs
+packages/intellij/build/
+packages/intellij/.gradle/
+packages/vscode/dist/
+packages/vscode/node_modules/
+packages/vscode/*.vsix
+
+# Local internal dev notes & screenshots
+docs/wahl_dev/
+
+# IDE & OS
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+*.log
+
+# Local exported configs (may contain user API keys)
+*aigitmuse-config*.json

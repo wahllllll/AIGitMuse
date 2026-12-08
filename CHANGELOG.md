@@ -1,0 +1,34 @@
+# Changelog
+
+## [0.1.1] - 2026-12-08
+
+### Added
+- **Bilingual UI (EN / 中文)**: Default English UI with instant one-click language switch in Settings.
+- **Show / Hide API Key**: Added eye/toggle button next to the API Key input on both IDEA and VS Code.
+- **Smart Popup Model Picker**: When no default provider or default model is configured, clicking the Commit toolbar icon opens a quick selector popup right next to the icon.
+- **Loading Animation & Popup Feedback**: Added native JetBrains `AsyncProcessIcon` spinner and modal result dialogs for model discovery (with live search filter), model chat testing, and proxy connectivity checks.
+- **Marketplace Overview Media**: Embedded hero banner and live mouse-operated Commit demo GIF into `plugin.xml` Overview.
+- **Trilingual Documentation**: Added English (`README.md`), Simplified Chinese (`README.zh-CN.md`), and Japanese (`README.ja.md`) READMEs.
+
+### Fixed
+- **Required Provider Field Validation**: Display Name, Base URL, and API Key are now validated before fetching models, adding models, or running model tests.
+- **Adaptive Settings Width & 1px Splitter**: Replaced Swing `JSplitPane` with native `OnePixelSplitter` and compact adaptive sizing so right-side Export/Import buttons are never clipped.
+- **Instant Non-Blocking Apply**: Moved `PasswordSafe` writes off-EDT with an in-memory cache and dirty-key tracking, eliminating UI freeze on Apply.
+- **Live Provider Name Sync**: Editing Display Name immediately updates the left provider list.
+
+## [0.1.0] - 2026-12-08
+
+### Added
+- **IntelliJ IDEA Plugin (`packages/intellij`)**: Native Kotlin plugin (`since-build="241"`) integrated with official `Git4Idea`.
+  - Commit toolbar icon (`AIGitMuse`) with hover tooltip, empty selection check, streaming backfill, and click-to-cancel.
+  - Smart Git Diff classifier supporting `ADDED`, `MODIFIED`, `DELETED`, and `RENAMED` files with lockfile/binary filtering and token budget truncation.
+  - 5-Tab native Settings UI: Models, Global Prompt, Project Prompt, Proxy, and About.
+  - Full support for `OpenAI Chat Completions`, `OpenAI Responses`, and `Anthropic Messages` protocols with dynamic base URL placeholders, live endpoint preview, one-click model discovery modal, thinking/reasoning effort levels, and real chat test.
+  - Named HTTP / HTTPS / SOCKS5 / SOCKS5h proxy routing per provider (strict routing, no silent direct fallback).
+  - Secure API key and proxy password storage via JetBrains `PasswordSafe`.
+- **VS Code Extension (`packages/vscode`)**: Native TypeScript extension bundled with `esbuild` (compatible with VS Code, Cursor, Trae, Windsurf).
+  - Source Control (`scm/title`) icon, streaming backfill into SCM input box, `SecretStorage`, `undici` proxy routing, and 5-Tab Webview Settings panel.
+- **Selective JSON Config Export / Import**:
+  - Cross-IDE compatible JSON format (`aigitmuse-config`, v1) supporting selective export/import of Models, Global Prompt, Proxies, and Project Prompt (with optional API key inclusion for machine migration).
+- **Offline Distribution**:
+  - Self-contained `AIGitMuse-0.1.0-intellij.zip` and `aigitmuse-0.1.0-vscode.vsix` with zero runtime internet dependencies.

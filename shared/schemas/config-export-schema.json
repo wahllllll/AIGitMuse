@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-2020/schema",
+  "title": "AIGitMuse Config Export v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "version",
+    "sections"
+  ],
+  "properties": {
+    "schema": {
+      "const": "aigitmuse-config"
+    },
+    "version": {
+      "const": 1
+    },
+    "exportedAt": {
+      "type": "string"
+    },
+    "sourceIde": {
+      "enum": [
+        "intellij",
+        "vscode"
+      ]
+    },
+    "includesSecrets": {
+      "type": "boolean"
+    },
+    "sections": {
+      "type": "object",
+      "properties": {
+        "models": {
+          "type": "object",
+          "properties": {
+            "activeProviderId": {
+              "type": "string"
+            },
+            "activeModelId": {
+              "type": "string"
+            },
+            "providers": {
+              "type": "array"
+            }
+          }
+        },
+        "globalPrompt": {
+          "type": "string"
+        },
+        "proxies": {
+          "type": "array"
+        },
+        "projectPrompt": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "content": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

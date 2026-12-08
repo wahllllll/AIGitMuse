@@ -1,0 +1,88 @@
+{
+  "name": "aigitmuse",
+  "displayName": "AIGitMuse",
+  "description": "Lightweight, native AI Git Commit assistant supporting OpenAI Chat Completions, OpenAI Responses, Anthropic Messages, dual prompts, custom proxies, and selective JSON config sync.",
+  "version": "0.1.1",
+  "publisher": "aigitmuse",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wahllllll/AIGitMuse"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "commit",
+    "ai",
+    "conventional-commits",
+    "openai",
+    "anthropic",
+    "aigitmuse"
+  ],
+  "activationEvents": [
+    "onCommand:aigitmuse.generateCommit",
+    "onCommand:aigitmuse.openSettings",
+    "onCommand:aigitmuse.exportConfig",
+    "onCommand:aigitmuse.importConfig"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "aigitmuse.generateCommit",
+        "title": "AIGitMuse",
+        "category": "AIGitMuse",
+        "icon": {
+          "light": "media/commit-light.svg",
+          "dark": "media/commit-dark.svg"
+        }
+      },
+      {
+        "command": "aigitmuse.openSettings",
+        "title": "Open Settings",
+        "category": "AIGitMuse"
+      },
+      {
+        "command": "aigitmuse.exportConfig",
+        "title": "Export Config (JSON)",
+        "category": "AIGitMuse"
+      },
+      {
+        "command": "aigitmuse.importConfig",
+        "title": "Import Config (JSON)",
+        "category": "AIGitMuse"
+      }
+    ],
+    "menus": {
+      "scm/title": [
+        {
+          "command": "aigitmuse.generateCommit",
+          "when": "scmProvider == git",
+          "group": "navigation@1"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.config.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test src/test/core.test.mjs",
+    "package": "node scripts/build-vsix.mjs"
+  },
+  "dependencies": {
+    "undici": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2"
+  }
+}
