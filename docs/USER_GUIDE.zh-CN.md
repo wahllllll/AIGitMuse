@@ -16,6 +16,10 @@
   上架 JetBrains Marketplace 后，可直接在 IDEA 的 `Plugins → Marketplace` 搜索 **`AIGitMuse`** 点击 **Install** 安装。
 
 ### 第二步：离线导入到 IDEA
+
+![离线导入插件示意图](./assets/guide/step-01-install-disk.png)
+
+> **图解标注**：**①** 点击右上角齿轮 ⚙ → **②** 选择 `Install Plugin from Disk...` → **③** 选中 `AIGitMuse-0.1.1-intellij.zip` → **④** 确认左侧列表中 AIGitMuse 已启用。
 1. 打开 IDEA，进入 **`Settings`**（Windows `Ctrl+Alt+S` / macOS `Cmd+,`）→ **`Plugins`**。
 2. 点击顶部右侧的齿轮图标 **⚙** → 选择 **`Install Plugin from Disk...`**。
 3. 选中刚才下载的 **`AIGitMuse-0.1.1-intellij.zip`**，点击 **OK**，按提示重启 IDEA。
@@ -26,6 +30,10 @@
 2. 默认界面为英文；点击右上角 **`EN / 中文`** 按钮即可实时切换为简体中文界面（自动记住你的选择）。
 
 ### 第四步：配置服务商站点、代理与模型
+
+![模型与站点配置界面](./assets/guide/step-02-settings-models.png)
+
+> **图解标注**：**①** 顶部 `EN / 中文` 切换与 `Export / Import JSON` → **②** 左侧站点列表（编辑名称实时同步）→ **③** API Key 右侧 `Show / 显示` 按钮 → **④** `获取可用模型` 与 `测试选中模型` → **⑤** 勾选默认模型。
 1. *（可选，若你的接口需要代理访问）* 先切到 **`代理`** Tab：
    * 已内置默认模板 **`Local Clash (HTTP · 127.0.0.1:7890)`**。
    * 点击 **`+ 新增代理`** 可添加 HTTP / HTTPS / SOCKS5 / SOCKS5h 代理，点 **`测试连通性`** 验证是否畅通。
@@ -43,10 +51,20 @@
 5. 勾选目标模型前的 **`默认`** 单选框（或勾选 **`设为默认站点`**），点击底部 **`Apply`** / **`OK`** 保存。
 
 ### 第五步：自定义全局与当前项目提示词（可选）
+
+![全局与项目提示词及代理管理](./assets/guide/step-03-prompts-proxy.png)
+
+> **图解标注**：**①** 全局提示词模板（含 `{{project_prompt}}` 占位）→ **②** 当前项目提示词（自动合并生效）→ **③** 代理管理页（默认 `127.0.0.1:7890`，支持连通性测试）。
 * **全局提示词（Tab 2）**：已预置符合 Conventional Commits 的中文模板（标题 + `- ` 要点列表），支持 `{{branch}}`、`{{files}}`、`{{diff}}`、`{{project_prompt}}` 变量，随时可点 **`恢复默认`**。
 * **当前项目提示词（Tab 3）**：按项目保存在 `.idea/aigitmuse-project.xml`，勾选启用后会自动与全局提示词组合生效（例如限定本项目 Scope、要求携带需求单号或改用英文提交）。
 
 ### 第六步：在 Git Commit 面板一键生成提交信息
+
+![Commit 工具栏与未设默认时的快捷选模型弹窗](./assets/guide/step-05-commit-picker.png)
+
+**真实操作流式生成动图演示：**
+
+![AIGitMuse 实时操作演示动图](./assets/demo-commit-flow.gif)
 1. 打开 IDEA 左侧 **Commit** 面板（`Alt+0` / `Cmd+0`）。
 2. 勾选本次要提交的文件（AIGitMuse **只分析你勾选的文件**）。
 3. 点击 Commit 输入框上方工具栏的 **AIGitMuse** 图标：
@@ -58,6 +76,10 @@
 
 ## 二、配置选择性导出与导入（换电脑 / IDEA ↔ VS Code 互通）
 
+![JSON 配置选择性导出与导入示意图](./assets/guide/step-04-json-sync.png)
+
+> **图解标注**：**①** 支持全选或按模块单独勾选 → **②** 换机迁移可勾选包含 API Key 与代理密码 → **③** 导入时自动识别包含模块，可选「合并」或「覆盖」。
+
 1. 在 **`Settings → Tools → AIGitMuse`** 右上角点击 **`导出配置`**。
 2. 可点 **`全选`**，或只勾选 **模型配置** / **全局提示词** / **代理配置** / **当前项目提示词**；换机迁移时勾选 **包含 API Key 与代理密码**，保存为 `aigitmuse-config.json`。
 3. 在另一台电脑（或 **VS Code**）中点击 **`导入配置`**，选择该 JSON 文件，勾选要恢复的项并选择 **合并** 或 **覆盖** 即可一键完成迁移。
@@ -65,6 +87,8 @@
 ---
 
 ## 三、VS Code / Cursor / Trae 快速使用步骤
+
+![IDEA 与 VS Code 双端原生离线包](./assets/promo-04-offline-dual-ide.png)
 
 1. 在 [Releases 发布页](https://github.com/wahllllll/AIGitMuse/releases) 下载 **`aigitmuse-0.1.1-vscode.vsix`**。
 2. 打开 Extensions 面板右上角 **`⋯ → Install from VSIX...`** 选择导入（或命令行执行 `code --install-extension aigitmuse-0.1.1-vscode.vsix`）。
