@@ -1,7 +1,7 @@
 <idea-plugin>
-    <id>com.aigitmuse.intellij</id>
+    <id>com.aigitmuse.plugin</id>
     <name>AIGitMuse</name>
-    <vendor url="https://github.com/wahllllll/AIGitMuse">AIGitMuse</vendor>
+    <vendor url="https://github.com/wahllllll/AIGitMuse">wahllllll</vendor>
 
     <description><![CDATA[
     <h3>AIGitMuse — Lightweight AI Git Commit Assistant</h3>

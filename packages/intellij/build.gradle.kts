@@ -41,7 +41,7 @@ kotlin {
 intellijPlatform {
     buildSearchableOptions = false
     pluginConfiguration {
-        id = "com.aigitmuse.intellij"
+        id = "com.aigitmuse.plugin"
         name = "AIGitMuse"
         version = project.version.toString()
         ideaVersion {
