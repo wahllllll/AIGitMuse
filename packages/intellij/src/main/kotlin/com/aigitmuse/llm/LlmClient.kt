@@ -24,7 +24,7 @@ object LlmClient {
     private val jsonMedia = "application/json; charset=utf-8".toMediaType()
 
     private fun applyAuth(builder: Request.Builder, protocol: ApiProtocol, apiKey: String) {
-        builder.header("User-Agent", "AIGitMuse/0.1.2")
+        builder.header("User-Agent", "AIGitMuse/0.1.3")
         if (protocol == ApiProtocol.ANTHROPIC_MESSAGES) {
             builder.header("x-api-key", apiKey.trim())
             builder.header("anthropic-version", ProtocolEndpoints.ANTHROPIC_VERSION)

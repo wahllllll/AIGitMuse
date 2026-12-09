@@ -2,7 +2,7 @@
   "name": "aigitmuse",
   "displayName": "AIGitMuse",
   "description": "Lightweight, native AI Git Commit assistant supporting OpenAI Chat Completions, OpenAI Responses, Anthropic Messages, dual prompts, custom proxies, and selective JSON config sync.",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "publisher": "aigitmuse",
   "license": "MIT",
   "icon": "media/icon.png",

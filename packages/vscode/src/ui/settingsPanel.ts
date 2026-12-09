@@ -109,7 +109,7 @@ export class SettingsPanel {
       "  .modal { width: 480px; max-width: 92vw; background: var(--vscode-editor-background); border: 1px solid var(--vscode-panel-border); border-radius: 8px; padding: 14px 16px; }",
       "</style></head><body>",
       "  <div class=\"header\">",
-      "    <div><strong style=\"font-size:16px\">AIGitMuse Settings</strong> <span class=\"hint\">v0.1.2 · MIT Open Source</span></div>",
+      "    <div><strong style=\"font-size:16px\">AIGitMuse Settings</strong> <span class=\"hint\">v0.1.3 · MIT Open Source</span></div>",
       "    <div style=\"display:flex; gap:8px\">",
       "      <button id=\"openExportBtn\">导出配置 (JSON)</button>",
       "      <button id=\"openImportBtn\">导入配置 (JSON)</button>",

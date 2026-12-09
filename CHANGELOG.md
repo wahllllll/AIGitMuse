@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.3] - 2026-12-09
+
+### Fixed
+- **IntelliJ IDEA 2024.1 – 2024.3 Full Compatibility**: Switched `FileSaverDescriptor(title, desc, "json")` (2025.1+ overload) to `FileSaverDescriptor(title, desc, *arrayOf("json"))` (universal varargs constructor), resolving the last JetBrains Plugin Verifier error on 2024.x builds.
+
 ## [0.1.2] - 2026-12-09
 
 ### Fixed
