@@ -96,7 +96,7 @@ export function buildChatRequest(params: {
   const headers: Record<string, string> = {
     "content-type": "application/json",
     accept: stream ? "text/event-stream" : "application/json",
-    "user-agent": "AIGitMuse/0.1.1"
+    "user-agent": "AIGitMuse/0.1.2"
   };
 
   if (protocol === "anthropic-messages") {
@@ -147,12 +147,12 @@ export function buildDiscoveryHeaders(protocol: ApiProtocol, apiKey: string): Re
     return {
       "x-api-key": apiKey,
       "anthropic-version": ANTHROPIC_VERSION,
-      "user-agent": "AIGitMuse/0.1.1"
+      "user-agent": "AIGitMuse/0.1.2"
     };
   }
   return {
     authorization: `Bearer ${apiKey}`,
-    "user-agent": "AIGitMuse/0.1.1"
+    "user-agent": "AIGitMuse/0.1.2"
   };
 }
 

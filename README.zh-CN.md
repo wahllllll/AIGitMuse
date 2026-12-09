@@ -8,7 +8,7 @@
     <a href="./README.ja.md">日本語</a>
   </p>
   <p>
-    <a href="https://github.com/wahllllll/AIGitMuse/releases"><img src="https://img.shields.io/badge/release-v0.1.1-3574f0?style=flat-square" alt="版本 v0.1.1" /></a>
+    <a href="https://github.com/wahllllll/AIGitMuse/releases"><img src="https://img.shields.io/badge/release-v0.1.2-3574f0?style=flat-square" alt="版本 v0.1.2" /></a>
     <img src="https://img.shields.io/badge/IDEA-2024.1%20--%202026.2%2B-orange?style=flat-square" alt="IntelliJ IDEA" />
     <img src="https://img.shields.io/badge/VS%20Code-1.85%2B-007acc?style=flat-square" alt="VS Code" />
     <img src="https://img.shields.io/badge/license-MIT-57965c?style=flat-square" alt="MIT License" />
@@ -19,7 +19,7 @@
     <a href="./docs/USER_GUIDE.md">English</a> ·
     <a href="./docs/USER_GUIDE.ja.md">日本語</a>
     &nbsp;|&nbsp;
-    📦 <a href="https://github.com/wahllllll/AIGitMuse/releases"><strong>前往 Releases 下载离线安装包 (v0.1.1)</strong></a>
+    📦 <a href="https://github.com/wahllllll/AIGitMuse/releases"><strong>前往 Releases 下载离线安装包 (v0.1.2)</strong></a>
   </p>
 </div>
 
@@ -61,13 +61,13 @@
 > 想要从下载、导入、配置站点到一键生成的完整分步说明？请查看 **[完整中文使用手册](./docs/USER_GUIDE.zh-CN.md)**。
 
 ### IntelliJ IDEA（2024.1 – 2026.2+ 及全系 JetBrains IDE）
-1. **离线安装（推荐）**：前往 **[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** 下载 `AIGitMuse-0.1.1-intellij.zip` → `Settings → Plugins → ⚙ → Install Plugin from Disk...` 选择导入。
+1. **离线安装（推荐）**：前往 **[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** 下载 `AIGitMuse-0.1.2-intellij.zip` → `Settings → Plugins → ⚙ → Install Plugin from Disk...` 选择导入。
 2. **在线安装**：上架 JetBrains Marketplace 后可直接搜索 `AIGitMuse` 安装。
 
 ### VS Code / Cursor / Trae / Windsurf
-1. **离线安装**：前往 **[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** 下载 `aigitmuse-0.1.1-vscode.vsix` → Extensions `⋯ → Install from VSIX...`，或执行：
+1. **离线安装**：前往 **[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** 下载 `aigitmuse-0.1.2-vscode.vsix` → Extensions `⋯ → Install from VSIX...`，或执行：
    ```bash
-   code --install-extension aigitmuse-0.1.1-vscode.vsix
+   code --install-extension aigitmuse-0.1.2-vscode.vsix
    ```
 2. **在线安装**：在 VS Code Marketplace 或 Open VSX 搜索 `AIGitMuse`。
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.2] - 2026-12-09
+
+### Fixed
+- **IntelliJ IDEA 2024.1 – 2024.3 Compatibility**: Replaced the 2025.1+ single-argument `FileSaverDialog.save(String)` call with `FileSaverDialog.save(VirtualFile?, String?)` so JetBrains Plugin Verifier passes cleanly across the entire 2024.1 – 2026.3+ range.
+
 ## [0.1.1] - 2026-12-08
 
 ### Added
