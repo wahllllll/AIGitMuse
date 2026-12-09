@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.4] - 2026-12-09
+
+### Changed
+- **Zero-Warning Full Compatibility (IDEA 2024.1 – 2026.3+)**: Replaced `FileSaverDescriptor` in JSON config export with the standard JDK native `java.awt.FileDialog` save dialog, eliminating the last deprecated API warning on 2025.1 – 2026.3 while preserving full 2024.x compatibility.
+
 ## [0.1.3] - 2026-12-09
 
 ### Fixed

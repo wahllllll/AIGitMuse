@@ -8,7 +8,7 @@
     <strong>日本語</strong>
   </p>
   <p>
-    <a href="https://github.com/wahllllll/AIGitMuse/releases"><img src="https://img.shields.io/badge/release-v0.1.3-3574f0?style=flat-square" alt="Release v0.1.3" /></a>
+    <a href="https://github.com/wahllllll/AIGitMuse/releases"><img src="https://img.shields.io/badge/release-v0.1.4-3574f0?style=flat-square" alt="Release v0.1.4" /></a>
     <img src="https://img.shields.io/badge/IDEA-2024.1%20--%202026.2%2B-orange?style=flat-square" alt="IntelliJ IDEA" />
     <img src="https://img.shields.io/badge/VS%20Code-1.85%2B-007acc?style=flat-square" alt="VS Code" />
     <img src="https://img.shields.io/badge/license-MIT-57965c?style=flat-square" alt="MIT License" />
@@ -19,7 +19,7 @@
     <a href="./docs/USER_GUIDE.md">English</a> ·
     <a href="./docs/USER_GUIDE.zh-CN.md">简体中文</a>
     &nbsp;|&nbsp;
-    📦 <a href="https://github.com/wahllllll/AIGitMuse/releases"><strong>オフライン版をダウンロード (v0.1.3)</strong></a>
+    📦 <a href="https://github.com/wahllllll/AIGitMuse/releases"><strong>オフライン版をダウンロード (v0.1.4)</strong></a>
   </p>
 </div>
 
@@ -58,10 +58,10 @@
 > 詳しい導入・設定手順は **[ステップ別ユーザーガイド](./docs/USER_GUIDE.ja.md)** をご覧ください。
 
 ### IntelliJ IDEA（2024.1 – 2026.2+）
-* **オフライン導入**：**[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** から `AIGitMuse-0.1.3-intellij.zip` をダウンロード → `Settings → Plugins → ⚙ → Install Plugin from Disk...`
+* **オフライン導入**：**[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** から `AIGitMuse-0.1.4-intellij.zip` をダウンロード → `Settings → Plugins → ⚙ → Install Plugin from Disk...`
 
 ### VS Code / Cursor / Trae / Windsurf
-* **オフライン導入**：**[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** から `aigitmuse-0.1.3-vscode.vsix` をダウンロード → Extensions `⋯ → Install from VSIX...` または `code --install-extension aigitmuse-0.1.3-vscode.vsix`
+* **オフライン導入**：**[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** から `aigitmuse-0.1.4-vscode.vsix` をダウンロード → Extensions `⋯ → Install from VSIX...` または `code --install-extension aigitmuse-0.1.4-vscode.vsix`
 
 ## 📄 ライセンス
 

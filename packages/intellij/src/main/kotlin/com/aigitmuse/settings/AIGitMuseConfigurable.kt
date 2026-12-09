@@ -7,8 +7,6 @@ import com.aigitmuse.net.ProxyHttpClientFactory
 import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.fileChooser.FileChooser
 import com.intellij.openapi.fileChooser.FileChooserDescriptorFactory
-import com.intellij.openapi.fileChooser.FileChooserFactory
-import com.intellij.openapi.fileChooser.FileSaverDescriptor
 import com.intellij.openapi.options.SearchableConfigurable
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.ui.ComboBox
@@ -130,7 +128,7 @@ class AIGitMuseConfigurable(private val project: Project) : SearchableConfigurab
         // Top Bar (Adaptive: left title + right compact buttons)
         val topBar = JPanel(BorderLayout(8, 4))
         val titlePanel = JPanel(FlowLayout(FlowLayout.LEFT, 0, 2)).apply {
-            add(JBLabel("<html><b>AIGitMuse</b> <span style='color:gray'>v0.1.3</span></html>"))
+            add(JBLabel("<html><b>AIGitMuse</b> <span style='color:gray'>v0.1.4</span></html>"))
         }
         btnLangToggle = JButton(if (I18n.isZh(uiLang)) "EN / 中文" else "EN / 中文").apply {
             toolTipText = tr("Switch UI Language (English / Chinese)", "切换界面语言（英文 / 中文）")
@@ -535,7 +533,7 @@ class AIGitMuseConfigurable(private val project: Project) : SearchableConfigurab
     private fun buildAboutTab(): JComponent {
         val html = if (I18n.isZh(uiLang)) """
             <html><body style='padding:10px; font-family:sans-serif'>
-            <h2>AIGitMuse v0.1.3</h2>
+            <h2>AIGitMuse v0.1.4</h2>
             <p>面向 IntelliJ IDEA 与 VS Code 的极轻量开源 AI Git Commit 助手（零后台进程、双端原生、BYOK 自带密钥）。</p>
             <ul>
               <li>支持 OpenAI Chat Completions / OpenAI Responses / Anthropic Messages 三协议</li>
@@ -549,7 +547,7 @@ class AIGitMuseConfigurable(private val project: Project) : SearchableConfigurab
             </body></html>
         """.trimIndent() else """
             <html><body style='padding:10px; font-family:sans-serif'>
-            <h2>AIGitMuse v0.1.3</h2>
+            <h2>AIGitMuse v0.1.4</h2>
             <p>Lightweight, native AI Git Commit assistant for IntelliJ IDEA &amp; VS Code (zero background daemon, BYOK, offline ready).</p>
             <ul>
               <li>Supports OpenAI Chat Completions, OpenAI Responses, and Anthropic Messages</li>
@@ -931,13 +929,22 @@ class AIGitMuseConfigurable(private val project: Project) : SearchableConfigurab
             apiKeyResolver = { apiKeys[it].orEmpty() },
             proxyPassResolver = { proxyPasswords[it].orEmpty() }
         )
-        val saver = FileChooserFactory.getInstance().createSaveFileDialog(
-            FileSaverDescriptor(tr("Export AIGitMuse Config", "导出 AIGitMuse 配置"), "JSON", *arrayOf("json")),
-            project
-        )
-        val wrapper = saver.save(null as com.intellij.openapi.vfs.VirtualFile?, "aigitmuse-config.json") ?: return
-        wrapper.file.writeText(json, StandardCharsets.UTF_8)
-        Messages.showInfoMessage(project, tr("Exported to:\n${wrapper.file.absolutePath}", "配置已导出至：\n${wrapper.file.absolutePath}"), "AIGitMuse")
+        val title = tr("Export AIGitMuse Config", "导出 AIGitMuse 配置")
+        val owner = SwingUtilities.getWindowAncestor(rootContainer)
+        val fileDialog = when (owner) {
+            is java.awt.Dialog -> java.awt.FileDialog(owner, title, java.awt.FileDialog.SAVE)
+            is java.awt.Frame -> java.awt.FileDialog(owner, title, java.awt.FileDialog.SAVE)
+            else -> java.awt.FileDialog(null as java.awt.Frame?, title, java.awt.FileDialog.SAVE)
+        }
+        fileDialog.file = "aigitmuse-config.json"
+        fileDialog.setFilenameFilter { _, name -> name.endsWith(".json", ignoreCase = true) }
+        fileDialog.isVisible = true
+        val dir = fileDialog.directory ?: return
+        val rawName = fileDialog.file ?: return
+        val fileName = if (rawName.endsWith(".json", ignoreCase = true)) rawName else "$rawName.json"
+        val targetFile = File(dir, fileName)
+        targetFile.writeText(json, StandardCharsets.UTF_8)
+        Messages.showInfoMessage(project, tr("Exported to:\n${targetFile.absolutePath}", "配置已导出至：\n${targetFile.absolutePath}"), "AIGitMuse")
     }
 
     private fun doImportJson() {

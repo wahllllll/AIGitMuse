@@ -8,7 +8,7 @@
     <a href="./README.ja.md">日本語</a>
   </p>
   <p>
-    <a href="https://github.com/wahllllll/AIGitMuse/releases"><img src="https://img.shields.io/badge/release-v0.1.3-3574f0?style=flat-square" alt="Release v0.1.3" /></a>
+    <a href="https://github.com/wahllllll/AIGitMuse/releases"><img src="https://img.shields.io/badge/release-v0.1.4-3574f0?style=flat-square" alt="Release v0.1.4" /></a>
     <img src="https://img.shields.io/badge/IDEA-2024.1%20--%202026.2%2B-orange?style=flat-square" alt="IntelliJ IDEA" />
     <img src="https://img.shields.io/badge/VS%20Code-1.85%2B-007acc?style=flat-square" alt="VS Code" />
     <img src="https://img.shields.io/badge/license-MIT-57965c?style=flat-square" alt="MIT License" />
@@ -19,7 +19,7 @@
     <a href="./docs/USER_GUIDE.zh-CN.md">简体中文</a> ·
     <a href="./docs/USER_GUIDE.ja.md">日本語</a>
     &nbsp;|&nbsp;
-    📦 <a href="https://github.com/wahllllll/AIGitMuse/releases"><strong>Download Offline Packages (v0.1.3)</strong></a>
+    📦 <a href="https://github.com/wahllllll/AIGitMuse/releases"><strong>Download Offline Packages (v0.1.4)</strong></a>
   </p>
 </div>
 
@@ -61,13 +61,13 @@ Most AI Commit plugins either bundle heavy background runtimes, lock you into a 
 > Need detailed screenshots & step-by-step configuration walkthrough? Read the **[Full User Guide](./docs/USER_GUIDE.md)**.
 
 ### IntelliJ IDEA (2024.1 – 2026.2+ & All JetBrains IDEs)
-1. **Offline Install**: Download `AIGitMuse-0.1.3-intellij.zip` from **[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** → `Settings → Plugins → ⚙ → Install Plugin from Disk...`
+1. **Offline Install**: Download `AIGitMuse-0.1.4-intellij.zip` from **[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** → `Settings → Plugins → ⚙ → Install Plugin from Disk...`
 2. **Online Install**: Search `AIGitMuse` in JetBrains Marketplace (coming soon).
 
 ### VS Code / Cursor / Trae / Windsurf
-1. **Offline Install**: Download `aigitmuse-0.1.3-vscode.vsix` from **[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** → Extensions `⋯ → Install from VSIX...`, or run:
+1. **Offline Install**: Download `aigitmuse-0.1.4-vscode.vsix` from **[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** → Extensions `⋯ → Install from VSIX...`, or run:
    ```bash
-   code --install-extension aigitmuse-0.1.3-vscode.vsix
+   code --install-extension aigitmuse-0.1.4-vscode.vsix
    ```
 2. **Online Install**: Search `AIGitMuse` in VS Code Marketplace or Open VSX.
 
