@@ -1,7 +1,7 @@
 <div align="center">
   <img src="./docs/assets/promo-01-hero-dragon.png" alt="AIGitMuse 宣传横幅" width="880" />
   <h1>AIGitMuse</h1>
-  <p><strong>面向 IntelliJ IDEA 与 VS Code 的轻量原生 AI Git Commit 助手</strong></p>
+  <p><strong>面向 JetBrains 全家桶、VS Code、Cursor、Windsurf、Trae 的轻量原生 AI Git Commit 助手</strong></p>
   <p>
     <a href="./README.md">English</a> &nbsp;|&nbsp;
     <strong>简体中文</strong> &nbsp;|&nbsp;
@@ -57,22 +57,35 @@
 
 ---
 
+## 🖥️ 支持平台与官方插件市场
+
+全面支持 **Windows / macOS / Linux**，已覆盖主流 IDE 官方市场及全平台离线包：
+
+| 平台生态 | 支持的 IDE | 官方商店 / 渠道 | 状态 | 安装方式 |
+| :--- | :--- | :--- | :---: | :--- |
+| **JetBrains 全家桶**（`2024.1 – 2026.3+`） | IntelliJ IDEA、PyCharm、WebStorm、GoLand、PhpStorm、CLion、Rider、DataGrip、Android Studio | **[JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37162-aigitmuse)** | ✅ 已上线 | 在 `Settings → Plugins → Marketplace` 搜索 `AIGitMuse` |
+| **Visual Studio Code**（`1.85+`） | VS Code 官方版 | **[VS Code 插件市场](https://marketplace.visualstudio.com/items?itemName=wahl.aigitmuse)** | ✅ 已上线 | 按 `Ctrl+P` 输入 `ext install wahl.aigitmuse` |
+| **Open VSX / AI 编辑器** | Cursor、Windsurf、Trae、Kiro、VSCodium、Eclipse Theia | **[Open VSX Registry](https://open-vsx.org/extension/wahl/aigitmuse)** | ✅ 已上线 | 在扩展商店直接搜索 `AIGitMuse`（`wahl.aigitmuse`） |
+| **离线 / 内网环境** | 上述全部 JetBrains 与 VS Code 系 IDE | **[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** | ✅ 已上线 | 下载自包含 `.zip` / `.vsix` 离线导入（附 `SHA256SUMS.txt`） |
+
+---
+
 ## 📦 快速安装
 
 > 想要从下载、导入、配置站点到一键生成的完整分步说明？请查看 **[完整中文使用手册](./docs/USER_GUIDE.zh-CN.md)**。
 
-### IntelliJ IDEA（2024.1 – 2026.3+ 及全系 JetBrains IDE）
-1. **离线安装（推荐）**：前往 **[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** 下载 `AIGitMuse-0.1.4-intellij.zip` → `Settings → Plugins → ⚙ → Install Plugin from Disk...` 选择导入。
-2. **在线安装**：前往 **[JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37162-aigitmuse)**，或在 IDEA 中搜索 `AIGitMuse` 直接安装。
+### IntelliJ IDEA 与全系 JetBrains IDE（2024.1 – 2026.3+）
+1. **在线安装（推荐）**：前往 **[JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37162-aigitmuse)**，或在 IDE 的 `Settings → Plugins → Marketplace` 搜索 **`AIGitMuse`** 直接安装。
+2. **离线安装（内网适用）**：前往 **[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** 下载 `AIGitMuse-0.1.4-intellij.zip` → `Settings → Plugins → ⚙ → Install Plugin from Disk...` 选择导入。
 
-### VS Code / Cursor / Trae / Windsurf
-1. **离线安装**：前往 **[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** 下载 `aigitmuse-0.1.4-vscode.vsix` → Extensions `⋯ → Install from VSIX...`，或执行：
+### VS Code / Cursor / Windsurf / Trae / VSCodium
+1. **在线安装（推荐）**：
+   - **VS Code**：前往 **[VS Code 官方插件市场 (`wahl.aigitmuse`)](https://marketplace.visualstudio.com/items?itemName=wahl.aigitmuse)**，或按 `Ctrl+P` 输入 `ext install wahl.aigitmuse`
+   - **Cursor / Windsurf / Trae / Kiro / VSCodium**：前往 **[Open VSX (`wahl.aigitmuse`)](https://open-vsx.org/extension/wahl/aigitmuse)**，或在扩展面板直接搜索 `AIGitMuse`
+2. **离线安装（内网适用）**：前往 **[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** 下载 `aigitmuse-0.1.4-vscode.vsix` → Extensions `⋯ → Install from VSIX...`，或执行：
    ```bash
    code --install-extension aigitmuse-0.1.4-vscode.vsix
    ```
-2. **在线安装（均已上线）**：
-   - **VS Code**：前往 **[VS Code 官方插件市场 (`wahl.aigitmuse`)](https://marketplace.visualstudio.com/items?itemName=wahl.aigitmuse)**，或按 `Ctrl+P` 输入 `ext install wahl.aigitmuse`
-   - **Cursor / Windsurf / Trae / VSCodium**：前往 **[Open VSX (`wahl.aigitmuse`)](https://open-vsx.org/extension/wahl/aigitmuse)**，或在扩展面板直接搜索 `AIGitMuse`
 
 ---
 

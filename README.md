@@ -1,7 +1,7 @@
 <div align="center">
   <img src="./docs/assets/promo-01-hero-dragon.png" alt="AIGitMuse Hero Banner" width="880" />
   <h1>AIGitMuse</h1>
-  <p><strong>Lightweight, Native AI Git Commit Assistant for IntelliJ IDEA &amp; VS Code</strong></p>
+  <p><strong>Lightweight, Native AI Git Commit Assistant for JetBrains IDEs, VS Code, Cursor, Windsurf &amp; Trae</strong></p>
   <p>
     <strong>English</strong> &nbsp;|&nbsp;
     <a href="./README.zh-CN.md">简体中文</a> &nbsp;|&nbsp;
@@ -57,22 +57,35 @@ Most AI Commit plugins either bundle heavy background runtimes, lock you into a 
 
 ---
 
+## 🖥️ Supported Platforms & Marketplaces
+
+Available on **Windows / macOS / Linux** across all major IDE ecosystems (online marketplaces + offline packages):
+
+| Ecosystem | Supported IDEs | Official Marketplace | Status | Install |
+| :--- | :--- | :--- | :---: | :--- |
+| **JetBrains IDEs** (`2024.1 – 2026.3+`) | IntelliJ IDEA, PyCharm, WebStorm, GoLand, PhpStorm, CLion, Rider, DataGrip, Android Studio | **[JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37162-aigitmuse)** | ✅ Live | Search `AIGitMuse` in `Settings → Plugins → Marketplace` |
+| **Visual Studio Code** (`1.85+`) | VS Code | **[Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=wahl.aigitmuse)** | ✅ Live | Quick Open (`Ctrl+P`) → `ext install wahl.aigitmuse` |
+| **Open VSX / AI IDEs** | Cursor, Windsurf, Trae, Kiro, VSCodium, Eclipse Theia | **[Open VSX Registry](https://open-vsx.org/extension/wahl/aigitmuse)** | ✅ Live | Search `AIGitMuse` (`wahl.aigitmuse`) in Extensions |
+| **Offline / Air-Gapped / Intranet** | All JetBrains IDEs & VS Code-compatible IDEs | **[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** | ✅ Live | Download `.zip` / `.vsix` + `SHA256SUMS.txt` |
+
+---
+
 ## 📦 Quick Installation
 
 > Need detailed screenshots & step-by-step configuration walkthrough? Read the **[Full User Guide](./docs/USER_GUIDE.md)**.
 
-### IntelliJ IDEA (2024.1 – 2026.3+ & All JetBrains IDEs)
-1. **Offline Install**: Download `AIGitMuse-0.1.4-intellij.zip` from **[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** → `Settings → Plugins → ⚙ → Install Plugin from Disk...`
-2. **Online Install**: **[JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37162-aigitmuse)** (search `AIGitMuse` in `Settings → Plugins → Marketplace`).
+### IntelliJ IDEA & JetBrains IDEs (2024.1 – 2026.3+)
+1. **Online Install (Recommended)**: Open `Settings → Plugins → Marketplace`, search **`AIGitMuse`**, or install directly from **[JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37162-aigitmuse)**.
+2. **Offline Install**: Download `AIGitMuse-0.1.4-intellij.zip` from **[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** → `Settings → Plugins → ⚙ → Install Plugin from Disk...`.
 
-### VS Code / Cursor / Trae / Windsurf
-1. **Offline Install**: Download `aigitmuse-0.1.4-vscode.vsix` from **[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** → Extensions `⋯ → Install from VSIX...`, or run:
+### VS Code / Cursor / Windsurf / Trae / VSCodium
+1. **Online Install (Recommended)**:
+   - **VS Code**: **[Visual Studio Marketplace (`wahl.aigitmuse`)](https://marketplace.visualstudio.com/items?itemName=wahl.aigitmuse)** or Quick Open (`Ctrl+P`) → `ext install wahl.aigitmuse`
+   - **Cursor / Windsurf / Trae / Kiro / VSCodium**: **[Open VSX Registry (`wahl.aigitmuse`)](https://open-vsx.org/extension/wahl/aigitmuse)** — search `AIGitMuse` in Extensions
+2. **Offline Install**: Download `aigitmuse-0.1.4-vscode.vsix` from **[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** → Extensions `⋯ → Install from VSIX...`, or run:
    ```bash
    code --install-extension aigitmuse-0.1.4-vscode.vsix
    ```
-2. **Online Install (Live)**:
-   - **VS Code**: **[Visual Studio Marketplace (`wahl.aigitmuse`)](https://marketplace.visualstudio.com/items?itemName=wahl.aigitmuse)** or Quick Open (`Ctrl+P`) → `ext install wahl.aigitmuse`
-   - **Cursor / Windsurf / Trae / VSCodium**: **[Open VSX Registry (`wahl.aigitmuse`)](https://open-vsx.org/extension/wahl/aigitmuse)** (search `AIGitMuse` in Extensions)
 
 ---
 

@@ -3,17 +3,17 @@
 > **English** | [简体中文](./USER_GUIDE.zh-CN.md) | [日本語](./USER_GUIDE.ja.md)
 > Back to [README](../README.md)
 
-This guide walks you through installing, configuring, and using **AIGitMuse** in **IntelliJ IDEA** (and **VS Code / Cursor / Trae**).
+This guide walks you through installing, configuring, and using **AIGitMuse** in **IntelliJ IDEA & JetBrains IDEs** as well as **VS Code / Cursor / Windsurf / Trae / VSCodium**.
 
 ---
 
-## Part 1: IntelliJ IDEA (2024.1 – 2026.2+ & All JetBrains IDEs)
+## Part 1: IntelliJ IDEA (2024.1 – 2026.3+ & All JetBrains IDEs)
 
 ### Step 1: Download the Plugin
 - **Option A — Offline Package (GitHub Releases, works in intranet/offline environments)**
   Open the [Releases page](https://github.com/wahllllll/AIGitMuse/releases) and download **`AIGitMuse-0.1.4-intellij.zip`**.
-- **Option B — JetBrains Marketplace**
-  Once published, search **`AIGitMuse`** directly inside IDEA's Plugins Marketplace and click **Install**.
+- **Option B — JetBrains Marketplace (Recommended)**
+  Install directly from **[JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37162-aigitmuse)**, or search **`AIGitMuse`** inside `Settings → Plugins → Marketplace` and click **Install**.
 
 ### Step 2: Import the Offline ZIP into IDEA
 
@@ -87,11 +87,13 @@ This guide walks you through installing, configuring, and using **AIGitMuse** in
 
 ---
 
-## Part 3: VS Code / Cursor / Trae Quick Guide
+## Part 3: VS Code / Cursor / Windsurf / Trae Quick Guide
 
 ![Dual-IDE Native Offline Ready](./assets/promo-04-offline-dual-ide.png)
 
-1. Download **`aigitmuse-0.1.4-vscode.vsix`** from [Releases](https://github.com/wahllllll/AIGitMuse/releases).
-2. In Extensions panel click **`⋯ → Install from VSIX...`** (or run `code --install-extension aigitmuse-0.1.4-vscode.vsix`).
+1. **Online Install (Recommended)**:
+   - **VS Code**: Install from **[Visual Studio Marketplace (`wahl.aigitmuse`)](https://marketplace.visualstudio.com/items?itemName=wahl.aigitmuse)** or press `Ctrl+P` → `ext install wahl.aigitmuse`.
+   - **Cursor / Windsurf / Trae / Kiro / VSCodium**: Install from **[Open VSX Registry (`wahl.aigitmuse`)](https://open-vsx.org/extension/wahl/aigitmuse)** by searching **`AIGitMuse`** in Extensions.
+2. **Offline Install**: Download **`aigitmuse-0.1.4-vscode.vsix`** from [Releases](https://github.com/wahllllll/AIGitMuse/releases) → Extensions **`⋯ → Install from VSIX...`** (or run `code --install-extension aigitmuse-0.1.4-vscode.vsix`).
 3. Open Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) → run **`AIGitMuse: Open Settings`** (or import your IDEA JSON directly via **`AIGitMuse: Import Config (JSON)`**).
 4. Stage your files in **Source Control** and click the **AIGitMuse** icon at the top of the SCM panel to stream your Commit message.

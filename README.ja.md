@@ -1,7 +1,7 @@
 <div align="center">
   <img src="./docs/assets/promo-01-hero-dragon.png" alt="AIGitMuse バナー" width="880" />
   <h1>AIGitMuse</h1>
-  <p><strong>IntelliJ IDEA・VS Code 向け 軽量ネイティブ AI Git Commit アシスタント</strong></p>
+  <p><strong>JetBrains IDE・VS Code・Cursor・Windsurf・Trae 向け 軽量ネイティブ AI Git Commit アシスタント</strong></p>
   <p>
     <a href="./README.md">English</a> &nbsp;|&nbsp;
     <a href="./README.zh-CN.md">简体中文</a> &nbsp;|&nbsp;
@@ -54,11 +54,25 @@
 
 ---
 
+## 🖥️ 対応プラットフォーム＆マーケットプレイス
+
+**Windows / macOS / Linux** すべてに対応し、主要な公式マーケットプレイスとオフラインパッケージを提供しています：
+
+| エコシステム | 対応 IDE | 公式マーケットプレイス | 状態 | 導入方法 |
+| :--- | :--- | :--- | :---: | :--- |
+| **JetBrains IDE**（`2024.1 – 2026.3+`） | IntelliJ IDEA / PyCharm / WebStorm / GoLand / PhpStorm / CLion / Rider / DataGrip / Android Studio | **[JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37162-aigitmuse)** | ✅ 公開中 | `Settings → Plugins → Marketplace` で `AIGitMuse` を検索 |
+| **Visual Studio Code**（`1.85+`） | VS Code | **[Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=wahl.aigitmuse)** | ✅ 公開中 | クイックオープン（`Ctrl+P`）→ `ext install wahl.aigitmuse` |
+| **Open VSX / AI エディタ** | Cursor / Windsurf / Trae / Kiro / VSCodium / Eclipse Theia | **[Open VSX Registry](https://open-vsx.org/extension/wahl/aigitmuse)** | ✅ 公開中 | 拡張機能で `AIGitMuse`（`wahl.aigitmuse`）を検索 |
+| **オフライン／閉域網** | 上記すべての JetBrains / VS Code 系 IDE | **[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** | ✅ 公開中 | `.zip` / `.vsix` をダウンロードして手動導入 |
+
+---
+
 ## 📦 クイックインストール
 
 > 詳しい導入・設定手順は **[ステップ別ユーザーガイド](./docs/USER_GUIDE.ja.md)** をご覧ください。
 
-### IntelliJ IDEA（2024.1 – 2026.3+）
+### IntelliJ IDEA・JetBrains IDE 全般（2024.1 – 2026.3+）
+* **オンライン導入（推奨）**：**[JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37162-aigitmuse)**、または `Settings → Plugins → Marketplace` で **`AIGitMuse`** を検索して導入
 * **オフライン導入**：**[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** から `AIGitMuse-0.1.4-intellij.zip` をダウンロード → `Settings → Plugins → ⚙ → Install Plugin from Disk...`
 
 ### VS Code / Cursor / Trae / Windsurf

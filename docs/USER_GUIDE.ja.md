@@ -3,7 +3,7 @@
 > [English](./USER_GUIDE.md) | [简体中文](./USER_GUIDE.zh-CN.md) | **日本語**
 > [日本語 README](../README.ja.md) に戻る
 
-**IntelliJ IDEA** および **VS Code / Cursor / Trae** で **AIGitMuse** を導入・設定・利用する完全手順です。
+**JetBrains IDE（IntelliJ IDEA 等）** および **VS Code / Cursor / Windsurf / Trae / VSCodium** で **AIGitMuse** を導入・設定・利用する完全手順です。
 
 ---
 
@@ -11,7 +11,7 @@
 
 ### ステップ 1：プラグインの入手
 * **オフラインパッケージ**：GitHub の [Releases ページ](https://github.com/wahllllll/AIGitMuse/releases) から **`AIGitMuse-0.1.4-intellij.zip`** をダウンロードします。
-* **オンライン導入**：JetBrains Marketplace 公開後は IDEA 内の `Plugins → Marketplace` で **`AIGitMuse`** を検索してインストールできます。
+* **オンライン導入（推奨）**：**[JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37162-aigitmuse)**、または IDEA 内の `Settings → Plugins → Marketplace` で **`AIGitMuse`** を検索してインストールできます。
 
 ### ステップ 2：IDEA へのオフラインインポート
 
@@ -58,10 +58,10 @@
 
 ---
 
-## 3. VS Code / Cursor / Trae での使い方
+## 3. VS Code / Cursor / Windsurf / Trae での使い方
 
 ![両 IDE ネイティブ・オフライン対応](./assets/promo-04-offline-dual-ide.png)
 
-1. [Releases](https://github.com/wahllllll/AIGitMuse/releases) から **`aigitmuse-0.1.4-vscode.vsix`** をダウンロードします。
-2. Extensions の **`⋯ → Install from VSIX...`** または `code --install-extension aigitmuse-0.1.4-vscode.vsix` で導入します。
+1. **オンライン導入（推奨）**：VS Code は **[Visual Studio Marketplace (`wahl.aigitmuse`)](https://marketplace.visualstudio.com/items?itemName=wahl.aigitmuse)**（`ext install wahl.aigitmuse`）、Cursor / Windsurf / Trae / VSCodium は **[Open VSX (`wahl.aigitmuse`)](https://open-vsx.org/extension/wahl/aigitmuse)** から導入します。
+2. **オフライン導入**：[Releases](https://github.com/wahllllll/AIGitMuse/releases) から **`aigitmuse-0.1.4-vscode.vsix`** をダウンロードし、Extensions の **`⋯ → Install from VSIX...`** または `code --install-extension aigitmuse-0.1.4-vscode.vsix` で導入します。
 3. コマンドパレットから **`AIGitMuse: Open Settings`** を開き設定（または IDEA の JSON を直接インポート）し、Source Control の **AIGitMuse** アイコンから生成します。

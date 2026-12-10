@@ -3,17 +3,17 @@
 > [English](./USER_GUIDE.md) | **简体中文** | [日本語](./USER_GUIDE.ja.md)
 > 返回 [中文 README](../README.zh-CN.md)
 
-本手册手把手带你完成 **IntelliJ IDEA** 与 **VS Code / Cursor / Trae** 的安装、模型配置、提示词定制、跨电脑 JSON 导入导出及一键生成 Commit 全流程。
+本手册手把手带你完成 **JetBrains 全家桶（IntelliJ IDEA 等）** 与 **VS Code / Cursor / Windsurf / Trae / VSCodium** 的安装、模型配置、提示词定制、跨电脑 JSON 导入导出及一键生成 Commit 全流程。
 
 ---
 
-## 一、IntelliJ IDEA 使用步骤（2024.1 – 2026.2+ 全系通用）
+## 一、IntelliJ IDEA 使用步骤（2024.1 – 2026.3+ 全系通用）
 
 ### 第一步：获取插件安装包
 * **方式 A：下载离线安装包（推荐，内网/无市场环境也能装）**
   打开 GitHub [Releases 发布页](https://github.com/wahllllll/AIGitMuse/releases)，点击下载最新版本的 **`AIGitMuse-0.1.4-intellij.zip`**。
-* **方式 B：插件市场在线搜索**
-  上架 JetBrains Marketplace 后，可直接在 IDEA 的 `Plugins → Marketplace` 搜索 **`AIGitMuse`** 点击 **Install** 安装。
+* **方式 B：JetBrains Marketplace 在线安装（推荐）**
+  前往 **[JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37162-aigitmuse)**，或直接在 IDEA 的 `Settings → Plugins → Marketplace` 搜索 **`AIGitMuse`** 点击 **Install** 安装。
 
 ### 第二步：离线导入到 IDEA
 
@@ -86,11 +86,13 @@
 
 ---
 
-## 三、VS Code / Cursor / Trae 快速使用步骤
+## 三、VS Code / Cursor / Windsurf / Trae 快速使用步骤
 
 ![IDEA 与 VS Code 双端原生离线包](./assets/promo-04-offline-dual-ide.png)
 
-1. 在 [Releases 发布页](https://github.com/wahllllll/AIGitMuse/releases) 下载 **`aigitmuse-0.1.4-vscode.vsix`**。
-2. 打开 Extensions 面板右上角 **`⋯ → Install from VSIX...`** 选择导入（或命令行执行 `code --install-extension aigitmuse-0.1.4-vscode.vsix`）。
+1. **在线安装（推荐）**：
+   - **VS Code**：前往 **[VS Code 官方插件市场 (`wahl.aigitmuse`)](https://marketplace.visualstudio.com/items?itemName=wahl.aigitmuse)**，或按 `Ctrl+P` 输入 `ext install wahl.aigitmuse`。
+   - **Cursor / Windsurf / Trae / Kiro / VSCodium**：前往 **[Open VSX (`wahl.aigitmuse`)](https://open-vsx.org/extension/wahl/aigitmuse)**，或在扩展面板直接搜索 **`AIGitMuse`** 安装。
+2. **离线安装**：在 [Releases 发布页](https://github.com/wahllllll/AIGitMuse/releases) 下载 **`aigitmuse-0.1.4-vscode.vsix`** → Extensions 面板右上角 **`⋯ → Install from VSIX...`** 选择导入（或执行 `code --install-extension aigitmuse-0.1.4-vscode.vsix`）。
 3. 按 `Ctrl+Shift+P` 搜索运行 **`AIGitMuse: Open Settings`** 配置模型，或运行 **`AIGitMuse: Import Config (JSON)`** 直接导入你在 IDEA 导出的 JSON 配置。
 4. 在 **Source Control** 暂存文件后，点击面板顶部的 **AIGitMuse** 图标即可流式生成提交信息。
