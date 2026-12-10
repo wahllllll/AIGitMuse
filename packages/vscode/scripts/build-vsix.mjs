@@ -7,6 +7,26 @@ const pkg = JSON.parse(fs.readFileSync(path.join(pkgDir, "package.json"), "utf8"
 const outName = `${pkg.name}-${pkg.version}-vscode.vsix`;
 const outPath = path.join(pkgDir, outName);
 
+const REPO_RAW_BASE = "https://raw.githubusercontent.com/wahllllll/AIGitMuse/main";
+const REPO_BLOB_BASE = "https://github.com/wahllllll/AIGitMuse/blob/main";
+
+function xmlEsc(s) {
+  return String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+function rewriteReadmeForMarketplace(md) {
+  return md
+    .replace(/src="\.\/docs\/assets\//g, `src="${REPO_RAW_BASE}/docs/assets/`)
+    .replace(/\(\.\/docs\/assets\//g, `(${REPO_RAW_BASE}/docs/assets/`)
+    .replace(/href="\.\//g, `href="${REPO_BLOB_BASE}/`)
+    .replace(/\(\.\//g, `(${REPO_BLOB_BASE}/`);
+}
+
 const crcTable = new Uint32Array(256);
 for (let i = 0; i < 256; i++) {
   let c = i;
@@ -44,34 +64,68 @@ function buildZip(files) {
   return Buffer.concat([...locals, cBuf, eocd]);
 }
 
+// OPC standard: Default Extension attributes MUST NOT have a leading dot
 const contentTypes = `<?xml version="1.0" encoding="utf-8"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
-  <Default Extension=".json" ContentType="application/json"/>
-  <Default Extension=".js" ContentType="application/javascript"/>
-  <Default Extension=".png" ContentType="image/png"/>
-  <Default Extension=".svg" ContentType="image/svg+xml"/>
-  <Default Extension=".md" ContentType="text/markdown"/>
-  <Default Extension=".vsixmanifest" ContentType="text/xml"/>
+  <Default Extension="json" ContentType="application/json"/>
+  <Default Extension="js" ContentType="application/javascript"/>
+  <Default Extension="png" ContentType="image/png"/>
+  <Default Extension="svg" ContentType="image/svg+xml"/>
+  <Default Extension="md" ContentType="text/markdown"/>
+  <Default Extension="txt" ContentType="text/plain"/>
+  <Default Extension="vsixmanifest" ContentType="text/xml"/>
 </Types>`;
+
+const repoUrl = typeof pkg.repository === "string" ? pkg.repository : (pkg.repository?.url || "https://github.com/wahllllll/AIGitMuse");
+const bugsUrl = pkg.bugs?.url || `${repoUrl}/issues`;
+const homeUrl = pkg.homepage || `${repoUrl}#readme`;
+const bannerColor = pkg.galleryBanner?.color || "#0F172A";
+const bannerTheme = pkg.galleryBanner?.theme || "dark";
 
 const manifest = `<?xml version="1.0" encoding="utf-8"?>
 <PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
   <Metadata>
-    <Identity Language="en-US" Id="${pkg.name}" Version="${pkg.version}" Publisher="${pkg.publisher}"/>
-    <DisplayName>${pkg.displayName}</DisplayName>
-    <Description xml:space="preserve">${pkg.description}</Description>
-    <Tags>${(pkg.keywords || []).join(",")}</Tags>
-    <Categories>${(pkg.categories || []).join(",")}</Categories>
-    <Icon>extension/${pkg.icon}</Icon>
-    <Properties><Property Id="Microsoft.VisualStudio.Code.Engine" Value="${pkg.engines.vscode}"/></Properties>
+    <Identity Language="en-US" Id="${xmlEsc(pkg.name)}" Version="${xmlEsc(pkg.version)}" Publisher="${xmlEsc(pkg.publisher)}"/>
+    <DisplayName>${xmlEsc(pkg.displayName)}</DisplayName>
+    <Description xml:space="preserve">${xmlEsc(pkg.description)}</Description>
+    <Tags>${xmlEsc((pkg.keywords || []).join(","))}</Tags>
+    <Categories>${xmlEsc((pkg.categories || []).join(","))}</Categories>
+    <GalleryFlags>Public</GalleryFlags>
+    <Properties>
+      <Property Id="Microsoft.VisualStudio.Code.Engine" Value="${xmlEsc(pkg.engines.vscode)}"/>
+      <Property Id="Microsoft.VisualStudio.Code.ExtensionDependencies" Value=""/>
+      <Property Id="Microsoft.VisualStudio.Code.ExtensionPack" Value=""/>
+      <Property Id="Microsoft.VisualStudio.Code.ExtensionKind" Value="workspace"/>
+      <Property Id="Microsoft.VisualStudio.Services.Links.Source" Value="${xmlEsc(repoUrl)}"/>
+      <Property Id="Microsoft.VisualStudio.Services.Links.Getstarted" Value="${xmlEsc(REPO_BLOB_BASE + "/docs/USER_GUIDE.md")}"/>
+      <Property Id="Microsoft.VisualStudio.Services.Links.GitHub" Value="${xmlEsc(repoUrl)}"/>
+      <Property Id="Microsoft.VisualStudio.Services.Links.Support" Value="${xmlEsc(bugsUrl)}"/>
+      <Property Id="Microsoft.VisualStudio.Services.Links.Learn" Value="${xmlEsc(homeUrl)}"/>
+      <Property Id="Microsoft.VisualStudio.Services.Branding.Color" Value="${xmlEsc(bannerColor)}"/>
+      <Property Id="Microsoft.VisualStudio.Services.Branding.Theme" Value="${xmlEsc(bannerTheme)}"/>
+      <Property Id="Microsoft.VisualStudio.Services.GitHubFlavoredMarkdown" Value="true"/>
+      <Property Id="Microsoft.VisualStudio.Services.Content.Pricing" Value="Free"/>
+    </Properties>
+    <License>extension/LICENSE.txt</License>
+    <Icon>extension/${xmlEsc(pkg.icon)}</Icon>
   </Metadata>
-  <Installation><InstallationTarget Id="Microsoft.VisualStudio.Code"/></Installation>
+  <Installation>
+    <InstallationTarget Id="Microsoft.VisualStudio.Code"/>
+  </Installation>
   <Dependencies/>
   <Assets>
     <Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json" Addressable="true"/>
-    <Asset Type="Microsoft.VisualStudio.Services.Icons.Default" Path="extension/${pkg.icon}" Addressable="true"/>
+    <Asset Type="Microsoft.VisualStudio.Services.Content.Details" Path="extension/README.md" Addressable="true"/>
+    <Asset Type="Microsoft.VisualStudio.Services.Content.Changelog" Path="extension/CHANGELOG.md" Addressable="true"/>
+    <Asset Type="Microsoft.VisualStudio.Services.Content.License" Path="extension/LICENSE.txt" Addressable="true"/>
+    <Asset Type="Microsoft.VisualStudio.Services.Icons.Default" Path="extension/${xmlEsc(pkg.icon)}" Addressable="true"/>
   </Assets>
 </PackageManifest>`;
+
+const readmeRaw = fs.readFileSync(path.resolve(pkgDir, "../../README.md"), "utf8");
+const readmeMarketplace = rewriteReadmeForMarketplace(readmeRaw);
+const changelogRaw = fs.readFileSync(path.resolve(pkgDir, "../../CHANGELOG.md"), "utf8");
+const licenseRaw = fs.readFileSync(path.resolve(pkgDir, "../../LICENSE"), "utf8");
 
 const files = [
   { name: "[Content_Types].xml", data: Buffer.from(contentTypes, "utf8") },
@@ -81,8 +135,9 @@ const files = [
   { name: "extension/media/icon.png", data: fs.readFileSync(path.join(pkgDir, "media/icon.png")) },
   { name: "extension/media/commit-light.svg", data: fs.readFileSync(path.join(pkgDir, "media/commit-light.svg")) },
   { name: "extension/media/commit-dark.svg", data: fs.readFileSync(path.join(pkgDir, "media/commit-dark.svg")) },
-  { name: "extension/LICENSE", data: fs.readFileSync(path.resolve(pkgDir, "../../LICENSE")) },
-  { name: "extension/README.md", data: fs.readFileSync(path.resolve(pkgDir, "../../README.md")) }
+  { name: "extension/LICENSE.txt", data: Buffer.from(licenseRaw, "utf8") },
+  { name: "extension/CHANGELOG.md", data: Buffer.from(changelogRaw, "utf8") },
+  { name: "extension/README.md", data: Buffer.from(readmeMarketplace, "utf8") }
 ];
 
 const zip = buildZip(files);
@@ -91,4 +146,4 @@ if (!fs.readFileSync(outPath).equals(zip)) throw new Error("VSIX readback mismat
 const distDst = path.resolve(pkgDir, "../../dist", outName);
 fs.writeFileSync(distDst, zip);
 if (!fs.readFileSync(distDst).equals(zip)) throw new Error("dist VSIX readback mismatch");
-console.log(`Built offline VSIX -> ${distDst} (${(zip.length / 1024).toFixed(1)} KB)`);
+console.log(`Built Marketplace-ready VSIX -> ${distDst} (${(zip.length / 1024).toFixed(1)} KB)`);

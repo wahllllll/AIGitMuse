@@ -9,8 +9,8 @@
   </p>
   <p>
     <a href="https://github.com/wahllllll/AIGitMuse/releases"><img src="https://img.shields.io/badge/release-v0.1.4-3574f0?style=flat-square" alt="版本 v0.1.4" /></a>
-    <img src="https://img.shields.io/badge/IDEA-2024.1%20--%202026.2%2B-orange?style=flat-square" alt="IntelliJ IDEA" />
-    <img src="https://img.shields.io/badge/VS%20Code-1.85%2B-007acc?style=flat-square" alt="VS Code" />
+    <a href="https://plugins.jetbrains.com/plugin/37162-aigitmuse"><img src="https://img.shields.io/badge/IDEA-2024.1%20--%202026.3%2B-orange?style=flat-square" alt="IntelliJ IDEA" /></a>
+    <a href="https://marketplace.visualstudio.com/items?itemName=wahl.aigitmuse"><img src="https://img.shields.io/badge/VS%20Code%20Marketplace-wahl.aigitmuse-007acc?style=flat-square" alt="VS Code Marketplace" /></a>
     <img src="https://img.shields.io/badge/license-MIT-57965c?style=flat-square" alt="MIT License" />
   </p>
   <p>
@@ -60,16 +60,16 @@
 
 > 想要从下载、导入、配置站点到一键生成的完整分步说明？请查看 **[完整中文使用手册](./docs/USER_GUIDE.zh-CN.md)**。
 
-### IntelliJ IDEA（2024.1 – 2026.2+ 及全系 JetBrains IDE）
+### IntelliJ IDEA（2024.1 – 2026.3+ 及全系 JetBrains IDE）
 1. **离线安装（推荐）**：前往 **[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** 下载 `AIGitMuse-0.1.4-intellij.zip` → `Settings → Plugins → ⚙ → Install Plugin from Disk...` 选择导入。
-2. **在线安装**：上架 JetBrains Marketplace 后可直接搜索 `AIGitMuse` 安装。
+2. **在线安装**：前往 **[JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37162-aigitmuse)**，或在 IDEA 中搜索 `AIGitMuse` 直接安装。
 
 ### VS Code / Cursor / Trae / Windsurf
 1. **离线安装**：前往 **[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** 下载 `aigitmuse-0.1.4-vscode.vsix` → Extensions `⋯ → Install from VSIX...`，或执行：
    ```bash
    code --install-extension aigitmuse-0.1.4-vscode.vsix
    ```
-2. **在线安装**：在 VS Code Marketplace 或 Open VSX 搜索 `AIGitMuse`。
+2. **在线安装（已上线）**：前往 **[VS Code 官方插件市场 (`wahl.aigitmuse`)](https://marketplace.visualstudio.com/items?itemName=wahl.aigitmuse)**，或在 VS Code 中按 `Ctrl+P` 输入 `ext install wahl.aigitmuse`。
 
 ---
 

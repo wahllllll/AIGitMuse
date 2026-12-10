@@ -9,8 +9,8 @@
   </p>
   <p>
     <a href="https://github.com/wahllllll/AIGitMuse/releases"><img src="https://img.shields.io/badge/release-v0.1.4-3574f0?style=flat-square" alt="Release v0.1.4" /></a>
-    <img src="https://img.shields.io/badge/IDEA-2024.1%20--%202026.2%2B-orange?style=flat-square" alt="IntelliJ IDEA" />
-    <img src="https://img.shields.io/badge/VS%20Code-1.85%2B-007acc?style=flat-square" alt="VS Code" />
+    <a href="https://plugins.jetbrains.com/plugin/37162-aigitmuse"><img src="https://img.shields.io/badge/IDEA-2024.1%20--%202026.3%2B-orange?style=flat-square" alt="IntelliJ IDEA" /></a>
+    <a href="https://marketplace.visualstudio.com/items?itemName=wahl.aigitmuse"><img src="https://img.shields.io/badge/VS%20Code%20Marketplace-wahl.aigitmuse-007acc?style=flat-square" alt="VS Code Marketplace" /></a>
     <img src="https://img.shields.io/badge/license-MIT-57965c?style=flat-square" alt="MIT License" />
   </p>
   <p>
@@ -57,10 +57,11 @@
 
 > 詳しい導入・設定手順は **[ステップ別ユーザーガイド](./docs/USER_GUIDE.ja.md)** をご覧ください。
 
-### IntelliJ IDEA（2024.1 – 2026.2+）
+### IntelliJ IDEA（2024.1 – 2026.3+）
 * **オフライン導入**：**[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** から `AIGitMuse-0.1.4-intellij.zip` をダウンロード → `Settings → Plugins → ⚙ → Install Plugin from Disk...`
 
 ### VS Code / Cursor / Trae / Windsurf
+* **オンライン導入（公開中）**：**[Visual Studio Marketplace (`wahl.aigitmuse`)](https://marketplace.visualstudio.com/items?itemName=wahl.aigitmuse)** から導入、または `ext install wahl.aigitmuse`
 * **オフライン導入**：**[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** から `aigitmuse-0.1.4-vscode.vsix` をダウンロード → Extensions `⋯ → Install from VSIX...` または `code --install-extension aigitmuse-0.1.4-vscode.vsix`
 
 ## 📄 ライセンス

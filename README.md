@@ -9,8 +9,8 @@
   </p>
   <p>
     <a href="https://github.com/wahllllll/AIGitMuse/releases"><img src="https://img.shields.io/badge/release-v0.1.4-3574f0?style=flat-square" alt="Release v0.1.4" /></a>
-    <img src="https://img.shields.io/badge/IDEA-2024.1%20--%202026.2%2B-orange?style=flat-square" alt="IntelliJ IDEA" />
-    <img src="https://img.shields.io/badge/VS%20Code-1.85%2B-007acc?style=flat-square" alt="VS Code" />
+    <a href="https://plugins.jetbrains.com/plugin/37162-aigitmuse"><img src="https://img.shields.io/badge/IDEA-2024.1%20--%202026.3%2B-orange?style=flat-square" alt="IntelliJ IDEA" /></a>
+    <a href="https://marketplace.visualstudio.com/items?itemName=wahl.aigitmuse"><img src="https://img.shields.io/badge/VS%20Code%20Marketplace-wahl.aigitmuse-007acc?style=flat-square" alt="VS Code Marketplace" /></a>
     <img src="https://img.shields.io/badge/license-MIT-57965c?style=flat-square" alt="MIT License" />
   </p>
   <p>
@@ -60,16 +60,16 @@ Most AI Commit plugins either bundle heavy background runtimes, lock you into a 
 
 > Need detailed screenshots & step-by-step configuration walkthrough? Read the **[Full User Guide](./docs/USER_GUIDE.md)**.
 
-### IntelliJ IDEA (2024.1 – 2026.2+ & All JetBrains IDEs)
+### IntelliJ IDEA (2024.1 – 2026.3+ & All JetBrains IDEs)
 1. **Offline Install**: Download `AIGitMuse-0.1.4-intellij.zip` from **[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** → `Settings → Plugins → ⚙ → Install Plugin from Disk...`
-2. **Online Install**: Search `AIGitMuse` in JetBrains Marketplace (coming soon).
+2. **Online Install**: **[JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37162-aigitmuse)** (search `AIGitMuse` in `Settings → Plugins → Marketplace`).
 
 ### VS Code / Cursor / Trae / Windsurf
 1. **Offline Install**: Download `aigitmuse-0.1.4-vscode.vsix` from **[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** → Extensions `⋯ → Install from VSIX...`, or run:
    ```bash
    code --install-extension aigitmuse-0.1.4-vscode.vsix
    ```
-2. **Online Install**: Search `AIGitMuse` in VS Code Marketplace or Open VSX.
+2. **Online Install (Live)**: Install from **[Visual Studio Marketplace (`wahl.aigitmuse`)](https://marketplace.visualstudio.com/items?itemName=wahl.aigitmuse)**, or run `ext install wahl.aigitmuse` in VS Code Quick Open (`Ctrl+P`).
 
 ---
 

@@ -3,7 +3,7 @@
   "displayName": "AIGitMuse",
   "description": "Lightweight, native AI Git Commit assistant supporting OpenAI Chat Completions, OpenAI Responses, Anthropic Messages, dual prompts, custom proxies, and selective JSON config sync.",
   "version": "0.1.4",
-  "publisher": "aigitmuse",
+  "publisher": "wahl",
   "license": "MIT",
   "icon": "media/icon.png",
   "repository": {
@@ -21,10 +21,8 @@
     "git",
     "commit",
     "ai",
-    "conventional-commits",
     "openai",
-    "anthropic",
-    "aigitmuse"
+    "anthropic"
   ],
   "activationEvents": [
     "onCommand:aigitmuse.generateCommit",
@@ -84,5 +82,14 @@
     "@types/vscode": "^1.85.0",
     "esbuild": "^0.24.2",
     "typescript": "^5.7.2"
+  },
+  "homepage": "https://github.com/wahllllll/AIGitMuse#readme",
+  "bugs": {
+    "url": "https://github.com/wahllllll/AIGitMuse/issues"
+  },
+  "qna": "https://github.com/wahllllll/AIGitMuse/issues",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
   }
 }
