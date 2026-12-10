@@ -17,3 +17,8 @@ Thumbs.db
 
 # Local exported configs (may contain user API keys)
 *aigitmuse-config*.json
+
+# Local release tokens (NEVER commit)
+.env
+.env.local
+.env.*.local

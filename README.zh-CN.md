@@ -11,6 +11,7 @@
     <a href="https://github.com/wahllllll/AIGitMuse/releases"><img src="https://img.shields.io/badge/release-v0.1.4-3574f0?style=flat-square" alt="版本 v0.1.4" /></a>
     <a href="https://plugins.jetbrains.com/plugin/37162-aigitmuse"><img src="https://img.shields.io/badge/IDEA-2024.1%20--%202026.3%2B-orange?style=flat-square" alt="IntelliJ IDEA" /></a>
     <a href="https://marketplace.visualstudio.com/items?itemName=wahl.aigitmuse"><img src="https://img.shields.io/badge/VS%20Code%20Marketplace-wahl.aigitmuse-007acc?style=flat-square" alt="VS Code Marketplace" /></a>
+    <a href="https://open-vsx.org/extension/wahl/aigitmuse"><img src="https://img.shields.io/badge/Open%20VSX-wahl.aigitmuse-a60ee5?style=flat-square" alt="Open VSX" /></a>
     <img src="https://img.shields.io/badge/license-MIT-57965c?style=flat-square" alt="MIT License" />
   </p>
   <p>
@@ -69,7 +70,9 @@
    ```bash
    code --install-extension aigitmuse-0.1.4-vscode.vsix
    ```
-2. **在线安装（已上线）**：前往 **[VS Code 官方插件市场 (`wahl.aigitmuse`)](https://marketplace.visualstudio.com/items?itemName=wahl.aigitmuse)**，或在 VS Code 中按 `Ctrl+P` 输入 `ext install wahl.aigitmuse`。
+2. **在线安装（均已上线）**：
+   - **VS Code**：前往 **[VS Code 官方插件市场 (`wahl.aigitmuse`)](https://marketplace.visualstudio.com/items?itemName=wahl.aigitmuse)**，或按 `Ctrl+P` 输入 `ext install wahl.aigitmuse`
+   - **Cursor / Windsurf / Trae / VSCodium**：前往 **[Open VSX (`wahl.aigitmuse`)](https://open-vsx.org/extension/wahl/aigitmuse)**，或在扩展面板直接搜索 `AIGitMuse`
 
 ---
 

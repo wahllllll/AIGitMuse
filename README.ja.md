@@ -11,6 +11,7 @@
     <a href="https://github.com/wahllllll/AIGitMuse/releases"><img src="https://img.shields.io/badge/release-v0.1.4-3574f0?style=flat-square" alt="Release v0.1.4" /></a>
     <a href="https://plugins.jetbrains.com/plugin/37162-aigitmuse"><img src="https://img.shields.io/badge/IDEA-2024.1%20--%202026.3%2B-orange?style=flat-square" alt="IntelliJ IDEA" /></a>
     <a href="https://marketplace.visualstudio.com/items?itemName=wahl.aigitmuse"><img src="https://img.shields.io/badge/VS%20Code%20Marketplace-wahl.aigitmuse-007acc?style=flat-square" alt="VS Code Marketplace" /></a>
+    <a href="https://open-vsx.org/extension/wahl/aigitmuse"><img src="https://img.shields.io/badge/Open%20VSX-wahl.aigitmuse-a60ee5?style=flat-square" alt="Open VSX" /></a>
     <img src="https://img.shields.io/badge/license-MIT-57965c?style=flat-square" alt="MIT License" />
   </p>
   <p>
@@ -61,7 +62,7 @@
 * **オフライン導入**：**[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** から `AIGitMuse-0.1.4-intellij.zip` をダウンロード → `Settings → Plugins → ⚙ → Install Plugin from Disk...`
 
 ### VS Code / Cursor / Trae / Windsurf
-* **オンライン導入（公開中）**：**[Visual Studio Marketplace (`wahl.aigitmuse`)](https://marketplace.visualstudio.com/items?itemName=wahl.aigitmuse)** から導入、または `ext install wahl.aigitmuse`
+* **オンライン導入（公開中）**：**[Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=wahl.aigitmuse)**（VS Code）または **[Open VSX](https://open-vsx.org/extension/wahl/aigitmuse)**（Cursor / Windsurf / Trae）から導入（`ext install wahl.aigitmuse`）
 * **オフライン導入**：**[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** から `aigitmuse-0.1.4-vscode.vsix` をダウンロード → Extensions `⋯ → Install from VSIX...` または `code --install-extension aigitmuse-0.1.4-vscode.vsix`
 
 ## 📄 ライセンス
