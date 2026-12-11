@@ -14,6 +14,7 @@
     <a href="https://open-vsx.org/extension/wahl/aigitmuse"><img src="https://img.shields.io/badge/Open%20VSX-wahl.aigitmuse-a60ee5?style=flat-square" alt="Open VSX" /></a>
     <a href="https://github.com/wahllllll/AIGitMuse/actions/workflows/ci.yml"><img src="https://github.com/wahllllll/AIGitMuse/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
     <img src="https://img.shields.io/badge/license-MIT-57965c?style=flat-square" alt="MIT License" />
+    <a href="https://linux.do"><img src="https://img.shields.io/badge/Community-LINUX%20DO-1e293b?style=flat-square" alt="LINUX DO Community" /></a>
   </p>
   <p>
     📖 <strong>ステップ別ユーザーガイド：</strong>
@@ -90,3 +91,9 @@
 ## 📄 ライセンス
 
 [MIT License](./LICENSE)
+
+---
+
+## 🤝 コミュニティ・謝辞
+
+- オープンソース活動の応援とフィードバックをいただいている **[LINUX DO](https://linux.do)** コミュニティに感謝します。
