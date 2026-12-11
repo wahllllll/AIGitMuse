@@ -141,9 +141,19 @@ export async function applyImportPayload(
   await store.saveGlobalState(current);
 
   if (selection.projectPrompt && payload.sections.projectPrompt) {
+    const incoming = payload.sections.projectPrompt;
+    const prev = store.getProjectPrompt();
     await store.saveProjectPrompt({
-      enabled: Boolean(payload.sections.projectPrompt.enabled),
-      content: String(payload.sections.projectPrompt.content ?? "")
+      enabled: Boolean(incoming.enabled),
+      content: String(incoming.content ?? ""),
+      learnCommitStyle: typeof incoming.learnCommitStyle === "boolean" ? incoming.learnCommitStyle : (prev.learnCommitStyle ?? true),
+      commitHistoryCount: typeof incoming.commitHistoryCount === "number" && incoming.commitHistoryCount >= 1
+        ? Math.min(50, Math.floor(incoming.commitHistoryCount))
+        : (prev.commitHistoryCount ?? 10),
+      onlyMyCommits: typeof incoming.onlyMyCommits === "boolean" ? incoming.onlyMyCommits : Boolean(prev.onlyMyCommits),
+      promptSupplementalInfo: typeof incoming.promptSupplementalInfo === "boolean" ? incoming.promptSupplementalInfo : Boolean(prev.promptSupplementalInfo),
+      preCommitCheck: typeof incoming.preCommitCheck === "boolean" ? incoming.preCommitCheck : (prev.preCommitCheck ?? true),
+      recentSupplementalInfos: prev.recentSupplementalInfos || []
     });
     importedSections.push("当前项目提示词");
   }

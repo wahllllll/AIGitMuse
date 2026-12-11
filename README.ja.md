@@ -8,10 +8,11 @@
     <strong>日本語</strong>
   </p>
   <p>
-    <a href="https://github.com/wahllllll/AIGitMuse/releases"><img src="https://img.shields.io/badge/release-v0.1.4-3574f0?style=flat-square" alt="Release v0.1.4" /></a>
+    <a href="https://github.com/wahllllll/AIGitMuse/releases"><img src="https://img.shields.io/badge/release-v0.1.5-3574f0?style=flat-square" alt="Release v0.1.5" /></a>
     <a href="https://plugins.jetbrains.com/plugin/37162-aigitmuse"><img src="https://img.shields.io/badge/IDEA-2024.1%20--%202026.3%2B-orange?style=flat-square" alt="IntelliJ IDEA" /></a>
     <a href="https://marketplace.visualstudio.com/items?itemName=wahl.aigitmuse"><img src="https://img.shields.io/badge/VS%20Code%20Marketplace-wahl.aigitmuse-007acc?style=flat-square" alt="VS Code Marketplace" /></a>
     <a href="https://open-vsx.org/extension/wahl/aigitmuse"><img src="https://img.shields.io/badge/Open%20VSX-wahl.aigitmuse-a60ee5?style=flat-square" alt="Open VSX" /></a>
+    <a href="https://github.com/wahllllll/AIGitMuse/actions/workflows/ci.yml"><img src="https://github.com/wahllllll/AIGitMuse/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
     <img src="https://img.shields.io/badge/license-MIT-57965c?style=flat-square" alt="MIT License" />
   </p>
   <p>
@@ -20,7 +21,7 @@
     <a href="./docs/USER_GUIDE.md">English</a> ·
     <a href="./docs/USER_GUIDE.zh-CN.md">简体中文</a>
     &nbsp;|&nbsp;
-    📦 <a href="https://github.com/wahllllll/AIGitMuse/releases"><strong>オフライン版をダウンロード (v0.1.4)</strong></a>
+    📦 <a href="https://github.com/wahllllll/AIGitMuse/releases"><strong>オフライン版をダウンロード (v0.1.5)</strong></a>
   </p>
 </div>
 
@@ -31,6 +32,13 @@
 <div align="center">
   <img src="./docs/assets/demo-commit-flow.gif" alt="AIGitMuse コミット生成デモ" width="840" />
 </div>
+
+## 🆕 v0.1.5 の主な新機能
+
+- **プロジェクト別コミット規約学習**：現在のリポジトリの直近コミット履歴から自動で規約を学習（`wip`/`tmp` 等のノイズ除外・自分のコミットのみ参照に対応）。
+- **補足情報・ドラフト推敲ダイアログ**：直近 5 件のチケット番号を記憶し、ワンクリック再利用・スタイル一時切替・下書き推敲に対応（`Alt+Shift+G` 生成・`Alt+Shift+R` 推敲/スタイル切替）。
+- **5 種のスタイル & 8 種のプロバイダープリセット**：OpenAI / Anthropic / DeepSeek / Ollama / LM Studio 等をワンクリック入力（ローカル URL は API Key 不要）。
+- **モデル検索ポップアップ・コミット前リスク通知・双方向バイリンガル UI**：直近利用モデルのピン留め、機密ファイル/デバッグログの非ブロッキング警告、ステータスバー所要時間表示、IDEA・VS Code 両対応の EN / 中文切替。
 
 ## 🏆 AIGitMuse が選ばれる理由（主な強み）
 
@@ -73,11 +81,11 @@
 
 ### IntelliJ IDEA・JetBrains IDE 全般（2024.1 – 2026.3+）
 * **オンライン導入（推奨）**：**[JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37162-aigitmuse)**、または `Settings → Plugins → Marketplace` で **`AIGitMuse`** を検索して導入
-* **オフライン導入**：**[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** から `AIGitMuse-0.1.4-intellij.zip` をダウンロード → `Settings → Plugins → ⚙ → Install Plugin from Disk...`
+* **オフライン導入**：**[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** から `AIGitMuse-0.1.5-intellij.zip` をダウンロード → `Settings → Plugins → ⚙ → Install Plugin from Disk...`
 
 ### VS Code / Cursor / Trae / Windsurf
 * **オンライン導入（公開中）**：**[Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=wahl.aigitmuse)**（VS Code）または **[Open VSX](https://open-vsx.org/extension/wahl/aigitmuse)**（Cursor / Windsurf / Trae）から導入（`ext install wahl.aigitmuse`）
-* **オフライン導入**：**[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** から `aigitmuse-0.1.4-vscode.vsix` をダウンロード → Extensions `⋯ → Install from VSIX...` または `code --install-extension aigitmuse-0.1.4-vscode.vsix`
+* **オフライン導入**：**[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** から `aigitmuse-0.1.5-vscode.vsix` をダウンロード → Extensions `⋯ → Install from VSIX...` または `code --install-extension aigitmuse-0.1.5-vscode.vsix`
 
 ## 📄 ライセンス
 

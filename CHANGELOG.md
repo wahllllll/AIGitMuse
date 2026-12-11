@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.1.5] - 2026-12-11
+
+### Added
+- **Project-Level Commit Style Learning**: Automatically reads recent Git commits from the current repository (enabled by default, configurable 1–50, default 10) with smart noise filtering (`wip`, `tmp`, `update`, `Merge`, duplicates) and an optional **Only my commits** toggle.
+- **Supplemental Info & Draft Polish Dialog**: Optional per-project popup (disabled by default, remembers last 5 entries) to attach Bug/Requirement IDs (e.g. `TS202609140017`), switch output style for a single commit, or polish an existing draft in the Commit input box.
+- **5 Built-in Style Presets & Shortcuts**: One-click prompt presets (**Chinese Detailed**, **Chinese One-Line**, **English Conventional**, **Gitmoji**, **Enterprise Ticket**) plus keyboard shortcuts (`Alt+Shift+G` generate, `Alt+Shift+R` polish / switch style).
+- **8 Quick Provider Presets & Local No-Key Support**: One-click fill for OpenAI, Anthropic, DeepSeek, SiliconFlow, Qwen (DashScope), Zhipu GLM, Ollama, and LM Studio (while remaining 100% editable); localhost / `127.0.0.1` endpoints no longer require an API Key.
+- **Lightweight Pre-Commit Risk Heads-Up**: Non-blocking scan on selected changes warning about sensitive files (`.env`, `*.pem`, `*.key`), suspected hardcoded secrets, and added debug logs (`console.log` / `System.out.print`).
+- **Status-Bar Completion Feedback**: Displays `model · latency · file count` quietly in the IDE status bar after generation.
+- **VS Code Bilingual UI (EN / 中文)**: Added instant one-click English/Chinese switching in VS Code Settings Panel to match IntelliJ IDEA.
+- **GitHub Actions CI**: Automated typecheck, compile, and unit tests for both VS Code and IntelliJ packages.
+
+### Fixed
+- **Quick Model Picker Respects Unset Defaults**: Picking a model from the popup (when no default model is set) now pins it to the top as `[Recent]` with live fuzzy search, without overwriting your unset default model configuration.
+
 ## [0.1.4] - 2026-12-09
 
 ### Changed

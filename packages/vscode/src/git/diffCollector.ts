@@ -30,6 +30,87 @@ async function runGit(cwd: string, args: string[]): Promise<string> {
   }
 }
 
+const NOISY_COMMIT_RE = /^(wip|tmp|temp|test|testing|fix|fixed|bugfix|update|updated|modify|modified|commit|init|initial commit|misc|save|backup|draft|asdf|123+|aaa+|merge\b.*|revert\b.*)\s*\.?$/i;
+const SENSITIVE_FILE_RE = /(^|\/)(\.env(\.(?!example$|sample$|template$)[^\/]+)?|id_rsa|id_ed25519|credentials\.json|secrets?\.(json|ya?ml|properties|txt)|.*\.(pem|key|p12|pfx))$/i;
+const SECRET_VALUE_RE = /(sk-ant-[A-Za-z0-9_-]{16,}|sk-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|AKIA[0-9A-Z]{16}|ovsxat_[A-Za-z0-9_-]{16,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----)/;
+const DEBUG_LOG_RE = /(System\.out\.print(?:ln|f)?\s*\(|console\.log\s*\(|\bdebugger\s*;|\.printStackTrace\s*\(\s*\))/;
+
+export function isNoisyCommitSubject(subject: string): boolean {
+  const t = subject.trim();
+  if (t.length < 6) return true;
+  return NOISY_COMMIT_RE.test(t);
+}
+
+export function filterCommitSubjects(rawLines: string[], limit = 10): string[] {
+  const safeLimit = Math.max(1, Math.min(50, Math.floor(limit || 10)));
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const line of rawLines) {
+    const clean = line.trim();
+    if (!clean || isNoisyCommitSubject(clean)) continue;
+    const norm = clean.length > 200 ? clean.slice(0, 200) + "..." : clean;
+    if (!seen.has(norm)) {
+      seen.add(norm);
+      out.push(norm);
+      if (out.length >= safeLimit) break;
+    }
+  }
+  return out;
+}
+
+export function scanPreCommitRisks(fileSummary: string, diffText: string): string[] {
+  const warnings: string[] = [];
+
+  const sensitiveFiles: string[] = [];
+  for (const line of fileSummary.split(/\r?\n/)) {
+    const t = line.trim();
+    if (!t || t.startsWith("[DELETED]")) continue;
+    const idx = t.indexOf("] ");
+    const fp = idx >= 0 ? t.slice(idx + 2).trim() : "";
+    if (fp && SENSITIVE_FILE_RE.test(fp)) sensitiveFiles.push(fp);
+  }
+  if (sensitiveFiles.length > 0) {
+    const sample = sensitiveFiles.slice(0, 3).join(", ") + (sensitiveFiles.length > 3 ? "..." : "");
+    warnings.push(`敏感文件（${sample}）`);
+  }
+
+  let secretHits = 0;
+  let debugHits = 0;
+  let currentIsTest = false;
+  for (const line of diffText.split(/\r?\n/)) {
+    if (line.startsWith("### [")) {
+      const lower = line.toLowerCase();
+      currentIsTest = lower.includes("/test/") || lower.includes("\\test\\") ||
+        lower.includes(".test.") || lower.includes(".spec.") || lower.endsWith("test.kt") || lower.endsWith("test.java");
+      continue;
+    }
+    if (!line.startsWith("+") || line.startsWith("+++")) continue;
+    const added = line.slice(1);
+    if (SECRET_VALUE_RE.test(added)) secretHits++;
+    if (!currentIsTest && DEBUG_LOG_RE.test(added)) debugHits++;
+  }
+  if (secretHits > 0) warnings.push(`疑似硬编码密钥/Token（${secretHits} 处）`);
+  if (debugHits > 0) warnings.push(`调试输出残留 console.log / System.out（${debugHits} 处）`);
+  return warnings;
+}
+
+export async function collectRecentCommitMessages(repoRoot: string, limit = 10, onlyMyCommits = false): Promise<string[]> {
+  const safeLimit = Math.max(1, Math.min(50, Math.floor(limit || 10)));
+  const fetchCount = Math.min(safeLimit * 3, 120);
+  let authorFilter = "";
+  if (onlyMyCommits) {
+    authorFilter = (await runGit(repoRoot, ["config", "--get", "user.email"])).trim()
+      || (await runGit(repoRoot, ["config", "--get", "user.name"])).trim();
+  }
+  const baseArgs = ["-n", String(fetchCount), "--pretty=format:%s"];
+  if (authorFilter) baseArgs.push(`--author=${authorFilter}`);
+
+  const noMerge = (await runGit(repoRoot, ["log", "--no-merges", ...baseArgs])).trim();
+  const raw = noMerge || (await runGit(repoRoot, ["log", ...baseArgs])).trim();
+  if (!raw) return [];
+  return filterCommitSubjects(raw.split(/\r?\n/), safeLimit);
+}
+
 export async function collectGitDiff(repoRoot: string, maxChars = 24000): Promise<CollectedDiff | null> {
   const branch = (await runGit(repoRoot, ["rev-parse", "--abbrev-ref", "HEAD"])).trim() || "HEAD";
   // Prefer staged changes; if nothing staged, check working tree so user is prompted cleanly or assisted

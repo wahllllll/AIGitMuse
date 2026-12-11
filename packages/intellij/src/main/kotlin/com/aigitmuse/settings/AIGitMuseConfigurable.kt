@@ -40,6 +40,14 @@ class AIGitMuseConfigurable(private val project: Project) : SearchableConfigurab
     private val dirtyProxyPasswords = mutableSetOf<String>()
     private var activeProviderId = ""
     private var activeModelId = ""
+    private var learnCommitStyleWorking = true
+    private var commitHistoryCountWorking = 10
+    private var onlyMyCommitsWorking = false
+    private var promptSupplementalInfoWorking = false
+    private var preCommitCheckWorking = true
+    private var globalPromptWorking = ""
+    private var projectEnabledWorking = false
+    private var projectPromptWorking = ""
     private var lastSelectedProviderIndex = 0
     private var modifiedFlag = false
 
@@ -76,6 +84,11 @@ class AIGitMuseConfigurable(private val project: Project) : SearchableConfigurab
     private val modelTable = JBTable(modelTableModel)
 
     // Tab 2 & 3 UI
+    private val cbLearnCommitStyle = JBCheckBox()
+    private val spCommitHistoryCount = JSpinner(SpinnerNumberModel(10, 1, 50, 1))
+    private val cbOnlyMyCommits = JBCheckBox()
+    private val cbPromptSupplementalInfo = JBCheckBox()
+    private val cbPreCommitCheck = JBCheckBox()
     private val taGlobalPrompt = JBTextArea()
     private val cbProjEnabled = JBCheckBox()
     private val taProjPrompt = JBTextArea()
@@ -128,7 +141,7 @@ class AIGitMuseConfigurable(private val project: Project) : SearchableConfigurab
         // Top Bar (Adaptive: left title + right compact buttons)
         val topBar = JPanel(BorderLayout(8, 4))
         val titlePanel = JPanel(FlowLayout(FlowLayout.LEFT, 0, 2)).apply {
-            add(JBLabel("<html><b>AIGitMuse</b> <span style='color:gray'>v0.1.4</span></html>"))
+            add(JBLabel("<html><b>AIGitMuse</b> <span style='color:gray'>v0.1.5</span></html>"))
         }
         btnLangToggle = JButton(if (I18n.isZh(uiLang)) "EN / 中文" else "EN / 中文").apply {
             toolTipText = tr("Switch UI Language (English / Chinese)", "切换界面语言（英文 / 中文）")
@@ -136,6 +149,7 @@ class AIGitMuseConfigurable(private val project: Project) : SearchableConfigurab
             addActionListener {
                 syncCurrentProviderFromForm()
                 syncProxiesFromTable()
+                syncPromptOptionsFromUi()
                 uiLang = if (I18n.isZh(uiLang)) "en" else "zh"
                 modifiedFlag = true
                 rebuildContent()
@@ -287,12 +301,51 @@ class AIGitMuseConfigurable(private val project: Project) : SearchableConfigurab
         lbEndpointPreview.minimumSize = Dimension(60, 18)
         lbEndpointPreview.preferredSize = Dimension(120, 18)
 
-        addRow(0, tr("* Name:", "* 显示名称："), nameRow)
-        addRow(1, tr("Protocol:", "API 协议："), compactInput(cbProtocol))
-        addRow(2, tr("* Base URL:", "* API 地址："), compactInput(tfBaseUrl))
-        addRow(3, tr("Endpoint:", "请求预览："), lbEndpointPreview)
-        addRow(4, "* API Key:", keyRow)
-        addRow(5, tr("Proxy:", "网络代理："), compactInput(cbProxy))
+        // Quick provider preset bar (optional — users can still freely edit every field manually)
+        val presetLabels = buildList {
+            add(tr("-- Choose preset or enter manually --", "-- 快速套用常用站点（也可手动自由输入）--"))
+            ProviderPreset.entries.forEach { add(tr(it.enLabel, it.zhLabel)) }
+        }
+        val cbProviderPreset = ComboBox(presetLabels.toTypedArray())
+        fun applySelectedProviderPreset() {
+            val idx = cbProviderPreset.selectedIndex
+            if (idx !in 1..ProviderPreset.entries.size) return
+            val preset = ProviderPreset.entries[idx - 1]
+            val p = currentProvider() ?: return
+            updatingUi = true
+            p.name = preset.providerName
+            p.protocol = preset.protocol.wireValue
+            p.baseUrl = preset.baseUrl
+            tfProvName.text = p.name
+            cbProtocol.selectedItem = preset.protocol
+            tfBaseUrl.text = p.baseUrl
+            updatingUi = false
+            modifiedFlag = true
+            updateEndpointPreview()
+            refreshProviderListLabelsOnly()
+            updateActiveSummary()
+        }
+        cbProviderPreset.addActionListener {
+            if (!updatingUi && cbProviderPreset.selectedIndex > 0) {
+                applySelectedProviderPreset()
+            }
+        }
+        val btnApplyProviderPreset = JButton(tr("Fill", "填入")).apply {
+            margin = JBUI.insets(2, 8)
+            addActionListener { applySelectedProviderPreset() }
+        }
+        val presetRow = JPanel(BorderLayout(4, 0)).apply {
+            add(compactInput(cbProviderPreset), BorderLayout.CENTER)
+            add(btnApplyProviderPreset, BorderLayout.EAST)
+        }
+
+        addRow(0, tr("Preset:", "快速模板："), presetRow)
+        addRow(1, tr("* Name:", "* 显示名称："), nameRow)
+        addRow(2, tr("Protocol:", "API 协议："), compactInput(cbProtocol))
+        addRow(3, tr("* Base URL:", "* API 地址："), compactInput(tfBaseUrl))
+        addRow(4, tr("Endpoint:", "请求预览："), lbEndpointPreview)
+        addRow(5, tr("API Key:", "API Key："), keyRow)
+        addRow(6, tr("Proxy:", "网络代理："), compactInput(cbProxy))
 
         // Live sync provider name into left list immediately!
         attachDocListener(tfProvName) {
@@ -442,34 +495,177 @@ class AIGitMuseConfigurable(private val project: Project) : SearchableConfigurab
 
     private fun buildGlobalPromptTab(): JComponent {
         val p = JPanel(BorderLayout(0, 6)).apply { border = JBUI.Borders.emptyTop(6) }
-        val top = JPanel(BorderLayout(6, 0))
-        top.add(JBLabel(tr("Variables: {{branch}}  {{files}}  {{diff}}  {{project_prompt}}", "支持变量：{{branch}}  {{files}}  {{diff}}  {{project_prompt}}")), BorderLayout.WEST)
-        top.add(JButton(tr("Reset Default", "恢复默认")).apply {
-            addActionListener { taGlobalPrompt.text = ProtocolEndpoints.DEFAULT_GLOBAL_PROMPT; modifiedFlag = true }
-        }, BorderLayout.EAST)
+        val varRow = JPanel(FlowLayout(FlowLayout.LEFT, 0, 2)).apply {
+            add(JBLabel(tr(
+                "Variables: {{branch}}  {{files}}  {{diff}}  {{project_prompt}}  {{recent_commits}}  {{supplemental_info}}",
+                "支持变量：{{branch}}  {{files}}  {{diff}}  {{project_prompt}}  {{recent_commits}}  {{supplemental_info}}"
+            )))
+        }
+        val presetCombo = ComboBox(CommitStylePreset.entries.map { tr(it.enLabel, it.zhLabel) }.toTypedArray())
+        fun applySelectedStylePreset() {
+            val idx = presetCombo.selectedIndex
+            if (idx in CommitStylePreset.entries.indices) {
+                val tpl = ProtocolEndpoints.templateForPreset(CommitStylePreset.entries[idx])
+                taGlobalPrompt.text = tpl
+                globalPromptWorking = tpl
+                modifiedFlag = true
+            }
+        }
+        presetCombo.addActionListener {
+            if (!updatingUi) applySelectedStylePreset()
+        }
+        val presetBar = JPanel(BorderLayout(6, 0)).apply {
+            val leftPreset = JPanel(FlowLayout(FlowLayout.LEFT, 6, 0)).apply {
+                add(JBLabel(tr("Style Preset:", "风格模板：")))
+                add(presetCombo)
+                add(JButton(tr("Use This Template", "使用此模板")).apply {
+                    margin = JBUI.insets(2, 8)
+                    addActionListener { applySelectedStylePreset() }
+                })
+            }
+            add(leftPreset, BorderLayout.WEST)
+            add(JButton(tr("Reset Default", "恢复默认")).apply {
+                margin = JBUI.insets(2, 8)
+                addActionListener {
+                    taGlobalPrompt.text = ProtocolEndpoints.DEFAULT_GLOBAL_PROMPT
+                    globalPromptWorking = taGlobalPrompt.text
+                    modifiedFlag = true
+                }
+            }, BorderLayout.EAST)
+        }
+        val topStack = JPanel(BorderLayout(0, 4)).apply {
+            add(varRow, BorderLayout.NORTH)
+            add(presetBar, BorderLayout.SOUTH)
+        }
         taGlobalPrompt.lineWrap = true
         taGlobalPrompt.wrapStyleWord = true
-        attachDocListener(taGlobalPrompt) { if (!updatingUi) modifiedFlag = true }
-        p.add(top, BorderLayout.NORTH)
+        attachDocListener(taGlobalPrompt) {
+            if (!updatingUi) {
+                globalPromptWorking = taGlobalPrompt.text
+                modifiedFlag = true
+            }
+        }
+        p.add(topStack, BorderLayout.NORTH)
         p.add(JBScrollPane(taGlobalPrompt), BorderLayout.CENTER)
         return p
     }
 
     private fun buildProjectPromptTab(): JComponent {
         val p = JPanel(BorderLayout(0, 6)).apply { border = JBUI.Borders.emptyTop(6) }
+
+        cbLearnCommitStyle.text = tr("Learn commit style from Git history", "学习当前项目历史提交规范")
+        cbLearnCommitStyle.toolTipText = tr(
+            "Reads recent clean Git commits from this project (filtering noise like wip/tmp) so AI matches your style",
+            "生成前自动读取当前项目最近有效提交（自动过滤 wip/tmp 等噪音），让 AI 对齐团队提交规范"
+        )
+        cbLearnCommitStyle.actionListeners.forEach { cbLearnCommitStyle.removeActionListener(it) }
+        cbLearnCommitStyle.addActionListener {
+            if (!updatingUi) {
+                learnCommitStyleWorking = cbLearnCommitStyle.isSelected
+                spCommitHistoryCount.isEnabled = learnCommitStyleWorking
+                cbOnlyMyCommits.isEnabled = learnCommitStyleWorking
+                modifiedFlag = true
+            }
+        }
+
+        spCommitHistoryCount.preferredSize = Dimension(60, 26)
+        spCommitHistoryCount.changeListeners.forEach { spCommitHistoryCount.removeChangeListener(it) }
+        spCommitHistoryCount.addChangeListener {
+            if (!updatingUi) {
+                commitHistoryCountWorking = ((spCommitHistoryCount.value as? Number)?.toInt() ?: 10).coerceIn(1, 50)
+                modifiedFlag = true
+            }
+        }
+
+        cbOnlyMyCommits.text = tr("Only my commits", "仅参考我的提交")
+        cbOnlyMyCommits.toolTipText = tr(
+            "Filter history by git user.email / user.name so AI learns only your own commit style",
+            "勾选后仅参考当前 Git 账号（user.email / user.name）的历史提交记录"
+        )
+        cbOnlyMyCommits.actionListeners.forEach { cbOnlyMyCommits.removeActionListener(it) }
+        cbOnlyMyCommits.addActionListener {
+            if (!updatingUi) {
+                onlyMyCommitsWorking = cbOnlyMyCommits.isSelected
+                modifiedFlag = true
+            }
+        }
+
+        cbPromptSupplementalInfo.text = tr(
+            "Prompt for supplemental info & style before generating (optional, remembers last 5)",
+            "提交时弹窗补充描述信息 / 风格（如 Bug/需求编码，非必填，记住最近 5 条）"
+        )
+        cbPromptSupplementalInfo.actionListeners.forEach { cbPromptSupplementalInfo.removeActionListener(it) }
+        cbPromptSupplementalInfo.addActionListener {
+            if (!updatingUi) {
+                promptSupplementalInfoWorking = cbPromptSupplementalInfo.isSelected
+                modifiedFlag = true
+            }
+        }
+
+        cbPreCommitCheck.text = tr(
+            "Lightweight pre-commit risk heads-up (sensitive files, secrets, debug logs — non-blocking)",
+            "提交前轻量预检提醒（敏感文件 / 疑似密钥 / console.log 等调试日志，不阻断生成）"
+        )
+        cbPreCommitCheck.actionListeners.forEach { cbPreCommitCheck.removeActionListener(it) }
+        cbPreCommitCheck.addActionListener {
+            if (!updatingUi) {
+                preCommitCheckWorking = cbPreCommitCheck.isSelected
+                modifiedFlag = true
+            }
+        }
+
+        val row1 = JPanel(FlowLayout(FlowLayout.LEFT, 6, 1)).apply {
+            add(cbLearnCommitStyle)
+            add(JBLabel(tr("Count:", "条数：")))
+            add(spCommitHistoryCount)
+            add(cbOnlyMyCommits)
+        }
+        val row2 = JPanel(FlowLayout(FlowLayout.LEFT, 6, 1)).apply {
+            add(cbPromptSupplementalInfo)
+        }
+        val row3 = JPanel(FlowLayout(FlowLayout.LEFT, 6, 1)).apply {
+            add(cbPreCommitCheck)
+        }
+        val optionsBox = JPanel(GridLayout(3, 1, 0, 1)).apply {
+            border = BorderFactory.createCompoundBorder(
+                BorderFactory.createMatteBorder(0, 0, 1, 0, JBUI.CurrentTheme.CustomFrameDecorations.separatorForeground()),
+                JBUI.Borders.empty(0, 0, 5, 0)
+            )
+            add(row1)
+            add(row2)
+            add(row3)
+        }
+
         cbProjEnabled.text = tr("Enable project-specific prompt for ${project.name}", "为当前项目「${project.name}」启用项目级提示词")
         cbProjEnabled.actionListeners.forEach { cbProjEnabled.removeActionListener(it) }
-        cbProjEnabled.addActionListener { if (!updatingUi) modifiedFlag = true }
-        val top = JPanel(GridLayout(2, 1, 0, 4))
-        top.add(JBLabel(tr(
-            "<html><b>Combined with Global Prompt:</b> Stored in <code>.idea/aigitmuse-project.xml</code> and appended to <code>{{project_prompt}}</code>.</html>",
-            "<html><b>与全局提示词组合使用：</b>保存于 <code>.idea/aigitmuse-project.xml</code>，生成时自动拼入 <code>{{project_prompt}}</code>。</html>"
-        )))
-        top.add(cbProjEnabled)
+        cbProjEnabled.addActionListener {
+            if (!updatingUi) {
+                projectEnabledWorking = cbProjEnabled.isSelected
+                modifiedFlag = true
+            }
+        }
+        val promptHeader = JPanel(GridLayout(2, 1, 0, 3)).apply {
+            add(JBLabel(tr(
+                "<html><b>Project Settings (${project.name}):</b> Saved in <code>.idea/aigitmuse-project.xml</code>. Shortcuts: <code>Alt+Shift+G</code> generate, <code>Alt+Shift+R</code> polish/style.</html>",
+                "<html><b>当前项目配置（${project.name}）：</b>保存于 <code>.idea/aigitmuse-project.xml</code>。快捷键：<code>Alt+Shift+G</code> 生成，<code>Alt+Shift+R</code> 润色/切风格。</html>"
+            )))
+            add(cbProjEnabled)
+        }
+
+        val topStack = JPanel(BorderLayout(0, 5)).apply {
+            add(optionsBox, BorderLayout.NORTH)
+            add(promptHeader, BorderLayout.SOUTH)
+        }
+
         taProjPrompt.lineWrap = true
         taProjPrompt.wrapStyleWord = true
-        attachDocListener(taProjPrompt) { if (!updatingUi) modifiedFlag = true }
-        p.add(top, BorderLayout.NORTH)
+        attachDocListener(taProjPrompt) {
+            if (!updatingUi) {
+                projectPromptWorking = taProjPrompt.text
+                modifiedFlag = true
+            }
+        }
+        p.add(topStack, BorderLayout.NORTH)
         p.add(JBScrollPane(taProjPrompt), BorderLayout.CENTER)
         return p
     }
@@ -533,11 +729,13 @@ class AIGitMuseConfigurable(private val project: Project) : SearchableConfigurab
     private fun buildAboutTab(): JComponent {
         val html = if (I18n.isZh(uiLang)) """
             <html><body style='padding:10px; font-family:sans-serif'>
-            <h2>AIGitMuse v0.1.4</h2>
+            <h2>AIGitMuse v0.1.5</h2>
             <p>面向 IntelliJ IDEA 与 VS Code 的极轻量开源 AI Git Commit 助手（零后台进程、双端原生、BYOK 自带密钥）。</p>
             <ul>
               <li>支持 OpenAI Chat Completions / OpenAI Responses / Anthropic Messages 三协议</li>
               <li>支持一键拉取可用模型目录、单模型思考等级与真实对话测试</li>
+              <li>支持自动学习当前项目历史提交规范（默认参考最近 10 条，可自定义）</li>
+              <li>支持可选的提交补充信息弹窗（快速附加 Bug / 需求编码或背景说明）</li>
               <li>支持全局提示词 + 当前项目提示词自动组合</li>
               <li>支持 HTTP / HTTPS / SOCKS5 / SOCKS5h 命名代理</li>
               <li>支持 JSON 配置选择性导出与导入（IDEA 与 VS Code 互通）</li>
@@ -547,11 +745,13 @@ class AIGitMuseConfigurable(private val project: Project) : SearchableConfigurab
             </body></html>
         """.trimIndent() else """
             <html><body style='padding:10px; font-family:sans-serif'>
-            <h2>AIGitMuse v0.1.4</h2>
+            <h2>AIGitMuse v0.1.5</h2>
             <p>Lightweight, native AI Git Commit assistant for IntelliJ IDEA &amp; VS Code (zero background daemon, BYOK, offline ready).</p>
             <ul>
               <li>Supports OpenAI Chat Completions, OpenAI Responses, and Anthropic Messages</li>
               <li>One-click model discovery, per-model thinking effort, and live chat testing</li>
+              <li>Auto-learn commit style from current repo's recent Git history (default 10 commits, configurable)</li>
+              <li>Optional supplemental info popup on commit (attach Bug/Requirement IDs or extra notes)</li>
               <li>Global Prompt + per-project Prompt composition</li>
               <li>Named HTTP / HTTPS / SOCKS5 / SOCKS5h proxy routing</li>
               <li>Selective JSON config export &amp; import (cross-IDE compatible with VS Code)</li>
@@ -615,16 +815,35 @@ class AIGitMuseConfigurable(private val project: Project) : SearchableConfigurab
     private fun updateEndpointPreview() {
         val proto = cbProtocol.selectedItem as? ApiProtocol ?: ApiProtocol.OPENAI_COMPLETIONS
         tfBaseUrl.emptyText.text = proto.placeholder
-        lbEndpointPreview.text = "POST " + ProtocolEndpoints.computeChatEndpoint(proto, tfBaseUrl.text)
+        val localHint = if (ProtocolEndpoints.isLocalBaseUrl(tfBaseUrl.text)) tr(" (Local · API Key optional)", "（本地地址 · 可免填 API Key）") else ""
+        lbEndpointPreview.text = "POST " + ProtocolEndpoints.computeChatEndpoint(proto, tfBaseUrl.text) + localHint
+    }
+
+    private fun syncPromptOptionsFromUi() {
+        learnCommitStyleWorking = cbLearnCommitStyle.isSelected
+        commitHistoryCountWorking = ((spCommitHistoryCount.value as? Number)?.toInt() ?: 10).coerceIn(1, 50)
+        onlyMyCommitsWorking = cbOnlyMyCommits.isSelected
+        promptSupplementalInfoWorking = cbPromptSupplementalInfo.isSelected
+        preCommitCheckWorking = cbPreCommitCheck.isSelected
+        globalPromptWorking = taGlobalPrompt.text
+        projectEnabledWorking = cbProjEnabled.isSelected
+        projectPromptWorking = taProjPrompt.text
     }
 
     private fun refreshAllUi() {
         updatingUi = true
         refreshProxyTable()
         refreshProxyCombo()
-        taGlobalPrompt.text = global.globalPrompt
-        cbProjEnabled.isSelected = projectState.enabled
-        taProjPrompt.text = projectState.content
+        cbLearnCommitStyle.isSelected = learnCommitStyleWorking
+        spCommitHistoryCount.value = commitHistoryCountWorking.coerceIn(1, 50)
+        spCommitHistoryCount.isEnabled = learnCommitStyleWorking
+        cbOnlyMyCommits.isSelected = onlyMyCommitsWorking
+        cbOnlyMyCommits.isEnabled = learnCommitStyleWorking
+        cbPromptSupplementalInfo.isSelected = promptSupplementalInfoWorking
+        cbPreCommitCheck.isSelected = preCommitCheckWorking
+        taGlobalPrompt.text = globalPromptWorking
+        cbProjEnabled.isSelected = projectEnabledWorking
+        taProjPrompt.text = projectPromptWorking
         updatingUi = false
         val initIdx = providers.indexOfFirst { it.id == activeProviderId }.coerceAtLeast(0)
         refreshProviderList(initIdx)
@@ -759,7 +978,7 @@ class AIGitMuseConfigurable(private val project: Project) : SearchableConfigurab
             missing.add(tr("Base URL", "API 地址"))
             if (firstFocus == null) firstFocus = tfBaseUrl
         }
-        if (String(pfApiKey.password).trim().isEmpty()) {
+        if (String(pfApiKey.password).trim().isEmpty() && !ProtocolEndpoints.isLocalBaseUrl(tfBaseUrl.text)) {
             missing.add("API Key")
             if (firstFocus == null) firstFocus = pfApiKey
         }
@@ -924,7 +1143,15 @@ class AIGitMuseConfigurable(private val project: Project) : SearchableConfigurab
             providers = providers,
             globalPrompt = taGlobalPrompt.text,
             proxies = proxies,
-            projectPrompt = ProjectPromptConfig(cbProjEnabled.isSelected, taProjPrompt.text),
+            projectPrompt = ProjectPromptConfig(
+                enabled = cbProjEnabled.isSelected,
+                content = taProjPrompt.text,
+                learnCommitStyle = cbLearnCommitStyle.isSelected,
+                commitHistoryCount = ((spCommitHistoryCount.value as? Number)?.toInt() ?: 10).coerceIn(1, 50),
+                onlyMyCommits = cbOnlyMyCommits.isSelected,
+                promptSupplementalInfo = cbPromptSupplementalInfo.isSelected,
+                preCommitCheck = cbPreCommitCheck.isSelected
+            ),
             selection = dlg.getSelection(),
             apiKeyResolver = { apiKeys[it].orEmpty() },
             proxyPassResolver = { proxyPasswords[it].orEmpty() }
@@ -988,7 +1215,8 @@ class AIGitMuseConfigurable(private val project: Project) : SearchableConfigurab
         global.activeModelId = activeModelId
         global.providers = providers.map { p -> p.copy(models = p.models.map { it.copy() }.toMutableList()) }.toMutableList()
         global.proxies = proxies.map { it.copy() }.toMutableList()
-        global.globalPrompt = taGlobalPrompt.text.ifBlank { ProtocolEndpoints.DEFAULT_GLOBAL_PROMPT }
+        syncPromptOptionsFromUi()
+        global.globalPrompt = globalPromptWorking.ifBlank { ProtocolEndpoints.DEFAULT_GLOBAL_PROMPT }
 
         // Only persist actually modified secrets, and always off-EDT so Apply NEVER lags!
         dirtyApiKeys.toList().forEach { id -> SecretStore.setApiKeyAsync(id, apiKeys[id].orEmpty()) }
@@ -996,8 +1224,13 @@ class AIGitMuseConfigurable(private val project: Project) : SearchableConfigurab
         dirtyProxyPasswords.toList().forEach { id -> SecretStore.setProxyPasswordAsync(id, proxyPasswords[id].orEmpty()) }
         dirtyProxyPasswords.clear()
 
-        projectState.enabled = cbProjEnabled.isSelected
-        projectState.content = taProjPrompt.text
+        projectState.enabled = projectEnabledWorking
+        projectState.content = projectPromptWorking
+        projectState.learnCommitStyle = learnCommitStyleWorking
+        projectState.commitHistoryCount = commitHistoryCountWorking.coerceIn(1, 50)
+        projectState.onlyMyCommits = onlyMyCommitsWorking
+        projectState.promptSupplementalInfo = promptSupplementalInfoWorking
+        projectState.preCommitCheck = preCommitCheckWorking
         modifiedFlag = false
     }
 
@@ -1012,6 +1245,14 @@ class AIGitMuseConfigurable(private val project: Project) : SearchableConfigurab
         global.proxies.forEach { px -> proxies.add(px.copy()) }
         activeProviderId = global.activeProviderId
         activeModelId = global.activeModelId
+        learnCommitStyleWorking = projectState.learnCommitStyle
+        commitHistoryCountWorking = projectState.commitHistoryCount.coerceIn(1, 50)
+        onlyMyCommitsWorking = projectState.onlyMyCommits
+        promptSupplementalInfoWorking = projectState.promptSupplementalInfo
+        preCommitCheckWorking = projectState.preCommitCheck
+        globalPromptWorking = global.globalPrompt
+        projectEnabledWorking = projectState.enabled
+        projectPromptWorking = projectState.content
         dirtyApiKeys.clear()
         dirtyProxyPasswords.clear()
         modifiedFlag = false

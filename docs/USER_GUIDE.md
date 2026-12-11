@@ -11,7 +11,7 @@ This guide walks you through installing, configuring, and using **AIGitMuse** in
 
 ### Step 1: Download the Plugin
 - **Option A — Offline Package (GitHub Releases, works in intranet/offline environments)**
-  Open the [Releases page](https://github.com/wahllllll/AIGitMuse/releases) and download **`AIGitMuse-0.1.4-intellij.zip`**.
+  Open the [Releases page](https://github.com/wahllllll/AIGitMuse/releases) and download **`AIGitMuse-0.1.5-intellij.zip`**.
 - **Option B — JetBrains Marketplace (Recommended)**
   Install directly from **[JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37162-aigitmuse)**, or search **`AIGitMuse`** inside `Settings → Plugins → Marketplace` and click **Install**.
 
@@ -19,10 +19,10 @@ This guide walks you through installing, configuring, and using **AIGitMuse** in
 
 ![Install Plugin from Disk](./assets/guide/step-01-install-disk.png)
 
-> **Callouts**: **①** Click the Gear icon → **②** Choose `Install Plugin from Disk...` → **③** Select `AIGitMuse-0.1.4-intellij.zip` → **④** Confirm AIGitMuse is enabled.
+> **Callouts**: **①** Click the Gear icon → **②** Choose `Install Plugin from Disk...` → **③** Select `AIGitMuse-0.1.5-intellij.zip` → **④** Confirm AIGitMuse is enabled.
 1. Open IntelliJ IDEA → **`Settings`** (Windows/Linux: `Ctrl+Alt+S`, macOS: `Cmd+,`) → **`Plugins`**.
 2. Click the gear icon (**⚙**) at the top-right → **`Install Plugin from Disk...`**.
-3. Select the downloaded **`AIGitMuse-0.1.4-intellij.zip`**, click **OK**, and restart IDEA if prompted.
+3. Select the downloaded **`AIGitMuse-0.1.5-intellij.zip`**, click **OK**, and restart IDEA if prompted.
 4. Verify **`AIGitMuse`** appears under **Installed** with the twin-dragon icon enabled.
 
 ### Step 3: Open AIGitMuse Settings & Choose Language
@@ -94,6 +94,6 @@ This guide walks you through installing, configuring, and using **AIGitMuse** in
 1. **Online Install (Recommended)**:
    - **VS Code**: Install from **[Visual Studio Marketplace (`wahl.aigitmuse`)](https://marketplace.visualstudio.com/items?itemName=wahl.aigitmuse)** or press `Ctrl+P` → `ext install wahl.aigitmuse`.
    - **Cursor / Windsurf / Trae / Kiro / VSCodium**: Install from **[Open VSX Registry (`wahl.aigitmuse`)](https://open-vsx.org/extension/wahl/aigitmuse)** by searching **`AIGitMuse`** in Extensions.
-2. **Offline Install**: Download **`aigitmuse-0.1.4-vscode.vsix`** from [Releases](https://github.com/wahllllll/AIGitMuse/releases) → Extensions **`⋯ → Install from VSIX...`** (or run `code --install-extension aigitmuse-0.1.4-vscode.vsix`).
+2. **Offline Install**: Download **`aigitmuse-0.1.5-vscode.vsix`** from [Releases](https://github.com/wahllllll/AIGitMuse/releases) → Extensions **`⋯ → Install from VSIX...`** (or run `code --install-extension aigitmuse-0.1.5-vscode.vsix`).
 3. Open Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) → run **`AIGitMuse: Open Settings`** (or import your IDEA JSON directly via **`AIGitMuse: Import Config (JSON)`**).
 4. Stage your files in **Source Control** and click the **AIGitMuse** icon at the top of the SCM panel to stream your Commit message.

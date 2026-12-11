@@ -6,7 +6,8 @@ import {
   cleanCommitMessage,
   computeModelsEndpoint,
   extractNonStreamText,
-  extractSseDelta
+  extractSseDelta,
+  isLocalBaseUrl
 } from "./protocols";
 import { createDispatcher } from "./proxy";
 
@@ -22,7 +23,7 @@ export async function discoverModels(
   proxyId: string,
   proxies: ProxyConfig[]
 ): Promise<{ ok: boolean; models: DiscoveredModel[]; ms: number; error?: string }> {
-  if (!apiKey.trim()) return { ok: false, models: [], ms: 0, error: "缺少 API Key，无法拉取模型列表" };
+  if (!apiKey.trim() && !isLocalBaseUrl(baseUrl)) return { ok: false, models: [], ms: 0, error: "缺少 API Key，无法拉取模型列表" };
   const t0 = Date.now();
   try {
     const dispatcher = createDispatcher(proxyId, proxies);
@@ -59,14 +60,14 @@ export async function testModelChat(
   effort: ThinkingEffort,
   proxies: ProxyConfig[]
 ): Promise<{ ok: boolean; ms: number; reply?: string; error?: string }> {
-  if (!provider.apiKey?.trim()) return { ok: false, ms: 0, error: "缺少 API Key" };
+  if (!provider.apiKey?.trim() && !isLocalBaseUrl(provider.baseUrl)) return { ok: false, ms: 0, error: "缺少 API Key" };
   const t0 = Date.now();
   try {
     const dispatcher = createDispatcher(provider.proxyId, proxies);
     const req = buildChatRequest({
       protocol: provider.protocol,
       baseUrl: provider.baseUrl,
-      apiKey: provider.apiKey.trim(),
+      apiKey: (provider.apiKey || "").trim(),
       model: modelId,
       prompt: "Reply OK",
       effort,
@@ -108,14 +109,14 @@ export async function streamCommitGeneration(params: {
   onUpdate: (fullCleanText: string) => void;
 }): Promise<string> {
   const { provider, modelId, effort, prompt, proxies, signal, onUpdate } = params;
-  if (!provider.apiKey?.trim()) {
+  if (!provider.apiKey?.trim() && !isLocalBaseUrl(provider.baseUrl)) {
     throw new Error(`站点「${provider.name}」未配置 API Key，请先在 AIGitMuse 设置中填写。`);
   }
   const dispatcher = createDispatcher(provider.proxyId, proxies);
   const req = buildChatRequest({
     protocol: provider.protocol,
     baseUrl: provider.baseUrl,
-    apiKey: provider.apiKey.trim(),
+    apiKey: (provider.apiKey || "").trim(),
     model: modelId,
     prompt,
     effort,

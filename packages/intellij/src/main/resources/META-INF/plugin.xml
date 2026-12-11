@@ -11,18 +11,29 @@
     <p><img src="https://raw.githubusercontent.com/wahllllll/AIGitMuse/main/docs/assets/demo-commit-flow.gif" alt="AIGitMuse Demo" width="360"/></p>
     <h4>Why AIGitMuse?</h4>
     <ul>
-      <li><b>Ultra-Light &amp; Native</b>: Pure Kotlin (&lt; 1.5 MB), zero Node/Rust/Go sidecar processes, instant startup, non-blocking async <code>PasswordSafe</code> storage.</li>
-      <li><b>One-Click Streaming Commit</b>: Analyzes only your checked Git files (<code>ADDED / MODIFIED / DELETED / RENAMED</code>) and streams Conventional Commits right into the Commit box.</li>
-      <li><b>3 Major LLM Protocols</b>: Native <code>OpenAI Chat Completions</code>, <code>OpenAI Responses</code>, and <code>Anthropic Messages</code> with live endpoint preview, model discovery, thinking levels, and real chat testing.</li>
-      <li><b>Dual-Layer Prompts</b>: Global Prompt template + per-project Prompt rules composed automatically.</li>
-      <li><b>Strict Named Proxies</b>: HTTP / HTTPS / SOCKS5 / SOCKS5h per provider, never silently falls back to direct.</li>
-      <li><b>Selective JSON Config Sync</b>: Export/import Models, Prompts, and Proxies across machines &amp; between IDEA and VS Code.</li>
-      <li><b>Bilingual UI (EN / 中文) &amp; Offline Ready</b>: Switch language anytime in Settings; works completely offline with local/intranet LLMs.</li>
+      <li><b>Ultra-Light &amp; Native</b>: Pure Kotlin (~1.5 MB), zero Node/Rust/Go sidecar processes, instant startup, non-blocking async <code>PasswordSafe</code> storage.</li>
+      <li><b>Project Commit Style Learning</b>: Auto-learns your repository's commit conventions from recent clean Git history (smart noise filtering + optional <i>Only my commits</i>).</li>
+      <li><b>Supplemental Info &amp; Draft Polish</b>: Optional popup remembering your last 5 Bug/Ticket IDs, one-off style switcher, and draft polishing (<code>Alt+Shift+G</code> generate · <code>Alt+Shift+R</code> polish/re-style).</li>
+      <li><b>5 Built-in Style Presets &amp; 8 Provider Presets</b>: Chinese Detailed, Chinese One-Line, English Conventional, Gitmoji, Enterprise Ticket; quick setup for OpenAI / Anthropic / DeepSeek / Qwen / Zhipu / SiliconFlow / local Ollama &amp; LM Studio (no API key needed for localhost).</li>
+      <li><b>3 Major LLM Protocols &amp; Fuzzy Model Picker</b>: Native <code>OpenAI Chat Completions</code>, <code>OpenAI Responses</code>, and <code>Anthropic Messages</code> with live endpoint preview, model discovery, thinking levels, real chat testing, and fuzzy-searchable quick model picker.</li>
+      <li><b>Pre-Commit Risk Heads-Up &amp; Status Feedback</b>: Non-blocking alerts for sensitive files (<code>.env</code>, <code>*.pem</code>), suspected hardcoded secrets, and debug logs, plus quiet status-bar latency feedback.</li>
+      <li><b>Named Proxies &amp; Cross-IDE JSON Sync</b>: HTTP / HTTPS / SOCKS5 / SOCKS5h per provider, selective JSON export/import compatible with VS Code / Cursor / Windsurf, bilingual EN / 中文 UI, and full offline/intranet support.</li>
     </ul>
-    <p><b>Docs &amp; User Guide:</b> <a href="https://github.com/wahllllll/AIGitMuse/blob/main/docs/USER_GUIDE.md">English</a> | <a href="https://github.com/wahllllll/AIGitMuse/blob/main/docs/USER_GUIDE.zh-CN.md">简体中文</a> | <a href="https://github.com/wahllllll/AIGitMuse/blob/main/docs/USER_GUIDE.ja.md">日本語</a></p>
+    <p><b>Open Source on GitHub (Welcome to try, star &amp; share feedback!):</b> <a href="https://github.com/wahllllll/AIGitMuse">https://github.com/wahllllll/AIGitMuse</a></p>
+    <p><b>User Guide:</b> <a href="https://github.com/wahllllll/AIGitMuse/blob/main/docs/USER_GUIDE.md">English</a> | <a href="https://github.com/wahllllll/AIGitMuse/blob/main/docs/USER_GUIDE.zh-CN.md">简体中文</a> | <a href="https://github.com/wahllllll/AIGitMuse/blob/main/docs/USER_GUIDE.ja.md">日本語</a></p>
     ]]></description>
 
     <change-notes><![CDATA[
+    <h3>0.1.5</h3>
+    <ul>
+      <li>Added per-project <b>Learn Commit Style from Git History</b> (default on, configurable count, smart noise filtering, optional <i>Only my commits</i>) under Project Prompt settings.</li>
+      <li>Added per-project <b>Supplemental Info &amp; Draft Polish</b> dialog (default off, remembers last 5 entries, supports one-off style override &amp; polishing existing commit drafts).</li>
+      <li>Added <b>5 Built-in Prompt Style Presets</b> (Chinese Detailed, Chinese One-Line, English Conventional, Gitmoji, Enterprise Ticket) + keyboard shortcuts (<code>Alt+Shift+G</code> generate, <code>Alt+Shift+R</code> polish/re-style).</li>
+      <li>Enhanced quick model picker popup with <b>live fuzzy search</b> and <b>recently-used pinning</b> without ever overwriting unset default model settings.</li>
+      <li>Added <b>8 Quick Provider Presets</b> (OpenAI, Anthropic, DeepSeek, SiliconFlow, Qwen, Zhipu, Ollama, LM Studio) with optional API Key for localhost endpoints.</li>
+      <li>Added lightweight non-blocking <b>Pre-Commit Risk Heads-Up</b> (sensitive files, suspected secrets, debug logs) and quiet status-bar latency feedback.</li>
+      <li>Open source on GitHub — welcome to try, star, or share feedback: <a href="https://github.com/wahllllll/AIGitMuse">https://github.com/wahllllll/AIGitMuse</a></li>
+    </ul>
     <h3>0.1.4</h3>
     <ul>
       <li>Replaced deprecated <code>FileSaverDescriptor</code> constructor with native OS <code>java.awt.FileDialog</code> for config export — 0 errors and 0 deprecated API warnings across IntelliJ IDEA 2024.1 – 2026.3+.</li>
@@ -64,9 +75,18 @@
         <action id="com.aigitmuse.action.GenerateCommitAction"
                 class="com.aigitmuse.action.GenerateCommitAction"
                 text="AIGitMuse"
-                description="Generate Git Commit message with AIGitMuse"
+                description="Generate Git Commit message with AIGitMuse (Alt+Shift+G)"
                 icon="/icons/aigitmuse.svg">
             <add-to-group group-id="Vcs.MessageActionGroup" anchor="first"/>
+            <keyboard-shortcut keymap="$default" first-keystroke="alt shift G"/>
+        </action>
+        <action id="com.aigitmuse.action.PolishCommitAction"
+                class="com.aigitmuse.action.PolishCommitAction"
+                text="AIGitMuse: Polish / Switch Style"
+                description="Polish commit draft or switch output style with optional supplemental info (Alt+Shift+R)"
+                icon="/icons/aigitmuse.svg">
+            <add-to-group group-id="VcsGroups" anchor="last"/>
+            <keyboard-shortcut keymap="$default" first-keystroke="alt shift R"/>
         </action>
     </actions>
 </idea-plugin>

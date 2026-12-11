@@ -11,7 +11,7 @@
 
 ### 第一步：获取插件安装包
 * **方式 A：下载离线安装包（推荐，内网/无市场环境也能装）**
-  打开 GitHub [Releases 发布页](https://github.com/wahllllll/AIGitMuse/releases)，点击下载最新版本的 **`AIGitMuse-0.1.4-intellij.zip`**。
+  打开 GitHub [Releases 发布页](https://github.com/wahllllll/AIGitMuse/releases)，点击下载最新版本的 **`AIGitMuse-0.1.5-intellij.zip`**。
 * **方式 B：JetBrains Marketplace 在线安装（推荐）**
   前往 **[JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37162-aigitmuse)**，或直接在 IDEA 的 `Settings → Plugins → Marketplace` 搜索 **`AIGitMuse`** 点击 **Install** 安装。
 
@@ -19,10 +19,10 @@
 
 ![离线导入插件示意图](./assets/guide/step-01-install-disk.png)
 
-> **图解标注**：**①** 点击右上角齿轮 ⚙ → **②** 选择 `Install Plugin from Disk...` → **③** 选中 `AIGitMuse-0.1.4-intellij.zip` → **④** 确认左侧列表中 AIGitMuse 已启用。
+> **图解标注**：**①** 点击右上角齿轮 ⚙ → **②** 选择 `Install Plugin from Disk...` → **③** 选中 `AIGitMuse-0.1.5-intellij.zip` → **④** 确认左侧列表中 AIGitMuse 已启用。
 1. 打开 IDEA，进入 **`Settings`**（Windows `Ctrl+Alt+S` / macOS `Cmd+,`）→ **`Plugins`**。
 2. 点击顶部右侧的齿轮图标 **⚙** → 选择 **`Install Plugin from Disk...`**。
-3. 选中刚才下载的 **`AIGitMuse-0.1.4-intellij.zip`**，点击 **OK**，按提示重启 IDEA。
+3. 选中刚才下载的 **`AIGitMuse-0.1.5-intellij.zip`**，点击 **OK**，按提示重启 IDEA。
 4. 重启后在 **Installed** 列表中可以看到带有双龙护 M 图标的 **AIGitMuse** 已启用。
 
 ### 第三步：打开插件设置页（可切换中/英文）
@@ -93,6 +93,6 @@
 1. **在线安装（推荐）**：
    - **VS Code**：前往 **[VS Code 官方插件市场 (`wahl.aigitmuse`)](https://marketplace.visualstudio.com/items?itemName=wahl.aigitmuse)**，或按 `Ctrl+P` 输入 `ext install wahl.aigitmuse`。
    - **Cursor / Windsurf / Trae / Kiro / VSCodium**：前往 **[Open VSX (`wahl.aigitmuse`)](https://open-vsx.org/extension/wahl/aigitmuse)**，或在扩展面板直接搜索 **`AIGitMuse`** 安装。
-2. **离线安装**：在 [Releases 发布页](https://github.com/wahllllll/AIGitMuse/releases) 下载 **`aigitmuse-0.1.4-vscode.vsix`** → Extensions 面板右上角 **`⋯ → Install from VSIX...`** 选择导入（或执行 `code --install-extension aigitmuse-0.1.4-vscode.vsix`）。
+2. **离线安装**：在 [Releases 发布页](https://github.com/wahllllll/AIGitMuse/releases) 下载 **`aigitmuse-0.1.5-vscode.vsix`** → Extensions 面板右上角 **`⋯ → Install from VSIX...`** 选择导入（或执行 `code --install-extension aigitmuse-0.1.5-vscode.vsix`）。
 3. 按 `Ctrl+Shift+P` 搜索运行 **`AIGitMuse: Open Settings`** 配置模型，或运行 **`AIGitMuse: Import Config (JSON)`** 直接导入你在 IDEA 导出的 JSON 配置。
 4. 在 **Source Control** 暂存文件后，点击面板顶部的 **AIGitMuse** 图标即可流式生成提交信息。

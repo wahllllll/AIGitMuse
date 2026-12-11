@@ -24,12 +24,13 @@ object LlmClient {
     private val jsonMedia = "application/json; charset=utf-8".toMediaType()
 
     private fun applyAuth(builder: Request.Builder, protocol: ApiProtocol, apiKey: String) {
-        builder.header("User-Agent", "AIGitMuse/0.1.4")
+        builder.header("User-Agent", "AIGitMuse/0.1.5")
+        val trimmed = apiKey.trim()
         if (protocol == ApiProtocol.ANTHROPIC_MESSAGES) {
-            builder.header("x-api-key", apiKey.trim())
+            if (trimmed.isNotEmpty()) builder.header("x-api-key", trimmed)
             builder.header("anthropic-version", ProtocolEndpoints.ANTHROPIC_VERSION)
         } else {
-            builder.header("Authorization", "Bearer ${apiKey.trim()}")
+            if (trimmed.isNotEmpty()) builder.header("Authorization", "Bearer $trimmed")
         }
     }
 
@@ -41,7 +42,7 @@ object LlmClient {
         proxies: List<ProxyConfig>,
         proxyPassResolver: (String) -> String
     ): DiscoveryResult {
-        if (apiKey.isBlank()) return DiscoveryResult(false, emptyList(), 0, "缺少 API Key，无法拉取模型列表")
+        if (apiKey.isBlank() && !ProtocolEndpoints.isLocalBaseUrl(baseUrl)) return DiscoveryResult(false, emptyList(), 0, "缺少 API Key，无法拉取模型列表")
         val t0 = System.currentTimeMillis()
         return try {
             val client = ProxyHttpClientFactory.buildClient(proxyId, proxies, proxyPassResolver, readTimeoutSec = 25)
@@ -87,7 +88,7 @@ object LlmClient {
         proxies: List<ProxyConfig>,
         proxyPassResolver: (String) -> String
     ): TestChatResult {
-        if (apiKey.isBlank()) return TestChatResult(false, 0, error = "缺少 API Key")
+        if (apiKey.isBlank() && !ProtocolEndpoints.isLocalBaseUrl(provider.baseUrl)) return TestChatResult(false, 0, error = "缺少 API Key")
         val protocol = ApiProtocol.fromWire(provider.protocol)
         val t0 = System.currentTimeMillis()
         return try {
@@ -129,7 +130,7 @@ object LlmClient {
         proxies: List<ProxyConfig>,
         proxyPassResolver: (String) -> String
     ): Pair<ApiProtocol, Call> {
-        require(apiKey.isNotBlank()) { "站点「${provider.name}」未配置 API Key，请先在 Settings -> Tools -> AIGitMuse 中填写。" }
+        require(apiKey.isNotBlank() || ProtocolEndpoints.isLocalBaseUrl(provider.baseUrl)) { "站点「${provider.name}」未配置 API Key，请先在 Settings -> Tools -> AIGitMuse 中填写。" }
         val protocol = ApiProtocol.fromWire(provider.protocol)
         val client = ProxyHttpClientFactory.buildClient(provider.proxyId, proxies, proxyPassResolver, readTimeoutSec = 120)
         val url = ProtocolEndpoints.computeChatEndpoint(protocol, provider.baseUrl)

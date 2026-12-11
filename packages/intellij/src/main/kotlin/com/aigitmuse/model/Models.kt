@@ -80,9 +80,47 @@ data class ProxyConfig(
     var username: String = ""
 )
 
+enum class ProviderPreset(
+    val enLabel: String,
+    val zhLabel: String,
+    val providerName: String,
+    val protocol: ApiProtocol,
+    val baseUrl: String,
+    val starterModelId: String,
+    val starterModelName: String,
+    val localNoKey: Boolean = false
+) {
+    OPENAI("OpenAI", "OpenAI 官方", "OpenAI", ApiProtocol.OPENAI_COMPLETIONS, "https://api.openai.com/v1", "gpt-4o-mini", "GPT-4o mini"),
+    ANTHROPIC("Anthropic (Claude)", "Anthropic (Claude)", "Anthropic", ApiProtocol.ANTHROPIC_MESSAGES, "https://api.anthropic.com", "claude-sonnet-4-5", "Claude Sonnet 4.5"),
+    DEEPSEEK("DeepSeek", "DeepSeek 深度求索", "DeepSeek", ApiProtocol.OPENAI_COMPLETIONS, "https://api.deepseek.com/v1", "deepseek-chat", "DeepSeek Chat"),
+    SILICONFLOW("SiliconFlow", "硅基流动 (SiliconFlow)", "SiliconFlow", ApiProtocol.OPENAI_COMPLETIONS, "https://api.siliconflow.cn/v1", "Qwen/Qwen2.5-Coder-32B-Instruct", "Qwen2.5-Coder-32B"),
+    QWEN("Qwen (DashScope)", "通义千问 (DashScope)", "Qwen DashScope", ApiProtocol.OPENAI_COMPLETIONS, "https://dashscope.aliyuncs.com/compatible-mode/v1", "qwen-plus", "Qwen Plus"),
+    ZHIPU("Zhipu GLM", "智谱 GLM", "Zhipu GLM", ApiProtocol.OPENAI_COMPLETIONS, "https://open.bigmodel.cn/api/paas/v4", "glm-4-flash", "GLM-4-Flash"),
+    OLLAMA("Ollama (Local · No Key)", "Ollama（本地免 Key）", "Ollama Local", ApiProtocol.OPENAI_COMPLETIONS, "http://127.0.0.1:11434/v1", "qwen2.5-coder:7b", "Qwen2.5-Coder 7B", true),
+    LM_STUDIO("LM Studio (Local · No Key)", "LM Studio（本地免 Key）", "LM Studio", ApiProtocol.OPENAI_COMPLETIONS, "http://127.0.0.1:1234/v1", "local-model", "Local Model", true);
+}
+
+enum class CommitStylePreset(val id: String, val enLabel: String, val zhLabel: String) {
+    ZH_DETAILED("zh-detailed", "Chinese Detailed (Default)", "中文详版（默认）"),
+    ZH_ONELINE("zh-oneline", "Chinese Concise One-Line", "中文单行精简"),
+    EN_CONVENTIONAL("en-conventional", "English Conventional", "英文规范版"),
+    GITMOJI("gitmoji", "Gitmoji Emoji Style", "Gitmoji 表情风"),
+    ENTERPRISE_TICKET("enterprise-ticket", "Enterprise Ticket Style", "企业单号规范风");
+
+    companion object {
+        fun fromId(id: String?): CommitStylePreset? =
+            entries.firstOrNull { it.id.equals(id, ignoreCase = true) }
+    }
+}
+
 data class ProjectPromptConfig(
     var enabled: Boolean = false,
-    var content: String = ""
+    var content: String = "",
+    var learnCommitStyle: Boolean? = true,
+    var commitHistoryCount: Int? = 10,
+    var onlyMyCommits: Boolean? = false,
+    var promptSupplementalInfo: Boolean? = false,
+    var preCommitCheck: Boolean? = true
 )
 
 data class ExportSelection(

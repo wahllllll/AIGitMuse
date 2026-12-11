@@ -8,10 +8,11 @@
     <a href="./README.ja.md">日本語</a>
   </p>
   <p>
-    <a href="https://github.com/wahllllll/AIGitMuse/releases"><img src="https://img.shields.io/badge/release-v0.1.4-3574f0?style=flat-square" alt="Release v0.1.4" /></a>
+    <a href="https://github.com/wahllllll/AIGitMuse/releases"><img src="https://img.shields.io/badge/release-v0.1.5-3574f0?style=flat-square" alt="Release v0.1.5" /></a>
     <a href="https://plugins.jetbrains.com/plugin/37162-aigitmuse"><img src="https://img.shields.io/badge/IDEA-2024.1%20--%202026.3%2B-orange?style=flat-square" alt="IntelliJ IDEA" /></a>
     <a href="https://marketplace.visualstudio.com/items?itemName=wahl.aigitmuse"><img src="https://img.shields.io/badge/VS%20Code%20Marketplace-wahl.aigitmuse-007acc?style=flat-square" alt="VS Code Marketplace" /></a>
     <a href="https://open-vsx.org/extension/wahl/aigitmuse"><img src="https://img.shields.io/badge/Open%20VSX-wahl.aigitmuse-a60ee5?style=flat-square" alt="Open VSX" /></a>
+    <a href="https://github.com/wahllllll/AIGitMuse/actions/workflows/ci.yml"><img src="https://github.com/wahllllll/AIGitMuse/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
     <img src="https://img.shields.io/badge/license-MIT-57965c?style=flat-square" alt="MIT License" />
   </p>
   <p>
@@ -20,7 +21,7 @@
     <a href="./docs/USER_GUIDE.zh-CN.md">简体中文</a> ·
     <a href="./docs/USER_GUIDE.ja.md">日本語</a>
     &nbsp;|&nbsp;
-    📦 <a href="https://github.com/wahllllll/AIGitMuse/releases"><strong>Download Offline Packages (v0.1.4)</strong></a>
+    📦 <a href="https://github.com/wahllllll/AIGitMuse/releases"><strong>Download Offline Packages (v0.1.5)</strong></a>
   </p>
 </div>
 
@@ -31,6 +32,13 @@
 <div align="center">
   <img src="./docs/assets/demo-commit-flow.gif" alt="AIGitMuse Commit Flow Demo" width="840" />
 </div>
+
+## 🆕 What's New in v0.1.5
+
+- **Project Commit Style Learning**: Auto-learns from recent clean Git commits per project (filters `wip`/`tmp` noise, optional *Only my commits*).
+- **Supplemental Info & Draft Polish**: Optional popup remembering last 5 Bug/Ticket IDs, one-off style switcher, and draft polishing (`Alt+Shift+G` generate · `Alt+Shift+R` polish/re-style).
+- **5 Style Presets & 8 Provider Presets**: One-click Chinese Detailed, Chinese One-Line, English Conventional, Gitmoji, Enterprise Ticket; quick setup for OpenAI / Anthropic / DeepSeek / Qwen / Zhipu / SiliconFlow / local Ollama & LM Studio (no API key needed for localhost).
+- **Smart Model Picker, Pre-Commit Heads-Up & Bilingual UI**: Fuzzy-searchable model popup with recent-used pinning (never overwrites unset defaults), non-blocking secret/debug-log risk check, status-bar latency feedback, and EN / 中文 UI in both IDEs.
 
 ## 🏆 Why AIGitMuse? (Key Advantages)
 
@@ -76,15 +84,15 @@ Available on **Windows / macOS / Linux** across all major IDE ecosystems (online
 
 ### IntelliJ IDEA & JetBrains IDEs (2024.1 – 2026.3+)
 1. **Online Install (Recommended)**: Open `Settings → Plugins → Marketplace`, search **`AIGitMuse`**, or install directly from **[JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37162-aigitmuse)**.
-2. **Offline Install**: Download `AIGitMuse-0.1.4-intellij.zip` from **[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** → `Settings → Plugins → ⚙ → Install Plugin from Disk...`.
+2. **Offline Install**: Download `AIGitMuse-0.1.5-intellij.zip` from **[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** → `Settings → Plugins → ⚙ → Install Plugin from Disk...`.
 
 ### VS Code / Cursor / Windsurf / Trae / VSCodium
 1. **Online Install (Recommended)**:
    - **VS Code**: **[Visual Studio Marketplace (`wahl.aigitmuse`)](https://marketplace.visualstudio.com/items?itemName=wahl.aigitmuse)** or Quick Open (`Ctrl+P`) → `ext install wahl.aigitmuse`
    - **Cursor / Windsurf / Trae / Kiro / VSCodium**: **[Open VSX Registry (`wahl.aigitmuse`)](https://open-vsx.org/extension/wahl/aigitmuse)** — search `AIGitMuse` in Extensions
-2. **Offline Install**: Download `aigitmuse-0.1.4-vscode.vsix` from **[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** → Extensions `⋯ → Install from VSIX...`, or run:
+2. **Offline Install**: Download `aigitmuse-0.1.5-vscode.vsix` from **[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** → Extensions `⋯ → Install from VSIX...`, or run:
    ```bash
-   code --install-extension aigitmuse-0.1.4-vscode.vsix
+   code --install-extension aigitmuse-0.1.5-vscode.vsix
    ```
 
 ---

@@ -130,6 +130,11 @@ object ConfigTransferService {
         if (selection.projectPrompt && s.projectPrompt != null && targetProject != null) {
             targetProject.enabled = s.projectPrompt.enabled
             targetProject.content = s.projectPrompt.content
+            s.projectPrompt.learnCommitStyle?.let { targetProject.learnCommitStyle = it }
+            s.projectPrompt.commitHistoryCount?.let { targetProject.commitHistoryCount = it.coerceIn(1, 50) }
+            s.projectPrompt.onlyMyCommits?.let { targetProject.onlyMyCommits = it }
+            s.projectPrompt.promptSupplementalInfo?.let { targetProject.promptSupplementalInfo = it }
+            s.projectPrompt.preCommitCheck?.let { targetProject.preCommitCheck = it }
             imported.add("当前项目提示词")
         }
 

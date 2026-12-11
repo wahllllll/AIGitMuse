@@ -1,8 +1,8 @@
 {
   "name": "aigitmuse",
   "displayName": "AIGitMuse",
-  "description": "Lightweight, native AI Git Commit assistant supporting OpenAI Chat Completions, OpenAI Responses, Anthropic Messages, dual prompts, custom proxies, and selective JSON config sync.",
-  "version": "0.1.4",
+  "description": "Lightweight, native AI Git Commit assistant with project commit style learning, 5 style presets & draft polish, pre-commit risk heads-up, 3 protocols, local Ollama no-key support, named proxies, and cross-IDE JSON sync.",
+  "version": "0.1.5",
   "publisher": "wahl",
   "license": "MIT",
   "icon": "media/icon.png",
@@ -26,6 +26,7 @@
   ],
   "activationEvents": [
     "onCommand:aigitmuse.generateCommit",
+    "onCommand:aigitmuse.polishCommit",
     "onCommand:aigitmuse.openSettings",
     "onCommand:aigitmuse.exportConfig",
     "onCommand:aigitmuse.importConfig"
@@ -41,6 +42,11 @@
           "light": "media/commit-light.svg",
           "dark": "media/commit-dark.svg"
         }
+      },
+      {
+        "command": "aigitmuse.polishCommit",
+        "title": "Polish / Switch Style",
+        "category": "AIGitMuse"
       },
       {
         "command": "aigitmuse.openSettings",
@@ -64,9 +70,24 @@
           "command": "aigitmuse.generateCommit",
           "when": "scmProvider == git",
           "group": "navigation@1"
+        },
+        {
+          "command": "aigitmuse.polishCommit",
+          "when": "scmProvider == git",
+          "group": "1_aigitmuse@1"
         }
       ]
-    }
+    },
+    "keybindings": [
+      {
+        "command": "aigitmuse.generateCommit",
+        "key": "alt+shift+g"
+      },
+      {
+        "command": "aigitmuse.polishCommit",
+        "key": "alt+shift+r"
+      }
+    ]
   },
   "scripts": {
     "build": "node esbuild.config.mjs",

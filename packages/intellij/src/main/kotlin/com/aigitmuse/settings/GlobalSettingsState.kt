@@ -15,6 +15,8 @@ class GlobalSettingsState : PersistentStateComponent<GlobalSettingsState> {
     var language: String = "en" // Default English, switchable to "zh"
     var activeProviderId: String = "prov-openai"
     var activeModelId: String = "gpt-4o-mini"
+    var lastUsedProviderId: String = ""
+    var lastUsedModelId: String = ""
     var globalPrompt: String = ProtocolEndpoints.DEFAULT_GLOBAL_PROMPT
     var maxDiffChars: Int = 24000
 

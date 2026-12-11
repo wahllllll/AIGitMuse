@@ -8,10 +8,11 @@
     <a href="./README.ja.md">日本語</a>
   </p>
   <p>
-    <a href="https://github.com/wahllllll/AIGitMuse/releases"><img src="https://img.shields.io/badge/release-v0.1.4-3574f0?style=flat-square" alt="版本 v0.1.4" /></a>
+    <a href="https://github.com/wahllllll/AIGitMuse/releases"><img src="https://img.shields.io/badge/release-v0.1.5-3574f0?style=flat-square" alt="版本 v0.1.5" /></a>
     <a href="https://plugins.jetbrains.com/plugin/37162-aigitmuse"><img src="https://img.shields.io/badge/IDEA-2024.1%20--%202026.3%2B-orange?style=flat-square" alt="IntelliJ IDEA" /></a>
     <a href="https://marketplace.visualstudio.com/items?itemName=wahl.aigitmuse"><img src="https://img.shields.io/badge/VS%20Code%20Marketplace-wahl.aigitmuse-007acc?style=flat-square" alt="VS Code Marketplace" /></a>
     <a href="https://open-vsx.org/extension/wahl/aigitmuse"><img src="https://img.shields.io/badge/Open%20VSX-wahl.aigitmuse-a60ee5?style=flat-square" alt="Open VSX" /></a>
+    <a href="https://github.com/wahllllll/AIGitMuse/actions/workflows/ci.yml"><img src="https://github.com/wahllllll/AIGitMuse/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
     <img src="https://img.shields.io/badge/license-MIT-57965c?style=flat-square" alt="MIT License" />
   </p>
   <p>
@@ -20,7 +21,7 @@
     <a href="./docs/USER_GUIDE.md">English</a> ·
     <a href="./docs/USER_GUIDE.ja.md">日本語</a>
     &nbsp;|&nbsp;
-    📦 <a href="https://github.com/wahllllll/AIGitMuse/releases"><strong>前往 Releases 下载离线安装包 (v0.1.4)</strong></a>
+    📦 <a href="https://github.com/wahllllll/AIGitMuse/releases"><strong>前往 Releases 下载离线安装包 (v0.1.5)</strong></a>
   </p>
 </div>
 
@@ -31,6 +32,13 @@
 <div align="center">
   <img src="./docs/assets/demo-commit-flow.gif" alt="AIGitMuse 操作演示动图" width="840" />
 </div>
+
+## 🆕 v0.1.5 新特性亮点
+
+- **项目级历史提交规范学习**：默认读取当前项目最近 10 条有效提交（自动过滤 `wip`/`tmp`/重复噪音，可选「仅参考我的提交」），让 AI 严格对齐团队提交格式。
+- **补充信息弹窗与草稿润色**：项目级可选开关，记住最近 5 条 Bug/需求单号一键复用，支持临时切换 5 种风格与已有草稿润色（快捷键 `Alt+Shift+G` 生成 · `Alt+Shift+R` 润色/切风格）。
+- **5 套风格预设 + 8 套常用服务商模板**：一键套用中文详版/中文单行/英文规范/Gitmoji 表情风/企业单号风；内置 OpenAI / Anthropic / DeepSeek / 硅基流动 / 通义千问 / 智谱 / 本地 Ollama 与 LM Studio 模板（本地地址免填 API Key）。
+- **模型弹窗搜索置顶 + 提交前防泄漏预检 + 双端双语**：未设默认模型时弹窗支持模糊搜索与上次置顶（绝不覆盖默认设置）；非阻断检测敏感文件/疑似密钥/调试日志；状态栏微反馈耗时；VS Code 与 IDEA 均支持 EN / 中文切换。
 
 ## 🏆 为什么选择 AIGitMuse？（核心优势）
 
@@ -76,15 +84,15 @@
 
 ### IntelliJ IDEA 与全系 JetBrains IDE（2024.1 – 2026.3+）
 1. **在线安装（推荐）**：前往 **[JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37162-aigitmuse)**，或在 IDE 的 `Settings → Plugins → Marketplace` 搜索 **`AIGitMuse`** 直接安装。
-2. **离线安装（内网适用）**：前往 **[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** 下载 `AIGitMuse-0.1.4-intellij.zip` → `Settings → Plugins → ⚙ → Install Plugin from Disk...` 选择导入。
+2. **离线安装（内网适用）**：前往 **[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** 下载 `AIGitMuse-0.1.5-intellij.zip` → `Settings → Plugins → ⚙ → Install Plugin from Disk...` 选择导入。
 
 ### VS Code / Cursor / Windsurf / Trae / VSCodium
 1. **在线安装（推荐）**：
    - **VS Code**：前往 **[VS Code 官方插件市场 (`wahl.aigitmuse`)](https://marketplace.visualstudio.com/items?itemName=wahl.aigitmuse)**，或按 `Ctrl+P` 输入 `ext install wahl.aigitmuse`
    - **Cursor / Windsurf / Trae / Kiro / VSCodium**：前往 **[Open VSX (`wahl.aigitmuse`)](https://open-vsx.org/extension/wahl/aigitmuse)**，或在扩展面板直接搜索 `AIGitMuse`
-2. **离线安装（内网适用）**：前往 **[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** 下载 `aigitmuse-0.1.4-vscode.vsix` → Extensions `⋯ → Install from VSIX...`，或执行：
+2. **离线安装（内网适用）**：前往 **[GitHub Releases](https://github.com/wahllllll/AIGitMuse/releases)** 下载 `aigitmuse-0.1.5-vscode.vsix` → Extensions `⋯ → Install from VSIX...`，或执行：
    ```bash
-   code --install-extension aigitmuse-0.1.4-vscode.vsix
+   code --install-extension aigitmuse-0.1.5-vscode.vsix
    ```
 
 ---

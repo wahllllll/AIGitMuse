@@ -1,6 +1,7 @@
 export type ApiProtocol = "openai-completions" | "openai-responses" | "anthropic-messages";
 export type ThinkingEffort = "off" | "low" | "medium" | "high" | "xhigh" | "max";
 export type ProxyType = "HTTP" | "HTTPS" | "SOCKS5" | "SOCKS5h";
+export type CommitStylePresetId = "zh-detailed" | "zh-oneline" | "en-conventional" | "gitmoji" | "enterprise-ticket";
 
 export interface ModelEntry {
   id: string;
@@ -33,11 +34,20 @@ export interface ProxyConfig {
 export interface ProjectPromptConfig {
   enabled: boolean;
   content: string;
+  learnCommitStyle?: boolean;
+  commitHistoryCount?: number;
+  onlyMyCommits?: boolean;
+  promptSupplementalInfo?: boolean;
+  preCommitCheck?: boolean;
+  recentSupplementalInfos?: string[];
 }
 
 export interface GlobalConfigState {
+  language?: "en" | "zh";
   activeProviderId: string;
   activeModelId: string;
+  lastUsedProviderId?: string;
+  lastUsedModelId?: string;
   providers: ProviderConfig[];
   globalPrompt: string;
   proxies: ProxyConfig[];
